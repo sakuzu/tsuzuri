@@ -1,0 +1,111 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "space-time-undo-move",
+  "description": "The undo of a move of a point is a move of the point to the position it had before, without a condition: the point is back where it was, bit for bit.",
+  "schema": "space-time",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [5400.25,-3200.5,-12.5,1700000000],
+              [1000000,-2000000.75,0,1700000000.125],
+              [-73519.1,88211.3,-0.3,1700000060.5],
+              [123456.789,-0.001,4807.81,1700003600.001]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [5400.75,-3199.125,-12.25,1700000001]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [1000000,-2000000.75,0,1700000000.125]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [
+            [5400.25,-3200.5,-12.5,1700000000],
+            [1000000,-2000000.75,0,1700000000.125],
+            [-73519.1,88211.3,-0.3,1700000060.5],
+            [123456.789,-0.001,4807.81,1700003600.001]
+          ]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[5400.25,-3200.5,-12.5,1700000000]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [1000000,-2000000.75,0,1700000000.125],
+                "revision": [3,"1AAAAAAAAAAAA",3]
+              },
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[-73519.1,88211.3,-0.3,1700000060.5]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": null,
+                "point": [123456.789,-0.001,4807.81,1700003600.001]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "826071f1a13ed2e0e36db73eda74db897914fe2c2a2242a37521ce5b41de57c0"
+}

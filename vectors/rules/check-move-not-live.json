@@ -1,0 +1,228 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-move-not-live",
+  "description": "A record made under a deleted parent is made there, and is not live (tombstoned). A move is applied only when the record it moves and the parent it moves it to are both live: a record moved under a deleted parent, a record under a deleted parent moved out of it, and a group moved under a deleted group under it (which would be a cycle) are each skipped alone (notLive), the rest of their batches applied. The operations of a batch are applied in their order, so a record moved out of a group the same batch deleted before is not live and stays.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"create","id":"1AAAAAAAAAAAA-1","kind":"layer","place":{"parent":null,"key":"k"}},
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-3",
+          "kind": "group",
+          "place": {"parent":"0000000000000-1","key":"W"}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-4",
+          "kind": "group",
+          "place": {"parent":"1AAAAAAAAAAAA-3","key":"V"}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-5",
+          "kind": "figure",
+          "place": {"parent":"1AAAAAAAAAAAA-3","key":"k"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"delete","id":"1AAAAAAAAAAAA-1"},
+        {"type":"delete","id":"1AAAAAAAAAAAA-4"}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1BBBBBBBBBBBB-1",
+          "kind": "figure",
+          "place": {"parent":"1AAAAAAAAAAAA-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"place","id":"1AAAAAAAAAAAA-2","parent":"1AAAAAAAAAAAA-1","key":"k"},
+        {"type":"set","id":"1AAAAAAAAAAAA-2","field":"name","value":"b"}
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"place","id":"1BBBBBBBBBBBB-1","parent":"0000000000000-1","key":"X"}]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"place","id":"1AAAAAAAAAAAA-3","parent":"1AAAAAAAAAAAA-4","key":"k"}]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 7,
+      "purpose": "edit",
+      "operations": [
+        {"type":"delete","id":"1AAAAAAAAAAAA-3"},
+        {"type":"place","id":"1AAAAAAAAAAAA-5","parent":"0000000000000-1","key":"X"}
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {
+      "serial": 2,
+      "operations": [
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"}
+      ]
+    },
+    {"serial":3,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"tombstoned"}]},
+    {"serial":5,"operations":[{"status":"notLive"},{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"notLive"}]},
+    {"serial":7,"operations":[{"status":"notLive"}]},
+    {"serial":8,"operations":[{"status":"applied"},{"status":"notLive"}]}
+  ],
+  "state": {
+    "serial": 8,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"k"},
+        "deleted": true,
+        "live": false,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[3,"1AAAAAAAAAAAA",2]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"name":"b"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"name":[5,"1BBBBBBBBBBBB",2]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "group",
+        "place": {"parent":"0000000000000-1","key":"W"},
+        "deleted": true,
+        "live": false,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[8,"1AAAAAAAAAAAA",3]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "group",
+        "place": {"parent":"1AAAAAAAAAAAA-3","key":"V"},
+        "deleted": true,
+        "live": false,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[3,"1AAAAAAAAAAAA",2]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-3","key":"k"},
+        "live": false,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      {
+        "id": "1BBBBBBBBBBBB-1",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-1","key":"V"},
+        "live": false,
+        "fields": {},
+        "created": [4,"1BBBBBBBBBBBB",1]
+      }
+    ],
+    "blocks": [],
+    "order": {
+      "$root": ["0000000000000-1","1AAAAAAAAAAAA-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3"],
+      "1AAAAAAAAAAAA-1": ["1BBBBBBBBBBBB-1"],
+      "1AAAAAAAAAAAA-3": ["1AAAAAAAAAAAA-4","1AAAAAAAAAAAA-5"]
+    }
+  },
+  "digest": "8d69ac8bff5e6268e7bd6730f169ae71b34697668d13ec83945c2a0e9d3f9d3e"
+}

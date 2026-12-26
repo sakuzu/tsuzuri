@@ -1,0 +1,152 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "shape-whole-and-point",
+  "description": "A write of the whole shape makes new elements: a move of a point it took away that comes after it is skipped alone (missing). A whole write that comes after a move of one of its points stays, with new elements again.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0],[20,0],[30,0]]}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "value": {"type":"LineString","coordinates":[[0,0],[5,5]]}
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,5]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-2-1",
+          "at": [6,6]
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "value": {"type":"LineString","coordinates":[[0,0],[9,9]]}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"missing"}]},
+    {"serial":5,"operations":[{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[9,9]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"geometry":[6,"1AAAAAAAAAAAA",3]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-3-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-3-1","in":null,"point":[9,9]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "bfd8c73e42fc753005e3b63505b2c539de34b81a89b0909187901c60c9300ad1"
+}

@@ -1,0 +1,136 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "plane-undo-move-unseen",
+  "description": "Another writer moves a point after a step moved it, and another point too; then the step is undone by a writer who had not seen that move. The undo comes later and writes over the move of the point, whatever its writer saw, and the point is back where it was before the step, bit for bit; the move of the other point stays.",
+  "schema": "plane",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [5400.25,-3200.5],
+              [1000000,-2000000.75],
+              [-73519.1,88211.3],
+              [123456.789,-0.001]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [5400.75,-3199.125]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [999999.5,-2000001.25]
+        },
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-2",
+          "at": [-4500000.5,7200000.25]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [1000000,-2000000.75]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [
+            [5400.25,-3200.5],
+            [1000000,-2000000.75],
+            [-4500000.5,7200000.25],
+            [123456.789,-0.001]
+          ]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[5400.25,-3200.5]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [1000000,-2000000.75],
+                "revision": [4,"1AAAAAAAAAAAA",3]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-1-2",
+                "in": null,
+                "point": [-4500000.5,7200000.25],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-3","in":null,"point":[123456.789,-0.001]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "9aa0156356d3033b17d967743ccc8d07fc436e89a48a7097ed60759380e5a160"
+}

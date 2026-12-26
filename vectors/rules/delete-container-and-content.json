@@ -1,0 +1,213 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "delete-container-and-content",
+  "description": "A delete of a record that is not live because an operation before in the same batch deleted its container changes nothing (unchanged), so the record comes back with the container. So it does when another writer had deleted a container above both: the group becomes a tombstone of its own (tombstoned) and stays deleted when the layer comes back, and the undo of the group brings the figure back with it.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "group",
+          "place": {"parent":"0000000000000-1","key":"V"}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "figure",
+          "place": {"parent":"1AAAAAAAAAAAA-1","key":"V"},
+          "fields": {}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-3",
+          "kind": "group",
+          "place": {"parent":"0000000000000-1","key":"W"}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-4",
+          "kind": "figure",
+          "place": {"parent":"1AAAAAAAAAAAA-3","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"delete","id":"1AAAAAAAAAAAA-1"},
+        {"type":"delete","id":"1AAAAAAAAAAAA-2"}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [{"type":"delete","id":"0000000000000-1"}]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {"type":"delete","id":"1AAAAAAAAAAAA-3"},
+        {"type":"delete","id":"1AAAAAAAAAAAA-4"}
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 6,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "0000000000000-1",
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 7,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-3",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":4}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {
+      "serial": 2,
+      "operations": [
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"}
+      ]
+    },
+    {"serial":3,"operations":[{"status":"applied"},{"status":"unchanged"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"tombstoned"},{"status":"unchanged"}]},
+    {"serial":7,"operations":[{"status":"applied"}]},
+    {"serial":8,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 8,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"$deleted":[7,"1BBBBBBBBBBBB",2]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "group",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[4,"1AAAAAAAAAAAA",3]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-1","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "group",
+        "place": {"parent":"0000000000000-1","key":"W"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[8,"1AAAAAAAAAAAA",5]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-3","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      }
+    ],
+    "blocks": [],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-3"],
+      "1AAAAAAAAAAAA-1": ["1AAAAAAAAAAAA-2"],
+      "1AAAAAAAAAAAA-3": ["1AAAAAAAAAAAA-4"]
+    }
+  },
+  "digest": "d1bb439cd40f464d51f7b0331180f313e973c489af13b8e1554efc70109b8230"
+}

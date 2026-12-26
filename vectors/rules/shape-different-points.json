@@ -1,0 +1,143 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "shape-different-points",
+  "description": "Three writers change different points of one line at once (two moves and a delete): all three stay.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0],[20,0],[30,0]]}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,5]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-2",
+          "at": [20,5]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexDelete",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-3"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,5],[20,5]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,5],"revision":[3,"1AAAAAAAAAAAA",2]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[20,5],"revision":[4,"1BBBBBBBBBBBB",1]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": null,
+                "point": [30,0],
+                "deleted": true,
+                "revision": [5,"1CCCCCCCCCCCC",1]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "64b1d0c5958b31f2872b602ebdc84c3b67726ef192676d068da1417cecc914b0"
+}

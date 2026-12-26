@@ -1,0 +1,104 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "ids-attach-overlap",
+  "description": "An attach whose rows would take an id a record holds is not attached.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-5",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk1",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 3,
+          "count": 4,
+          "parent": "0000000000000-1",
+          "key": "k"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"exists","operation":0}}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-5"]}
+  },
+  "digest": "2493a26af9878b5a3d65e8b67bdedc9bf23440ce60aa538cabd43325d8ad8d80",
+  "blocks": {
+    "blk1": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+      {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+      {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3}
+    ]
+  }
+}

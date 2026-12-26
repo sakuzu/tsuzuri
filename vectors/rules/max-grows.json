@@ -1,0 +1,88 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "max-grows",
+  "description": "A number written by max only grows, whoever writes it and whatever they had seen: a smaller value changes nothing. Max of a field that is not a number is malformed.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"max","id":"0000000000000-0","field":"counter.figure","value":3}]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"max","id":"0000000000000-0","field":"counter.figure","value":2}]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"max","id":"0000000000000-0","field":"counter.figure","value":5}]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"max","id":"0000000000000-1","field":"name","value":5}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white","counter.figure":5},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"counter.figure":[4,"1BBBBBBBBBBBB",2]}
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "87ec849bf33dcdec9091a354ad23bfaf51106c290016c6b8567df9ebd5421e4d"
+}

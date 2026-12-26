@@ -1,0 +1,125 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "delete-twice-other-first",
+  "description": "As delete-twice, with the delete of the other writer first: the undo of the writer whose delete came second does not hold, and the undo of the other brings the record back.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"delete","id":"1AAAAAAAAAAAA-1"}]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"delete","id":"1AAAAAAAAAAAA-1"}]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 4,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 4,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-1",
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":1}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"unchanged"}]},
+    {"serial":5,"operations":[{"status":"conditionFailed"}]},
+    {"serial":6,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[6,"1BBBBBBBBBBBB",2]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "22ed5d944db104609dec6b74569b2eb23f35cc9a1d663689bf5d794d669872c6"
+}

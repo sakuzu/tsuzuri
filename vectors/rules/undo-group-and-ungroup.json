@@ -1,0 +1,184 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "undo-group-and-ungroup",
+  "description": "The operations of a batch are applied in their order, each on what the ones before it did. A group is made before the figures move into it, and deleted after they move out of it; so are the undo and the redo of a step that groups figures, and of one that takes them out of the group: a restore of the group comes before the moves into it, and the group comes back with its figures.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"W"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-3",
+          "kind": "group",
+          "place": {"parent":"0000000000000-1","key":"U"}
+        },
+        {"type":"place","id":"1AAAAAAAAAAAA-1","parent":"1AAAAAAAAAAAA-3","key":"V"},
+        {"type":"place","id":"1AAAAAAAAAAAA-2","parent":"1AAAAAAAAAAAA-3","key":"W"}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "undo",
+      "operations": [
+        {"type":"place","id":"1AAAAAAAAAAAA-2","parent":"0000000000000-1","key":"W"},
+        {"type":"place","id":"1AAAAAAAAAAAA-1","parent":"0000000000000-1","key":"V"},
+        {"type":"delete","id":"1AAAAAAAAAAAA-3"}
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 4,
+      "purpose": "redo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-3",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":3}}
+        },
+        {"type":"place","id":"1AAAAAAAAAAAA-1","parent":"1AAAAAAAAAAAA-3","key":"V"},
+        {"type":"place","id":"1AAAAAAAAAAAA-2","parent":"1AAAAAAAAAAAA-3","key":"W"}
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 5,
+      "purpose": "edit",
+      "operations": [
+        {"type":"place","id":"1AAAAAAAAAAAA-1","parent":"0000000000000-1","key":"V"},
+        {"type":"place","id":"1AAAAAAAAAAAA-2","parent":"0000000000000-1","key":"W"},
+        {"type":"delete","id":"1AAAAAAAAAAAA-3"}
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 6,
+      "seen": 6,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-3",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":5}}
+        },
+        {"type":"place","id":"1AAAAAAAAAAAA-2","parent":"1AAAAAAAAAAAA-3","key":"W"},
+        {"type":"place","id":"1AAAAAAAAAAAA-1","parent":"1AAAAAAAAAAAA-3","key":"V"}
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"},{"status":"applied"},{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"},{"status":"applied"},{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"},{"status":"applied"},{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"applied"},{"status":"applied"},{"status":"applied"}]},
+    {"serial":7,"operations":[{"status":"applied"},{"status":"applied"},{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 7,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-3","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$place":[7,"1AAAAAAAAAAAA",6]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-3","key":"W"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$place":[7,"1AAAAAAAAAAAA",6]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "group",
+        "place": {"parent":"0000000000000-1","key":"U"},
+        "live": true,
+        "fields": {},
+        "created": [3,"1AAAAAAAAAAAA",2],
+        "writes": {"$deleted":[7,"1AAAAAAAAAAAA",6]}
+      }
+    ],
+    "blocks": [],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-3"],
+      "1AAAAAAAAAAAA-3": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]
+    }
+  },
+  "digest": "fe1acf59ab7e45f3b0d3424ed8e2e21d70985ffcd41fc86303a1e849d35118c2"
+}

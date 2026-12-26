@@ -1,0 +1,70 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "seen-same-value",
+  "description": "A write of the value the field holds changes nothing: it is unchanged, and the revision stays the first one.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"X"}]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"X"}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"X"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"name":[2,"1AAAAAAAAAAAA",1]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "5518df10c977c4f20e583765389f77279206dbf9f6e066dd15fbab66450cfb99"
+}

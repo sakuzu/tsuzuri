@@ -1,0 +1,323 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-depth-of-elements",
+  "description": "A part or a vertex is not added where the value of the field would nest more than 24 arrays and objects: the object of the shape, the lists above the element, the lists of a part and the point itself count, a deleted list as any other. The depth is checked before the ids are.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {
+            "geometry": {"type":"Lists","coordinates":[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]}
+          }
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"k"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-1-M",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "value": [[]]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-1-M",
+          "element": "1AAAAAAAAAAAA-3-0",
+          "value": []
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partDelete",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-3-0"
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-3-0",
+          "element": "1AAAAAAAAAAAA-4-0",
+          "value": []
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-3-0",
+          "element": "1AAAAAAAAAAAA-5-0",
+          "at": [1,2]
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 6,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-3",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"q"},
+          "fields": {
+            "geometry": {"type":"Lists","coordinates":[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]}
+          }
+        }
+      ]
+    },
+    {
+      "serial": 9,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 7,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-3",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-6-M",
+          "element": "1AAAAAAAAAAAA-7-0",
+          "at": [1,2]
+        }
+      ]
+    },
+    {
+      "serial": 10,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 8,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-1-M",
+          "element": "1AAAAAAAAAAAA-3-0",
+          "value": [[]]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":7,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":8,"operations":[{"status":"applied"}]},
+    {"serial":9,"operations":[{"status":"applied"}]},
+    {"serial":10,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 10,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {
+          "geometry": {"type":"Lists","coordinates":[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1"},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-2"},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-3"},
+              {"id":"1AAAAAAAAAAAA-1-5","in":"1AAAAAAAAAAAA-1-4"},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5"},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6"},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-7"},
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-8"},
+              {"id":"1AAAAAAAAAAAA-1-A","in":"1AAAAAAAAAAAA-1-9"},
+              {"id":"1AAAAAAAAAAAA-1-B","in":"1AAAAAAAAAAAA-1-A"},
+              {"id":"1AAAAAAAAAAAA-1-C","in":"1AAAAAAAAAAAA-1-B"},
+              {"id":"1AAAAAAAAAAAA-1-D","in":"1AAAAAAAAAAAA-1-C"},
+              {"id":"1AAAAAAAAAAAA-1-E","in":"1AAAAAAAAAAAA-1-D"},
+              {"id":"1AAAAAAAAAAAA-1-F","in":"1AAAAAAAAAAAA-1-E"},
+              {"id":"1AAAAAAAAAAAA-1-G","in":"1AAAAAAAAAAAA-1-F"},
+              {"id":"1AAAAAAAAAAAA-1-H","in":"1AAAAAAAAAAAA-1-G"},
+              {"id":"1AAAAAAAAAAAA-1-J","in":"1AAAAAAAAAAAA-1-H"},
+              {"id":"1AAAAAAAAAAAA-1-K","in":"1AAAAAAAAAAAA-1-J"},
+              {"id":"1AAAAAAAAAAAA-1-M","in":"1AAAAAAAAAAAA-1-K"},
+              {
+                "id": "1AAAAAAAAAAAA-3-0",
+                "in": "1AAAAAAAAAAAA-1-M",
+                "deleted": true,
+                "created": [4,"1AAAAAAAAAAAA",3],
+                "revision": [5,"1BBBBBBBBBBBB",1]
+              }
+            ]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"k"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"q"},
+        "live": true,
+        "fields": {
+          "geometry": {
+            "type": "Lists",
+            "coordinates": [[[[[[[[[[[[[[[[[[[[[[[1,2]]]]]]]]]]]]]]]]]]]]]]]
+          }
+        },
+        "created": [8,"1AAAAAAAAAAAA",6],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-6-0","in":null},
+              {"id":"1AAAAAAAAAAAA-6-1","in":"1AAAAAAAAAAAA-6-0"},
+              {"id":"1AAAAAAAAAAAA-6-2","in":"1AAAAAAAAAAAA-6-1"},
+              {"id":"1AAAAAAAAAAAA-6-3","in":"1AAAAAAAAAAAA-6-2"},
+              {"id":"1AAAAAAAAAAAA-6-4","in":"1AAAAAAAAAAAA-6-3"},
+              {"id":"1AAAAAAAAAAAA-6-5","in":"1AAAAAAAAAAAA-6-4"},
+              {"id":"1AAAAAAAAAAAA-6-6","in":"1AAAAAAAAAAAA-6-5"},
+              {"id":"1AAAAAAAAAAAA-6-7","in":"1AAAAAAAAAAAA-6-6"},
+              {"id":"1AAAAAAAAAAAA-6-8","in":"1AAAAAAAAAAAA-6-7"},
+              {"id":"1AAAAAAAAAAAA-6-9","in":"1AAAAAAAAAAAA-6-8"},
+              {"id":"1AAAAAAAAAAAA-6-A","in":"1AAAAAAAAAAAA-6-9"},
+              {"id":"1AAAAAAAAAAAA-6-B","in":"1AAAAAAAAAAAA-6-A"},
+              {"id":"1AAAAAAAAAAAA-6-C","in":"1AAAAAAAAAAAA-6-B"},
+              {"id":"1AAAAAAAAAAAA-6-D","in":"1AAAAAAAAAAAA-6-C"},
+              {"id":"1AAAAAAAAAAAA-6-E","in":"1AAAAAAAAAAAA-6-D"},
+              {"id":"1AAAAAAAAAAAA-6-F","in":"1AAAAAAAAAAAA-6-E"},
+              {"id":"1AAAAAAAAAAAA-6-G","in":"1AAAAAAAAAAAA-6-F"},
+              {"id":"1AAAAAAAAAAAA-6-H","in":"1AAAAAAAAAAAA-6-G"},
+              {"id":"1AAAAAAAAAAAA-6-J","in":"1AAAAAAAAAAAA-6-H"},
+              {"id":"1AAAAAAAAAAAA-6-K","in":"1AAAAAAAAAAAA-6-J"},
+              {"id":"1AAAAAAAAAAAA-6-M","in":"1AAAAAAAAAAAA-6-K"},
+              {
+                "id": "1AAAAAAAAAAAA-7-0",
+                "in": "1AAAAAAAAAAAA-6-M",
+                "point": [1,2],
+                "created": [9,"1AAAAAAAAAAAA",7]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3"]
+    }
+  },
+  "digest": "577f17d9e345816102dcbf488937dade5baa7513eac8efd4b8f036d465c65454"
+}

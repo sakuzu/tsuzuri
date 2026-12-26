@@ -1,0 +1,116 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-whole-write-then-insert",
+  "description": "A whole write of a text makes new characters and keeps none of those before it as tombstones: an insert after, and a delete of, a character the field no longer has are skipped alone (missing), and the rest of their batch is applied. A writer who saw the whole write names its characters.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"Roads"}]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": " 2024"
+        },
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0"]
+        },
+        {"type":"set","id":"0000000000000-1","field":"visible","value":false}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1AAAAAAAAAAAA-1-4",
+          "character": "1CCCCCCCCCCCC-1-0",
+          "text": "!"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"missing"},{"status":"missing"},{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Roads!","visible":false},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"name":[2,"1AAAAAAAAAAAA",1],"visible":[3,"1BBBBBBBBBBBB",1]},
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"1AAAAAAAAAAAA-1-0","text":"R"},
+              {"id":"1AAAAAAAAAAAA-1-1","text":"o"},
+              {"id":"1AAAAAAAAAAAA-1-2","text":"a"},
+              {"id":"1AAAAAAAAAAAA-1-3","text":"d"},
+              {"id":"1AAAAAAAAAAAA-1-4","text":"s"},
+              {"id":"1CCCCCCCCCCCC-1-0","text":"!","created":[4,"1CCCCCCCCCCCC",1]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "85f06e7885ddec282fc7685bc2b53dddee1f3e69b5674158c6c83fbd776dd066"
+}

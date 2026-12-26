@@ -1,0 +1,87 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "axes-whole-write-renames-axis",
+  "description": "A whole write gives z another name, with the points measured from it and new elements; the shape has the same axes. A vertex added by a writer who had not seen it, with a z measured from the name before, names an element the whole write took away: it is skipped alone (missing), so a value of one name never goes into a shape of the other.",
+  "schema": "axes",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1],[10,0,2]],"axes":{"z":"EXAMPLE:height"}}}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "value": {"coordinates":[[0,0,-1],[10,0,-2]],"axes":{"z":"EXAMPLE:depth"}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "after": "1AAAAAAAAAAAA-1-0",
+          "element": "1BBBBBBBBBBBB-1-0",
+          "at": [5,0,1.5]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"missing"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":{"axes":{"z":"EXAMPLE:depth"},"coordinates":[[0,0,-1],[10,0,-2]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "writes": {"shape":[2,"1AAAAAAAAAAAA",2]},
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[0,0,-1]},
+              {"id":"1AAAAAAAAAAAA-2-1","in":null,"point":[10,0,-2]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "f2ee58608595480cc77a0ddb400e16b918fbc81b96626c196ce0d8ee660d14d3"
+}

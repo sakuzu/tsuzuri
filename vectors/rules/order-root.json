@@ -1,0 +1,108 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "order-root",
+  "description": "The records at the root are in the order of their keys, then of the UTF-8 bytes of their ids, opaque ids included.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"create","id":"1AAAAAAAAAAAA-1","kind":"layer","place":{"parent":null,"key":"k"}}
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"create","id":"1BBBBBBBBBBBB-1","kind":"layer","place":{"parent":null,"key":"F"}}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"create","id":"legacy-a","kind":"layer","place":{"parent":null,"key":"k"}}
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"k"},
+        "live": true,
+        "fields": {},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      {
+        "id": "1BBBBBBBBBBBB-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"F"},
+        "live": true,
+        "fields": {},
+        "created": [3,"1BBBBBBBBBBBB",1]
+      },
+      {
+        "id": "legacy-a",
+        "kind": "layer",
+        "place": {"parent":null,"key":"k"},
+        "live": true,
+        "fields": {},
+        "created": [4,"8SSSSSSSSSSSS",2]
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1BBBBBBBBBBBB-1","0000000000000-1","1AAAAAAAAAAAA-1","legacy-a"]}
+  },
+  "digest": "221685230523ad5edd0ab719d35b5e87e37974e8d4aff1d52ca45e9443ff03a9"
+}

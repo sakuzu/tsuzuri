@@ -1,0 +1,108 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-insert-two-places",
+  "description": "Two writers add characters at two places of one text at once, one before its first character and one after its last: both stay. The text keeps the table of its characters, those of its whole write with the ids of that write.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "before": "8SSSSSSSSSSSS-1-0",
+          "character": "1AAAAAAAAAAAA-1-0",
+          "text": "My "
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": " 2024"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"My Layer 1 2024"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"1AAAAAAAAAAAA-1-0","text":"M","created":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"1AAAAAAAAAAAA-1-1","text":"y","created":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"1AAAAAAAAAAAA-1-2","text":" ","created":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L"},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a"},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"},
+              {"id":"1BBBBBBBBBBBB-1-0","text":" ","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1BBBBBBBBBBBB-1-1","text":"2","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1BBBBBBBBBBBB-1-2","text":"0","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1BBBBBBBBBBBB-1-3","text":"2","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1BBBBBBBBBBBB-1-4","text":"4","created":[3,"1BBBBBBBBBBBB",1]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "dbfbcbed8ea709f239103cc9cbe7eb988714375ddf3b407c7833dd1cba31262d"
+}

@@ -1,0 +1,79 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "undo-set-and-redo",
+  "description": "An undo writes the value the field had before the step, without a condition; a redo writes again the value the step wrote.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"A"}]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "undo",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"Layer 1"}]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "redo",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"A"}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"A"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"name":[4,"1AAAAAAAAAAAA",3]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "189ef7431ade63d2280f670260b4c098f05be6da32e72a35c53ff02f5dc22063"
+}

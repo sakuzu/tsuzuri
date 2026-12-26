@@ -1,0 +1,80 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-whole-write-same-value",
+  "description": "A batch writes a text whole and adds characters after those of that write; another writer wrote the same value first: the whole write changes nothing and makes no character (unchanged), and the insert that names them is missing.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"Roads"}]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"0000000000000-1","field":"name","value":"Roads"},
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1BBBBBBBBBBBB-1-4",
+          "character": "1BBBBBBBBBBBB-1-5",
+          "text": "!"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"},{"status":"missing"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Roads"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"name":[2,"1AAAAAAAAAAAA",1]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "595e8b27e166acb690ac33d02f9c70c4b0570cce39d3f8f5bdbf06bd00a73342"
+}

@@ -1,0 +1,3505 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "description": "Snapshots that share rows of the blocks of their attaches, the state each is, and snapshots a reader refuses (protocol.md, section 13.1, \"Shared rows\")",
+  "open": [
+    {
+      "name": "one-row-written",
+      "description": "An attach of five rows, of which another writer wrote a field of row 1. The snapshot holds that row in its block and shares the four others.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[3,3]},"properties":{"n":3}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[4,4]},"properties":{"n":4}}
+          }
+        ]
+      },
+      "snapshotBlocks": [
+        {
+          "kind": "figure",
+          "rows": [
+            {
+              "id": "1AAAAAAAAAAAA-2",
+              "parent": "0000000000000-1",
+              "key": "V12",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"p.n":[3,"1BBBBBBBBBBBB",1],"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[1,1]},
+                "properties": {"n":99},
+                "style": {}
+              }
+            }
+          ]
+        }
+      ],
+      "extra": {
+        "serial": 3,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 5,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,3]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "blockKinds": ["figure"],
+        "summaryDigests": ["cc413475cdae508849dc09706f58aaacd1cd4f026f1f2dcfda3eb0f2fdac91e0"],
+        "summaryDigest": "684aa4f0dbea1b2d5fe30dc27fbb37b575e47b4b553dfa2a23bd23dcb4b91144"
+      },
+      "state": {
+        "serial": 3,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":99},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "writes": {"p.n":[3,"1BBBBBBBBBBBB",1]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V14"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,3]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V15"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[4,4]},"p.n":4},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[4,4]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 5,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-2",
+            "1AAAAAAAAAAAA-3",
+            "1AAAAAAAAAAAA-4",
+            "1AAAAAAAAAAAA-5"
+          ]
+        }
+      },
+      "digest": "977ce39761ef506604eb4dd49565366f1135cc3549272c98d53ca18ac98ccae1"
+    },
+    {
+      "name": "one-row-written-none-shared",
+      "description": "The state of one-row-written, in a snapshot that shares no row: it has no sharedRows and holds the five rows in its block. The state and its digest are the same, and the summary digest of the snapshot is another.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[3,3]},"properties":{"n":3}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[4,4]},"properties":{"n":4}}
+          }
+        ]
+      },
+      "snapshotBlocks": [
+        {
+          "kind": "figure",
+          "rows": [
+            {
+              "id": "1AAAAAAAAAAAA-1",
+              "parent": "0000000000000-1",
+              "key": "V11",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[0,0]},
+                "properties": {"n":0},
+                "style": {}
+              }
+            },
+            {
+              "id": "1AAAAAAAAAAAA-2",
+              "parent": "0000000000000-1",
+              "key": "V12",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"p.n":[3,"1BBBBBBBBBBBB",1],"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[1,1]},
+                "properties": {"n":99},
+                "style": {}
+              }
+            },
+            {
+              "id": "1AAAAAAAAAAAA-3",
+              "parent": "0000000000000-1",
+              "key": "V13",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[2,2]},
+                "properties": {"n":2},
+                "style": {}
+              }
+            },
+            {
+              "id": "1AAAAAAAAAAAA-4",
+              "parent": "0000000000000-1",
+              "key": "V14",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[3,3]},
+                "properties": {"n":3},
+                "style": {}
+              }
+            },
+            {
+              "id": "1AAAAAAAAAAAA-5",
+              "parent": "0000000000000-1",
+              "key": "V15",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[4,4]},
+                "properties": {"n":4},
+                "style": {}
+              }
+            }
+          ]
+        }
+      ],
+      "extra": {
+        "serial": 3,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 5,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "blockKinds": ["figure"],
+        "summaryDigests": ["3f671cc0119ee79467ae361e822fdfb6c0ee2990636007cabe454ea1a3517c41"],
+        "summaryDigest": "4deda8933ce17ee38eda8bdb1c2dad1062d239b9bfd32579281198b73192b41a"
+      },
+      "state": {
+        "serial": 3,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":99},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "writes": {"p.n":[3,"1BBBBBBBBBBBB",1]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V14"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,3]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V15"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[4,4]},"p.n":4},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[4,4]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 5,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-2",
+            "1AAAAAAAAAAAA-3",
+            "1AAAAAAAAAAAA-4",
+            "1AAAAAAAAAAAA-5"
+          ]
+        }
+      },
+      "digest": "977ce39761ef506604eb4dd49565366f1135cc3549272c98d53ca18ac98ccae1"
+    },
+    {
+      "name": "shapes",
+      "description": "Every row is shared, and the snapshot has no block. The lists of the polygon are closed in the row and open in the record. The elements of the shapes have the ids of the batch 0 of the writer of the attach, though the attach is its batch 2.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {
+              "geometry": {
+                "name": "Polygon",
+                "depth": 2,
+                "points": [[[0,0],[10,0],[10,10],[0,10],[0,0]],[[2,2],[4,2],[4,4],[2,2]]]
+              },
+              "style": {"color":"#ff0000"},
+              "properties": {"name":"a"}
+            }
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"LineString","depth":1,"points":[[0,0],[5,5],[9,0]]}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 3,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1","opacity":0.5},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "writes": {"opacity":[2,"1AAAAAAAAAAAA",1]}
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          }
+        ],
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,2]],"created":[3,"1AAAAAAAAAAAA",2]}],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "2cf98abfdabff6abfeca6065d69319522663da7cf6570d35e3af97a339cdd1af"
+      },
+      "state": {
+        "serial": 3,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1","opacity":0.5},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "writes": {"opacity":[2,"1AAAAAAAAAAAA",1]}
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[0,0],[10,0],[10,10],[0,10]],[[2,2],[4,2],[4,4]]]
+              },
+              "p.name": "a",
+              "s.color": "#ff0000"
+            },
+            "created": [3,"1AAAAAAAAAAAA",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-0-0","in":null},
+                  {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0","point":[0,0]},
+                  {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-0","point":[10,0]},
+                  {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-0","point":[10,10]},
+                  {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-0","point":[0,10]},
+                  {"id":"1AAAAAAAAAAAA-0-5","in":null},
+                  {"id":"1AAAAAAAAAAAA-0-6","in":"1AAAAAAAAAAAA-0-5","point":[2,2]},
+                  {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-5","point":[4,2]},
+                  {"id":"1AAAAAAAAAAAA-0-8","in":"1AAAAAAAAAAAA-0-5","point":[4,4]}
+                ]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[5,5],[9,0]]}},
+            "created": [3,"1AAAAAAAAAAAA",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+                  {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[5,5]},
+                  {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[9,0]}
+                ]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]
+        }
+      },
+      "digest": "45cf0b4105ee17b16f86a1986ed7b72311081362d16bf1377982687083644862"
+    },
+    {
+      "name": "deleted-and-restored",
+      "description": "Rows 1 and 3 were deleted by one batch and row 1 brought back by another; row 4 was deleted by a third. They are shared as the rows never written, in groups of their own, in the order of their first rows.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[3,3]},"properties":{"n":3}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[4,4]},"properties":{"n":4}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[5,5]},"properties":{"n":5}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 5,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 6,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1],[5,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "restored": [5,"1AAAAAAAAAAAA",3]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [4,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "8118f3ec3855cfd22ef1b3d25a7afd7fc230211b6354f928ac8fa8c6471260bf"
+      },
+      "state": {
+        "serial": 5,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "writes": {"$deleted":[5,"1AAAAAAAAAAAA",3]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V14"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "writes": {"$deleted":[3,"1AAAAAAAAAAAA",2]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,3]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V15"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[4,4]},"p.n":4},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "writes": {"$deleted":[4,"1BBBBBBBBBBBB",1]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[4,4]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-6",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V16"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[5,5]},"p.n":5},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[5,5]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 6,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-2",
+            "1AAAAAAAAAAAA-3",
+            "1AAAAAAAAAAAA-4",
+            "1AAAAAAAAAAAA-5",
+            "1AAAAAAAAAAAA-6"
+          ]
+        }
+      },
+      "digest": "dd0793b1040d953a938b673d8bcd865327be1bcb24ff62b476dd5d776e43651d"
+    },
+    {
+      "name": "deleted-by-the-batch-of-the-attach",
+      "description": "One batch attaches the rows and deletes one of them: deleted is the same as created. The tombstone has a revision of its own, as after any delete.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 2,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 3,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "36f745f44b3d936106068df0b0d96df81b09ba1fee93bf5c1b171653b8873943"
+      },
+      "state": {
+        "serial": 2,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "writes": {"$deleted":[2,"1AAAAAAAAAAAA",1]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 3,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3"]
+        }
+      },
+      "digest": "74be9ced8fae4e495ce2c6084bff8d693e460ed0d8099990f901011214478816"
+    },
+    {
+      "name": "detached-and-attached-again",
+      "description": "The first attach was detached and attached again: its revision is the last attach, and its rows were made by the first. The second is detached: its rows are shared, and are not live. In the second layer, which was deleted, the rows of the third are not live either, and are no tombstones.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 5,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "deleted": true,
+            "live": false,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "writes": {"$deleted":[5,"1BBBBBBBBBBBB",1]}
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [4,"1AAAAAAAAAAAA",3]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-3",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 3,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": false,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-5",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 5,
+            "count": 2,
+            "parent": "0000000000000-2",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-3","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-5","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "7cd86ecad22c9e3d95036c51151ff3b9a1c2e38813bd4c03f00a2ab49dd1e555"
+      },
+      "state": {
+        "serial": 5,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "deleted": true,
+            "live": false,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "writes": {"$deleted":[5,"1BBBBBBBBBBBB",1]}
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W11"},
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-3",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W12"},
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-3",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-2","key":"V11"},
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-5",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-6",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-2","key":"V12"},
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-5",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [4,"1AAAAAAAAAAAA",3]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-3",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 3,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": false,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-5",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 5,
+            "count": 2,
+            "parent": "0000000000000-2",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-2",
+            "1AAAAAAAAAAAA-3",
+            "1AAAAAAAAAAAA-4"
+          ],
+          "0000000000000-2": ["1AAAAAAAAAAAA-5","1AAAAAAAAAAAA-6"]
+        }
+      },
+      "digest": "97bbc4333e04b4a6bb9fe9f38836e1b730c7763541ef104b01b6c68d8dbe58aa"
+    },
+    {
+      "name": "attaches-of-one-block",
+      "description": "Three attaches share the rows of one block, each from its own row, and one of them is under another parent. The groups are in the order of the UTF-8 bytes of the names of the attaches: that of the number 32 (10 in base 32) is before that of the number 2. Row 1 of the block does not read as a record (its x is NaN), and the block has no row 4: both records hold no field, and are shared all the same.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {
+              "geometry": {"name":"Point","depth":0,"points":[{"$f64":"7ff8000000000000"},1]},
+              "properties": {"n":1}
+            }
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[3,3]},"properties":{"n":3}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 2,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 1,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-10",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 32,
+            "count": 3,
+            "row": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-2",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 2,
+            "count": 2,
+            "row": 1,
+            "parent": "0000000000000-2",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-10","rows":[[0,3]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-2","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "9cfe827fca7363aa2405dd6e7d345bfeb90cec69ed9df2dee45b632e0ca531c1"
+      },
+      "state": {
+        "serial": 2,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-10",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-10",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-11",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-10",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,3]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-12",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W13"},
+            "live": true,
+            "fields": {},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-10"
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-2","key":"V11"},
+            "live": true,
+            "fields": {},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-2"
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-2","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-2",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 1,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-10",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 32,
+            "count": 3,
+            "row": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-2",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 2,
+            "count": 2,
+            "row": 1,
+            "parent": "0000000000000-2",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-10",
+            "1AAAAAAAAAAAA-11",
+            "1AAAAAAAAAAAA-12"
+          ],
+          "0000000000000-2": ["1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3"]
+        }
+      },
+      "digest": "06bf1ebf1edcad03f21c783208489395bea4c4c1e6d786c18bf3906faa27c826"
+    },
+    {
+      "name": "replaced",
+      "description": "After the version v, which has the first attach with row 1 deleted, a writer wrote row 0 and attached a second block; a server then restored v. Row 0 has again the values of its row in the block, and is shared with the rows never written: the replace is the revision of all. Row 1 is a tombstone the replace left, and the rows of the second attach are tombstones it made: their deleted is the same as replaced, and they have no revision of their own. Row 2 was deleted after the replace, and row 3 deleted then brought back.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[3,3]},"properties":{"n":3}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[4,4]},"properties":{"n":4}}
+          }
+        ],
+        "more": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 8,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 5,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-6",
+            "block": "more",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 6,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": false,
+            "revision": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [7,"1BBBBBBBBBBBB",3]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "restored": [8,"1BBBBBBBBBBBB",4]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-6",
+            "rows": [[0,2]],
+            "created": [5,"1AAAAAAAAAAAA",2],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "8278444cec57669684be87b122776d7aca88e8df55256a9bdfccf59bf90146e7"
+      },
+      "state": {
+        "serial": 8,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "writes": {"$deleted":[7,"1BBBBBBBBBBBB",3]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V14"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "writes": {"$deleted":[8,"1BBBBBBBBBBBB",4]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,3]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V15"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[4,4]},"p.n":4},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[4,4]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-6",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W11"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [5,"1AAAAAAAAAAAA",2],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-6",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-7",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"W12"},
+            "deleted": true,
+            "live": false,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [5,"1AAAAAAAAAAAA",2],
+            "base": [6,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-6",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 5,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-6",
+            "block": "more",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 6,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": false,
+            "revision": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-2",
+            "1AAAAAAAAAAAA-3",
+            "1AAAAAAAAAAAA-4",
+            "1AAAAAAAAAAAA-5",
+            "1AAAAAAAAAAAA-6",
+            "1AAAAAAAAAAAA-7"
+          ]
+        }
+      },
+      "digest": "2e71203989c90f3db4f237556488579d9f4eeb652df4489ab3fdd21505882dbc"
+    },
+    {
+      "name": "value-not-restored",
+      "description": "A writer wrote p.n of row 1 after the version v, and the product does not restore p.n: the snapshot the replace names holds the value written since. After the replace the row has no revision of its own, as the others, but its value is not that of its row in the block: it is not shared.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          }
+        ]
+      },
+      "snapshotBlocks": [
+        {
+          "kind": "figure",
+          "rows": [
+            {
+              "id": "1AAAAAAAAAAAA-2",
+              "parent": "0000000000000-1",
+              "key": "V12",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$base":[4,"8SSSSSSSSSSSS",2],"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[1,1]},
+                "properties": {"n":9},
+                "style": {}
+              }
+            }
+          ]
+        }
+      ],
+      "extra": {
+        "serial": 4,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 3,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "blockKinds": ["figure"],
+        "summaryDigests": ["bc3764c1cfc1a14673946e429cd1448cf7b73b232d392a736bc846b50d8cf06f"],
+        "summaryDigest": "4951442e538716b14628d438a26a9c0d35bffe89f2da2aaef0865d72d4e721bb"
+      },
+      "state": {
+        "serial": 4,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [4,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":9},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [4,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [4,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 3,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3"]
+        }
+      },
+      "digest": "d668676652186c3fc6aa8648b3bf9a829df3d85dda44187613009950d0cd9bf6"
+    },
+    {
+      "name": "records-in-the-manifest",
+      "description": "A writer typed the name of row 1 character by character: a snapshot holds the record in inlineBulkRecords, with the table of its characters, and the row counts as there. The second attach is of a kind that is not bulk, whose records are in inlineRecords and never shared. (A row of a kind without columns reads as a record without fields.)",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[2,2]},"properties":{"n":2}}
+          }
+        ],
+        "groups": [{"values":{}},{"values":{}}]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 3,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "group",
+            "place": {"parent":"0000000000000-1","key":"W11"},
+            "live": true,
+            "fields": {},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-4"
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "group",
+            "place": {"parent":"0000000000000-1","key":"W12"},
+            "live": true,
+            "fields": {},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-4"
+          }
+        ],
+        "inlineBulkRecords": [
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"name":"ab","p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            },
+            "texts": {
+              "name": {
+                "characters": [
+                  {"id":"1BBBBBBBBBBBB-1-0","text":"a","created":[3,"1BBBBBBBBBBBB",1]},
+                  {"id":"1BBBBBBBBBBBB-1-1","text":"b","created":[3,"1BBBBBBBBBBBB",1]}
+                ]
+              }
+            }
+          }
+        ],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 3,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-4",
+            "block": "groups",
+            "kind": "group",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 4,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "8b605c5dd33f6729ef648853537bab82b4ea99eeebd8df8256c9d6ce1e7363cf"
+      },
+      "state": {
+        "serial": 3,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"name":"ab","p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            },
+            "texts": {
+              "name": {
+                "characters": [
+                  {"id":"1BBBBBBBBBBBB-1-0","text":"a","created":[3,"1BBBBBBBBBBBB",1]},
+                  {"id":"1BBBBBBBBBBBB-1-1","text":"b","created":[3,"1BBBBBBBBBBBB",1]}
+                ]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-3",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V13"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-4",
+            "kind": "group",
+            "place": {"parent":"0000000000000-1","key":"W11"},
+            "live": true,
+            "fields": {},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-4"
+          },
+          {
+            "id": "1AAAAAAAAAAAA-5",
+            "kind": "group",
+            "place": {"parent":"0000000000000-1","key":"W12"},
+            "live": true,
+            "fields": {},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-4"
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 3,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          },
+          {
+            "name": "1AAAAAAAAAAAA-4",
+            "block": "groups",
+            "kind": "group",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 4,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "W",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": [
+            "1AAAAAAAAAAAA-1",
+            "1AAAAAAAAAAAA-2",
+            "1AAAAAAAAAAAA-3",
+            "1AAAAAAAAAAAA-4",
+            "1AAAAAAAAAAAA-5"
+          ]
+        }
+      },
+      "digest": "bea38ad7d1983b9afd4234f0d43284b91ee1518736282a75e8a46e7c991c0000"
+    },
+    {
+      "name": "restored-by-the-batch-of-the-replace",
+      "description": "Row 1 was deleted before the version v. One batch of a server restores v and brings row 1 back: restored is the same as replaced, and is a revision of its own of the tombstone.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[0,0]},"properties":{"n":0}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"Point","depth":0,"points":[1,1]},"properties":{"n":1}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 4,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [4,"8SSSSSSSSSSSS",2],
+            "restored": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "b32086197fdbd3e4bf7769fe70811bfc2e6aceef4d356d92e57d3d86c9168cef"
+      },
+      "state": {
+        "serial": 4,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "base": [4,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [4,"8SSSSSSSSSSSS",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "base": [4,"8SSSSSSSSSSSS",2],
+            "writes": {"$deleted":[4,"8SSSSSSSSSSSS",2]},
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [4,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]
+        }
+      },
+      "digest": "bf99ee18bb2f5885d27b17d1a4b6bbbf24b77a8a08e619f601e3523df5794ed6"
+    },
+    {
+      "name": "flags",
+      "description": "Rows of a kind with columns of flags: a row without a flag gives its field a value all the same, true for the column hidden of the field visible, and false for locked.",
+      "schema": "features",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {"type":"Point","geometry":{"name":"Point","depth":0,"points":[0,0]}}
+          },
+          {
+            "dimensions": "xy",
+            "values": {
+              "type": "Point",
+              "geometry": {"name":"Point","depth":0,"points":[1,1]},
+              "hidden": true,
+              "locked": true
+            }
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 2,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "flagged",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]}],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "1c168e36909dcee5e83b64e471f31939bd1cb9c90a4cc07482afb7f862facb83"
+      },
+      "state": {
+        "serial": 2,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "flagged",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {
+              "geometry": {"type":"Point","coordinates":[0,0]},
+              "locked": false,
+              "type": "Point",
+              "visible": true
+            },
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "flagged",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {
+              "geometry": {"type":"Point","coordinates":[1,1]},
+              "locked": true,
+              "type": "Point",
+              "visible": false
+            },
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "flagged",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [2,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]
+        }
+      },
+      "digest": "c1a9ab3e505b9723e1cb6b2ae67c8cd2411b6a4f3b4865bf8882d7d314b33cc8"
+    },
+    {
+      "name": "kind-with-columns-not-bulk",
+      "description": "The rows of an attach of a kind that has columns and is not bulk: their records are in inlineRecords, and none is shared.",
+      "schema": "plane",
+      "importBlocks": {
+        "blk": [
+          {"dimensions":"xy","values":{"shape":{"name":"","depth":1,"points":[[0,0],[1,1]]}}}
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 1,
+        "inlineRecords": [
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "item",
+            "place": {"parent":null,"key":"V11"},
+            "live": true,
+            "fields": {"shape":[[0,0],[1,1]]},
+            "created": [1,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+                  {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[1,1]}
+                ]
+              }
+            }
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "item",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 1,
+            "parent": null,
+            "key": "V",
+            "attached": true,
+            "revision": [1,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "f9117aec242eaf37589a7f1bd50cf39938dbaf0f58be41b336d87ba7551bb61e"
+      },
+      "state": {
+        "serial": 1,
+        "records": [
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "item",
+            "place": {"parent":null,"key":"V11"},
+            "live": true,
+            "fields": {"shape":[[0,0],[1,1]]},
+            "created": [1,"1AAAAAAAAAAAA",1],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+                  {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[1,1]}
+                ]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "item",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 1,
+            "parent": null,
+            "key": "V",
+            "attached": true,
+            "revision": [1,"1AAAAAAAAAAAA",1]
+          }
+        ],
+        "order": {"$root":["1AAAAAAAAAAAA-1"]}
+      },
+      "digest": "4f2c68a208a2086348bbdbc5dafcd0c66ac4284337de06b1ec1900145521f87c"
+    },
+    {
+      "name": "made-after-the-serial",
+      "description": "The snapshot of shapes at the serial 2, whose rows an attach of the serial 3 made: the snapshot of a version keeps what the product does not restore as it is now, with its revisions. A reader opens it.",
+      "schema": "drawing",
+      "importBlocks": {
+        "blk": [
+          {
+            "dimensions": "xy",
+            "values": {
+              "geometry": {
+                "name": "Polygon",
+                "depth": 2,
+                "points": [[[0,0],[10,0],[10,10],[0,10],[0,0]],[[2,2],[4,2],[4,4],[2,2]]]
+              },
+              "style": {"color":"#ff0000"},
+              "properties": {"name":"a"}
+            }
+          },
+          {
+            "dimensions": "xy",
+            "values": {"geometry":{"name":"LineString","depth":1,"points":[[0,0],[5,5],[9,0]]}}
+          }
+        ]
+      },
+      "snapshotBlocks": [],
+      "extra": {
+        "serial": 2,
+        "inlineRecords": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1","opacity":0.5},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "writes": {"opacity":[2,"1AAAAAAAAAAAA",1]}
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          }
+        ],
+        "inlineBulkRecords": [],
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          }
+        ],
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,2]],"created":[3,"1AAAAAAAAAAAA",2]}],
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "0dc3e86f16cc79789f8ce29a07a83c436d33aa778027144b7c58e431e760e123"
+      },
+      "state": {
+        "serial": 2,
+        "records": [
+          {
+            "id": "0000000000000-1",
+            "kind": "layer",
+            "place": {"parent":null,"key":"V"},
+            "live": true,
+            "fields": {"name":"Layer 1","opacity":0.5},
+            "created": [1,"8SSSSSSSSSSSS",1],
+            "writes": {"opacity":[2,"1AAAAAAAAAAAA",1]}
+          },
+          {
+            "id": "0000000000000-2",
+            "kind": "layer",
+            "place": {"parent":null,"key":"W"},
+            "live": true,
+            "fields": {"name":"Layer 2"},
+            "created": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "id": "1AAAAAAAAAAAA-1",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V11"},
+            "live": true,
+            "fields": {
+              "geometry": {
+                "type": "Polygon",
+                "coordinates": [[[0,0],[10,0],[10,10],[0,10]],[[2,2],[4,2],[4,4]]]
+              },
+              "p.name": "a",
+              "s.color": "#ff0000"
+            },
+            "created": [3,"1AAAAAAAAAAAA",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-0-0","in":null},
+                  {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0","point":[0,0]},
+                  {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-0","point":[10,0]},
+                  {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-0","point":[10,10]},
+                  {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-0","point":[0,10]},
+                  {"id":"1AAAAAAAAAAAA-0-5","in":null},
+                  {"id":"1AAAAAAAAAAAA-0-6","in":"1AAAAAAAAAAAA-0-5","point":[2,2]},
+                  {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-5","point":[4,2]},
+                  {"id":"1AAAAAAAAAAAA-0-8","in":"1AAAAAAAAAAAA-0-5","point":[4,4]}
+                ]
+              }
+            }
+          },
+          {
+            "id": "1AAAAAAAAAAAA-2",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V12"},
+            "live": true,
+            "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[5,5],[9,0]]}},
+            "created": [3,"1AAAAAAAAAAAA",2],
+            "block": "1AAAAAAAAAAAA-1",
+            "shapes": {
+              "geometry": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+                  {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[5,5]},
+                  {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[9,0]}
+                ]
+              }
+            }
+          }
+        ],
+        "blocks": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "figure",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          }
+        ],
+        "order": {
+          "$root": ["0000000000000-1","0000000000000-2"],
+          "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]
+        }
+      },
+      "digest": "9b72ff7e5c514ada54d10c3d7fc32b53acfb37f8286f25618cecac056745d561"
+    }
+  ],
+  "refused": [
+    {
+      "name": "not-a-list",
+      "description": "sharedRows is an object.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": {},
+        "summaryDigest": "3ece7ab3ad87416ab58fff6d4392bbd05e1a94921d44f6120f18e385859b89f7"
+      }
+    },
+    {
+      "name": "no-group",
+      "description": "sharedRows is an empty list: a snapshot that shares no row has none.",
+      "from": "one-row-written-none-shared",
+      "at": "manifest",
+      "extra": {
+        "summaryDigest": "790048332a3dab6991daa91bef7df9358afbc36ba6d163c14d9aeec34d9e447f",
+        "sharedRows": []
+      }
+    },
+    {
+      "name": "attach-not-there",
+      "description": "blockStates has no attach of the name.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-2","rows":[[0,1],[2,3]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "92ad6c1cb34ac5d004da997562f99a8101f40467b1d3dffb7c259d1ef617926f"
+      }
+    },
+    {
+      "name": "kind-not-bulk",
+      "description": "The attach is of a kind that has columns and is not bulk.",
+      "from": "kind-with-columns-not-bulk",
+      "at": "manifest",
+      "extra": {
+        "inlineRecords": [],
+        "summaryDigest": "2556f5ff9f35a0cb4b709eda6be305e04dba72b2b64bbb1cac6c4460e2331aeb",
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,1]],"created":[1,"1AAAAAAAAAAAA",1]}]
+      }
+    },
+    {
+      "name": "kind-not-of-the-schema",
+      "description": "The schema does not hold the kind of the attach.",
+      "from": "shapes",
+      "at": "manifest",
+      "extra": {
+        "blockStates": [
+          {
+            "name": "1AAAAAAAAAAAA-1",
+            "block": "blk",
+            "kind": "marker",
+            "writer": "1AAAAAAAAAAAA",
+            "first": 1,
+            "count": 2,
+            "parent": "0000000000000-1",
+            "key": "V",
+            "attached": true,
+            "revision": [3,"1AAAAAAAAAAAA",2]
+          }
+        ],
+        "summaryDigest": "bf65a892d7ed87ca3a010adcce5a797aa4054aa3640d8711b5d28654a1a08d93"
+      }
+    },
+    {
+      "name": "null",
+      "description": "sharedRows is null, which is not the same as absent.",
+      "from": "one-row-written-none-shared",
+      "at": "manifest",
+      "extra": {
+        "summaryDigest": "a1703022a3848bfacabf37378fbe7bb47c5a482d88a195405713478282036d5d",
+        "sharedRows": null
+      }
+    },
+    {
+      "name": "member-null",
+      "description": "replaced is null, where a group of rows never replaced has none.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[2,3]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": null
+          }
+        ],
+        "summaryDigest": "fd6d90ce455b88dd146d88f244d8ae801c47adebe5b61f5429b8ab651f2b9868"
+      }
+    },
+    {
+      "name": "member-not-known",
+      "description": "A group has a member the protocol does not name.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[2,3]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "moved": [3,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "summaryDigest": "16c9388e566b775f76a5ca1484d93f0fd6cd1493bc244607822fe5b100fc4543"
+      }
+    },
+    {
+      "name": "batch-number-0",
+      "description": "A write has a batch number of 1 or more.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,3]],"created":[2,"1AAAAAAAAAAAA",0]}
+        ],
+        "summaryDigest": "b22d9a5ebccab9b599cb31caef7037662b7cf2dd1dbdb9215e9f0a74ff774538"
+      }
+    },
+    {
+      "name": "rows-absent",
+      "description": "A group without rows.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","created":[2,"1AAAAAAAAAAAA",1]}],
+        "summaryDigest": "f0b94706c6f38a19e13adfdd0475fdf68015b4b3fa6d9a2c6cf6407bb0510fed"
+      }
+    },
+    {
+      "name": "rows-empty",
+      "description": "A group of no run.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[],"created":[2,"1AAAAAAAAAAAA",1]}],
+        "summaryDigest": "06f8d41a38e5c169f1cf42c17f03983fabbe57ad4d4ca79d6b79837427c6287b"
+      }
+    },
+    {
+      "name": "run-of-no-row",
+      "description": "A run whose count is 0.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,3],[5,0]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "4207704943496df73b2d9f379644ae0165407e4f51f304c6b83b7e06ee0c90f0"
+      }
+    },
+    {
+      "name": "run-from-before-the-first-row",
+      "description": "A run whose first row is -1.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[-1,2],[2,3]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "1eac76e5ed7bf453a4f02756fd111b86af3909728659e72cce78c1313eb484ea"
+      }
+    },
+    {
+      "name": "run-not-of-whole-numbers",
+      "description": "A run whose first row is 0.5.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0.5,1],[2,3]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "ee774eba2d201ca281fb25969377f7faa8b89e3af5337357c51959790adb059c"
+      }
+    },
+    {
+      "name": "row-the-attach-does-not-count",
+      "description": "A run up to row 5 of an attach of five rows.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,4]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "c5d0689d21cd0c85febd7315a1c0e96dae7c95e6fb044bb9d26bdfe45664a4cb"
+      }
+    },
+    {
+      "name": "runs-that-overlap",
+      "description": "Row 3 is in two runs.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,2],[3,2]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "51494dc92bca8fc97be22cbdb22434f5b7f8a76fd76bdee329fc844ac220fa97"
+      }
+    },
+    {
+      "name": "runs-next-to-each-other",
+      "description": "Two runs that are one.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1],[3,2]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "a0129582ceece4bb943fdd0d2e23e923fb080417ce4d835a85a144782d40b3f3"
+      }
+    },
+    {
+      "name": "runs-out-of-order",
+      "description": "The run of the greater rows is first.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[2,3],[0,1]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "0964e7dacd2d308ef3f672d33fd8f9dfeec1277aa26d927bdfd356f19525a9d3"
+      }
+    },
+    {
+      "name": "groups-out-of-the-order-of-rows",
+      "description": "Of two groups of an attach, that of the greater first row is first.",
+      "from": "deleted-and-restored",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "restored": [5,"1AAAAAAAAAAAA",3]
+          },
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1],[5,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [4,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "summaryDigest": "4df7e7733e2d78493b4bdebafde6cf61aa921df687562e6e54d2a76ddd3fd0a4"
+      }
+    },
+    {
+      "name": "groups-out-of-the-order-of-attaches",
+      "description": "The groups are in the order of the numbers of the attaches, and not of the bytes of their names.",
+      "from": "attaches-of-one-block",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-2","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-10","rows":[[0,3]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "bbfb037e68e862a191efd9a377eecf00934d935235405f2741a4f48c16239fd7"
+      }
+    },
+    {
+      "name": "groups-of-the-same-revisions",
+      "description": "Two groups of an attach that are one.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[2,3]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "6bedf27a0b88699e08e67032ea03422354aa0155d1d1c503f6c181abc7afe14f"
+      }
+    },
+    {
+      "name": "groups-that-overlap",
+      "description": "Row 2 is in two groups of an attach.",
+      "from": "deleted-and-restored",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1],[5,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,2]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "restored": [5,"1AAAAAAAAAAAA",3]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [4,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "summaryDigest": "a1f9d2f03772f84341fa15d868498e7da5f177eb0e71eb913fdb858f56117a2a"
+      }
+    },
+    {
+      "name": "created-absent",
+      "description": "A group without created.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,3]]}],
+        "summaryDigest": "d9b91031a71134afe987e3e1fe44becd59eec0905b21784720ec0807bf78fecc"
+      }
+    },
+    {
+      "name": "created-not-a-revision",
+      "description": "created names no writer.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,3]],"created":[2,"x",1]}],
+        "summaryDigest": "ada92a3846257dfd8f51ba41619b0f8a5d25e48bb9a74ee9e5ff0b81f666986f"
+      }
+    },
+    {
+      "name": "serial-0",
+      "description": "A write has a serial of 1 or more.",
+      "from": "one-row-written",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,3]],"created":[0,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "8a39e31d66a2c26de78d4a48cd8badc28e3ec64202485fe03c28bb0c9f2f9419"
+      }
+    },
+    {
+      "name": "deleted-and-restored-together",
+      "description": "A group has both deleted and restored.",
+      "from": "deleted-and-restored",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1],[5,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "restored": [5,"1AAAAAAAAAAAA",3],
+            "deleted": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [3,"1AAAAAAAAAAAA",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [4,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "summaryDigest": "1367dfa686dc466a20929e1e0fc559d2a0e09cf582b988eeb1724933d87b818a"
+      }
+    },
+    {
+      "name": "deleted-before-created",
+      "description": "deleted has a serial before that of created.",
+      "from": "deleted-and-restored",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,1],[5,1]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "restored": [5,"1AAAAAAAAAAAA",3]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [4,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "summaryDigest": "8656519ad5831030c788ad69b2c86bc9a897dfb4c53d683d1198db669b79a9d7"
+      }
+    },
+    {
+      "name": "replaced-before-created",
+      "description": "replaced has a serial before that of created.",
+      "from": "replaced",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [1,"8SSSSSSSSSSSS",1]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [7,"1BBBBBBBBBBBB",3]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "restored": [8,"1BBBBBBBBBBBB",4]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-6",
+            "rows": [[0,2]],
+            "created": [5,"1AAAAAAAAAAAA",2],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "summaryDigest": "25be9cf2c140e7484d7a62dbd0849604951069012f416eea8d216fed61103a1a"
+      }
+    },
+    {
+      "name": "deleted-before-replaced",
+      "description": "deleted has a serial before that of replaced.",
+      "from": "replaced",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [3,"1BBBBBBBBBBBB",1]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "restored": [8,"1BBBBBBBBBBBB",4]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-6",
+            "rows": [[0,2]],
+            "created": [5,"1AAAAAAAAAAAA",2],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "summaryDigest": "39537fe3a225d2f8ede9d7e8699946619f7f32bb729bf330ce3ecd08b37bf187"
+      }
+    },
+    {
+      "name": "restored-before-replaced",
+      "description": "restored has a serial before that of replaced.",
+      "from": "replaced",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[0,1],[4,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[1,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [7,"1BBBBBBBBBBBB",3]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[3,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "restored": [3,"1BBBBBBBBBBBB",1]
+          },
+          {
+            "attach": "1AAAAAAAAAAAA-6",
+            "rows": [[0,2]],
+            "created": [5,"1AAAAAAAAAAAA",2],
+            "replaced": [6,"8SSSSSSSSSSSS",2],
+            "deleted": [6,"8SSSSSSSSSSSS",2]
+          }
+        ],
+        "summaryDigest": "d892f3e533791fba63ce5809d7dfd472eb80dd8b19386e506699ae11ba434aee"
+      }
+    },
+    {
+      "name": "two-writes-of-one-serial",
+      "description": "deleted has the serial of created and is another write.",
+      "from": "deleted-by-the-batch-of-the-attach",
+      "at": "manifest",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,2]],"created":[2,"1AAAAAAAAAAAA",1]},
+          {
+            "attach": "1AAAAAAAAAAAA-1",
+            "rows": [[2,1]],
+            "created": [2,"1AAAAAAAAAAAA",1],
+            "deleted": [2,"1BBBBBBBBBBBB",1]
+          }
+        ],
+        "summaryDigest": "767d79a84a38aa8b6d79be3a602b369f818bd68b1efe1c02fbf6136f4b97b9cb"
+      }
+    },
+    {
+      "name": "row-missing",
+      "description": "Row 4 is nowhere.",
+      "from": "one-row-written",
+      "at": "rows",
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,2]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigest": "c8a6b962a5d06df75214cff870c7c92965e18c65426f67470bb189b78eefb657"
+      }
+    },
+    {
+      "name": "row-of-the-block-missing",
+      "description": "Row 1 is neither shared nor in a block: the snapshot has none.",
+      "from": "one-row-written",
+      "at": "rows",
+      "snapshotBlocks": [],
+      "extra": {
+        "blockKinds": [],
+        "summaryDigests": [],
+        "summaryDigest": "184f80863786a4a63ff89ef791bd430db054e05a15a9a8b25b8baa1d82b2a610"
+      }
+    },
+    {
+      "name": "row-shared-and-in-a-block",
+      "description": "Row 3 is shared, and in the block of the snapshot.",
+      "from": "one-row-written",
+      "at": "rows",
+      "snapshotBlocks": [
+        {
+          "kind": "figure",
+          "rows": [
+            {
+              "id": "1AAAAAAAAAAAA-2",
+              "parent": "0000000000000-1",
+              "key": "V12",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"p.n":[3,"1BBBBBBBBBBBB",1],"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[1,1]},
+                "properties": {"n":99},
+                "style": {}
+              }
+            },
+            {
+              "id": "1AAAAAAAAAAAA-4",
+              "parent": "0000000000000-1",
+              "key": "V14",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[3,3]},
+                "properties": {"n":3},
+                "style": {}
+              }
+            }
+          ]
+        }
+      ],
+      "extra": {
+        "summaryDigests": ["5b671920d3814063cbc92a6d98247ba2278bf7aa25680dec46d7209d26897ee8"],
+        "summaryDigest": "b776a008bb711561da46d50c533e12cbec167d438c0d303ddcb3ceeba8d5a7cb"
+      }
+    },
+    {
+      "name": "a-row-missing-and-one-twice",
+      "description": "Row 4 is nowhere, and row 3 is shared and in the block of the snapshot: there are as many rows as the attach counts.",
+      "from": "one-row-written",
+      "at": "rows",
+      "snapshotBlocks": [
+        {
+          "kind": "figure",
+          "rows": [
+            {
+              "id": "1AAAAAAAAAAAA-2",
+              "parent": "0000000000000-1",
+              "key": "V12",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"p.n":[3,"1BBBBBBBBBBBB",1],"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[1,1]},
+                "properties": {"n":99},
+                "style": {}
+              }
+            },
+            {
+              "id": "1AAAAAAAAAAAA-4",
+              "parent": "0000000000000-1",
+              "key": "V14",
+              "dimensions": "xy",
+              "created": [2,"1AAAAAAAAAAAA",1],
+              "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0]},
+              "values": {
+                "geometry": {"name":"Point","depth":0,"points":[3,3]},
+                "properties": {"n":3},
+                "style": {}
+              }
+            }
+          ]
+        }
+      ],
+      "extra": {
+        "sharedRows": [
+          {"attach":"1AAAAAAAAAAAA-1","rows":[[0,1],[2,2]],"created":[2,"1AAAAAAAAAAAA",1]}
+        ],
+        "summaryDigests": ["5b671920d3814063cbc92a6d98247ba2278bf7aa25680dec46d7209d26897ee8"],
+        "summaryDigest": "63a2500b3538e46a6b4a42b29752b66224172d05acee995ab8619e79b6050d42"
+      }
+    },
+    {
+      "name": "row-shared-and-in-the-manifest",
+      "description": "Row 1 is shared, and in inlineBulkRecords.",
+      "from": "records-in-the-manifest",
+      "at": "rows",
+      "extra": {
+        "sharedRows": [{"attach":"1AAAAAAAAAAAA-1","rows":[[0,3]],"created":[2,"1AAAAAAAAAAAA",1]}],
+        "summaryDigest": "931e4cc63c1469f3e0d66fdf048ed197c0c83a76349ca5758ba0607265f40507"
+      }
+    },
+    {
+      "name": "row-of-the-manifest-missing",
+      "description": "Row 1 is neither shared nor in inlineBulkRecords.",
+      "from": "records-in-the-manifest",
+      "at": "rows",
+      "extra": {
+        "inlineBulkRecords": [],
+        "summaryDigest": "1ea1f1133822ef30de186593606d31bf86f29e40b7445634bacc6bab45d85c64"
+      }
+    }
+  ]
+}

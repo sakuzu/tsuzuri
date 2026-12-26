@@ -1,0 +1,16 @@
+{
+  "name": "example.space-time",
+  "version": "1.0",
+  "coordinateSystem": "space-time",
+  "kinds": {
+    "item": {
+      "parents": ["$root"],
+      "fields": {
+        "shape": { "type": "array", "merge": "shape" }
+      },
+      "columns": {
+        "shape": { "type": "shape", "field": "shape" }
+      }
+    }
+  }
+}

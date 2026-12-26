@@ -1,0 +1,190 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-restore-invalid",
+  "description": "An operation with a condition is skipped alone when a check fails, but for one that is invalid: a restore of a point in a field that is no shape, and of a point as a list, skip their batches whole though they are well formed, and so does one whose condition names a batch of the number 0. A restore in a record that is not there, or of an element the shape does not have, is skipped alone (missing), and the rest of its batch is applied.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0]]}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexDelete",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "p.note",
+          "value": "of a field that is no shape"
+        },
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "p.note",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"of a point as a list"},
+        {
+          "type": "partRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"of a batch of number 0"},
+        {
+          "type": "restore",
+          "id": "1AAAAAAAAAAAA-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":0}}
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 6,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"kept"},
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-9",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        },
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-9-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":7,"operations":[{"status":"applied"},{"status":"missing"},{"status":"missing"}]}
+  ],
+  "state": {
+    "serial": 7,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0]]},"p.note":"kept"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"p.note":[7,"1AAAAAAAAAAAA",6]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [10,0],
+                "deleted": true,
+                "revision": [3,"1AAAAAAAAAAAA",2]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "1992893c74aabb24d825e4a98d1358e92725c0172c26b1ba38b91b82b5c7c9b7"
+}

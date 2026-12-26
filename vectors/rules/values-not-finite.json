@@ -1,0 +1,134 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "values-not-finite",
+  "description": "NaN and the infinities are values, so no number a source holds is lost: NaN written again changes nothing (there is one NaN), an infinity is another value than the other. A field merged as max holds a finite number only, and max takes one.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {
+            "p.ratio": {"$number":"NaN"},
+            "p.upper": {"$number":"Infinity"},
+            "p.lower": {"$number":"-Infinity"}
+          }
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.ratio","value":{"$number":"NaN"}}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.upper","value":{"$number":"-Infinity"}}
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "max",
+          "id": "0000000000000-0",
+          "field": "counter.figure",
+          "value": {"$number":"Infinity"}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"0000000000000-0","field":"counter.figure","value":{"$number":"NaN"}}
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {
+          "p.lower": {"$number":"-Infinity"},
+          "p.ratio": {"$number":"NaN"},
+          "p.upper": {"$number":"-Infinity"}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"p.upper":[4,"1BBBBBBBBBBBB",2]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "bb09d7814ce0aae749854cff9b4b06d7ab0ac4e16705ca71520b301c9b0124f1"
+}

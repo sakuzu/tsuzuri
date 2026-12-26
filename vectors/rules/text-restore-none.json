@@ -1,0 +1,140 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-restore-none",
+  "description": "A restore that brings back no character is conditionFailed when the condition did not hold for a character, and names those in lost, each once: a character whose tombstone has another revision. A character that is not a tombstone is unchanged for it and is not in lost, as for a restoreMany: a restore that names only such characters is unchanged. Each is skipped alone; the restore after them in the batch is applied.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0"]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0"]
+        },
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-1"]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textRestore",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-1","8SSSSSSSSSSSS-1-2","8SSSSSSSSSSSS-1-1"],
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        },
+        {
+          "type": "textRestore",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-2"],
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        },
+        {
+          "type": "textRestore",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0","8SSSSSSSSSSSS-1-2"],
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"},{"status":"applied"}]},
+    {
+      "serial": 4,
+      "operations": [
+        {"status":"conditionFailed","lost":["8SSSSSSSSSSSS-1-1"]},
+        {"status":"unchanged","lost":[]},
+        {"status":"applied","lost":[]}
+      ]
+    }
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Lyer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L","revision":[4,"1CCCCCCCCCCCC",1]},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a","deleted":true,"revision":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "6a9a99deaf82811bd36c77fad1f54689cd9e2cdc9e1dd92e1bc53e02c07bcf83"
+}

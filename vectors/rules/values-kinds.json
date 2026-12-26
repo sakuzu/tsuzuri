@@ -1,0 +1,167 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "values-kinds",
+  "description": "Big integers, decimals, bytes, times, local date-times, durations and references are values of their own: the same decimal written again changes nothing, but another scale is another value; a reference to the same record changes nothing; a local date-time is another value than the UTC one of the same clock; a big integer is not the float64 of the same integer.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {
+            "p.osm": {"$bigint":"1152921504606846976"},
+            "p.area": {"$decimal":"1.10"},
+            "p.raw": {"$bytes":"AQI="},
+            "p.opens": {"$time":"09:30:00"},
+            "p.at": {"$datetime":"2026-10-16T09:30:00"},
+            "p.span": {"$duration":"P1D"},
+            "p.target": {"$reference":"0000000000000-1"}
+          }
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.area","value":{"$decimal":"1.10"}}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.area","value":{"$decimal":"1.1"}}
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "p.target",
+          "value": {"$reference":"0000000000000-1"}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "p.at",
+          "value": {"$datetime":"2026-10-16T09:30:00Z"}
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 5,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "p.osm",
+          "value": {"$number":"1152921504606847000"}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"unchanged"}]},
+    {"serial":6,"operations":[{"status":"applied"}]},
+    {"serial":7,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 7,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {
+          "p.area": {"$decimal":"1.1"},
+          "p.at": {"$datetime":"2026-10-16T09:30:00Z"},
+          "p.opens": {"$time":"09:30:00"},
+          "p.osm": {"$number":"1152921504606847000"},
+          "p.raw": {"$bytes":"AQI="},
+          "p.span": {"$duration":"P1D"},
+          "p.target": {"$reference":"0000000000000-1"}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {
+          "p.area": [4,"1BBBBBBBBBBBB",2],
+          "p.at": [6,"1BBBBBBBBBBBB",4],
+          "p.osm": [7,"1BBBBBBBBBBBB",5]
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "05339188050a2b27ba0d62fdcb203b8ab7817ce95df2854f50bd1ee95c6e39ae"
+}

@@ -1,0 +1,70 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-server-only",
+  "description": "A field the schema gives to servers is written by the writers of servers only (writer ids with the top bit set).",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"lockedBy","value":"user-a"}]
+    },
+    {
+      "serial": 3,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "job",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"lockedBy","value":"user-a"}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[],"skipped":{"reason":"serverOnly","operation":0}},
+    {"serial":3,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"lockedBy":"user-a","name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"lockedBy":[3,"8SSSSSSSSSSSS",2]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "bc7e6834920d7faa0b2944f0d89bc6bc47a5fd654aa8ff817e90685c8b7fbf59"
+}

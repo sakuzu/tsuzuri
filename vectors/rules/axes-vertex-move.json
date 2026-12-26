@@ -1,0 +1,144 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "axes-vertex-move",
+  "description": "A move of a vertex is checked against the axes of the value its record holds: a point that has no value of z holds null there. A point of x and y alone in a shape of z, null in y, and a third number in a shape of x and y only are malformed.",
+  "schema": "axes",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1],[10,0,2]],"axes":{"z":"EXAMPLE:height"}}}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0],[1,1]]}}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,0,null]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,0]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,null,3]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-2",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [1,1,1]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":{"axes":{"z":"EXAMPLE:height"},"coordinates":[[0,0,1],[10,0,null]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,1]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,0,null],"revision":[2,"1AAAAAAAAAAAA",2]}
+            ]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":{"coordinates":[[0,0],[1,1]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1,1]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]}
+  },
+  "digest": "938c678dbb74581add913ce0ff02ff1e5ba3a121566cfba18b690894115b1047"
+}

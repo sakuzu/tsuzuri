@@ -1,0 +1,135 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "space-time-set",
+  "description": "A write of the whole shape makes new elements: a move of a point it took away that comes after it is skipped alone (missing). A whole write that comes after a move of one of its points stays, with new elements again (as shape-whole-and-point).",
+  "schema": "space-time",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [5400.25,-3200.5,-12.5,1700000000],
+              [1000000,-2000000.75,0,1700000000.125],
+              [-73519.1,88211.3,-0.3,1700000060.5],
+              [123456.789,-0.001,4807.81,1700003600.001]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "value": [
+            [3000000,-3000000,1e-9,1699999999.999],
+            [65536.5,-65536.5,-65536.5,1700000000.0001]
+          ]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [5400.75,-3199.125,-12.25,1700000001]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-2-1",
+          "at": [-10000000,10000000,-10000,1800000000]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "value": [[0.5,-0.5,-0.5,1600000000],[2500000.125,-1250000.0625,3.0517,1700000123.456]]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"missing"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [[0.5,-0.5,-0.5,1600000000],[2500000.125,-1250000.0625,3.0517,1700000123.456]]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "writes": {"shape":[5,"1AAAAAAAAAAAA",3]},
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-3-0","in":null,"point":[0.5,-0.5,-0.5,1600000000]},
+              {
+                "id": "1AAAAAAAAAAAA-3-1",
+                "in": null,
+                "point": [2500000.125,-1250000.0625,3.0517,1700000123.456]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "7ce798febc8ea18a22144aaa9295546bb7473becca47b00ea15d48e16d6317ea"
+}

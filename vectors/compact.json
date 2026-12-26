@@ -1,0 +1,914 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "cases": [
+    {
+      "name": "a replica to a sequencer",
+      "messages": [
+        {
+          "readable": {
+            "type": "hello",
+            "protocol": "tsuzuri/1.0",
+            "document": "6f1c2a3e-0000-4000-8000-000000000001",
+            "writer": "1AAAAAAAAAAAA",
+            "adopt": ["1CCCCCCCCCCCC"],
+            "seen": 7,
+            "schema": {"name":"example.drawing","version":"1.0"},
+            "capabilities": ["presence","blocks"],
+            "credential": {"token":"abc","type":"kept"}
+          },
+          "compact": {
+            "0": "hello",
+            "10": "1AAAAAAAAAAAA",
+            "12": 7,
+            "35": "tsuzuri/1.0",
+            "36": "6f1c2a3e-0000-4000-8000-000000000001",
+            "37": ["1CCCCCCCCCCCC"],
+            "38": {"39":"example.drawing","40":"1.0"},
+            "41": ["presence","blocks"],
+            "42": {"token":"abc","type":"kept"}
+          },
+          "hex": "07090130050568656c6c6f023130050d314141414141414141414141410231320307023335050b7473757a7572692f312e30023336052436663163326133652d303030302d343030302d383030302d3030303030303030303030310233370601050d314343434343434343434343430233380702023339050f6578616d706c652e64726177696e670234300503312e300234310602050870726573656e63650506626c6f636b73023432070205746f6b656e0503616263047479706505046b657074"
+        },
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1AAAAAAAAAAAA",
+            "batchNumber": 3,
+            "seen": 7,
+            "purpose": "edit",
+            "operations": [
+              {
+                "type": "create",
+                "id": "1AAAAAAAAAAAA-1",
+                "kind": "figure",
+                "place": {"parent":"0000000000000-1","key":"V"},
+                "fields": {
+                  "7": "kept",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[0,0],[10,0],[10,10],[0,10],[0,0]]]
+                  },
+                  "p.link": "1BBBBBBBBBBBB-2",
+                  "p.type": "kept"
+                }
+              },
+              {
+                "type": "set",
+                "id": "1BBBBBBBBBBBB-2",
+                "field": "name",
+                "value": {"type":"kept","id":"1BBBBBBBBBBBB-2"}
+              },
+              {"type":"place","id":"1BBBBBBBBBBBB-2","parent":null,"key":"W"},
+              {"type":"delete","id":"item:0001"},
+              {
+                "type": "restore",
+                "id": "1BBBBBBBBBBBB-3",
+                "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+              },
+              {"type":"max","id":"0000000000000-0","field":"counter.figure","value":4},
+              {
+                "type": "attach",
+                "block": "b1",
+                "kind": "figure",
+                "writer": "1AAAAAAAAAAAA",
+                "first": 10,
+                "count": 3,
+                "parent": "0000000000000-1",
+                "key": "X"
+              },
+              {
+                "type": "attach",
+                "block": "b1",
+                "kind": "figure",
+                "writer": "1AAAAAAAAAAAA",
+                "first": 13,
+                "count": 2,
+                "row": 3,
+                "parent": "1BBBBBBBBBBBB-2",
+                "key": "X"
+              },
+              {"type":"detach","attach":"1AAAAAAAAAAAA-A"},
+              {
+                "type": "vertexMove",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "geometry",
+                "element": "1AAAAAAAAAAAA-3-2",
+                "at": [1,2]
+              },
+              {
+                "type": "vertexInsert",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "geometry",
+                "in": "1AAAAAAAAAAAA-3-0",
+                "after": "1BBBBBBBBBBBB-1-1",
+                "element": "1AAAAAAAAAAAA-3-6",
+                "at": [3,4]
+              },
+              {
+                "type": "vertexInsert",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "geometry",
+                "in": "1AAAAAAAAAAAA-3-0",
+                "before": "1BBBBBBBBBBBB-1-1",
+                "element": "1AAAAAAAAAAAA-3-8",
+                "at": [5,6]
+              },
+              {
+                "type": "partInsert",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "geometry",
+                "before": "1AAAAAAAAAAAA-3-0",
+                "element": "1AAAAAAAAAAAA-3-7",
+                "value": [[0,0],[1,1]]
+              },
+              {
+                "type": "vertexDelete",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "geometry",
+                "element": "1AAAAAAAAAAAA-3-2"
+              },
+              {
+                "type": "partRestore",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "geometry",
+                "element": "1AAAAAAAAAAAA-3-7",
+                "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":3}}
+              },
+              {
+                "type": "textInsert",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "name",
+                "after": "1BBBBBBBBBBBB-1-3",
+                "character": "1AAAAAAAAAAAA-3-9",
+                "text": "ab"
+              },
+              {
+                "type": "textInsert",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "name",
+                "before": "1AAAAAAAAAAAA-3-9",
+                "character": "1AAAAAAAAAAAA-3-B",
+                "text": "c"
+              },
+              {
+                "type": "textDelete",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "name",
+                "characters": ["1AAAAAAAAAAAA-3-9","1BBBBBBBBBBBB-1-3"]
+              },
+              {
+                "type": "textRestore",
+                "id": "1AAAAAAAAAAAA-1",
+                "field": "name",
+                "characters": ["1AAAAAAAAAAAA-3-9"],
+                "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":3}}
+              }
+            ],
+            "time": 1760000000000
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 3,
+            "12": 7,
+            "13": "edit",
+            "14": [
+              {
+                "0": "create",
+                "1": [0,1],
+                "8": {"6":[1,1],"7":"V"},
+                "16": "figure",
+                "17": {
+                  "7": "kept",
+                  "geometry": {
+                    "type": "Polygon",
+                    "coordinates": [[[0,0],[10,0],[10,10],[0,10],[0,0]]]
+                  },
+                  "p.link": "1BBBBBBBBBBBB-2",
+                  "p.type": "kept"
+                }
+              },
+              {"0":"set","1":[2,2],"2":"name","3":{"type":"kept","id":"1BBBBBBBBBBBB-2"}},
+              {"0":"place","1":[2,2],"6":null,"7":"W"},
+              {"0":"delete","1":"item:0001"},
+              {"0":"restore","1":[2,3],"9":{"18":{"10":0,"11":2}}},
+              {"0":"max","1":[1,0],"2":"counter.figure","3":4},
+              {"0":"attach","6":[1,1],"7":"X","10":0,"16":"figure","20":"b1","21":10,"22":3},
+              {"0":"attach","6":[2,2],"7":"X","10":0,"16":"figure","20":"b1","21":13,"22":2,"88":3},
+              {"0":"detach","87":[0,10]},
+              {"0":"vertexMove","1":[0,1],"2":"geometry","4":[0,3,2],"5":[1,2]},
+              {
+                "0": "vertexInsert",
+                "1": [0,1],
+                "2": "geometry",
+                "4": [0,3,6],
+                "5": [3,4],
+                "23": [0,3,0],
+                "24": [2,1,1]
+              },
+              {
+                "0": "vertexInsert",
+                "1": [0,1],
+                "2": "geometry",
+                "4": [0,3,8],
+                "5": [5,6],
+                "23": [0,3,0],
+                "65": [2,1,1]
+              },
+              {
+                "0": "partInsert",
+                "1": [0,1],
+                "2": "geometry",
+                "3": [[0,0],[1,1]],
+                "4": [0,3,7],
+                "65": [0,3,0]
+              },
+              {"0":"vertexDelete","1":[0,1],"2":"geometry","4":[0,3,2]},
+              {"0":"partRestore","1":[0,1],"2":"geometry","4":[0,3,7],"9":{"18":{"10":0,"11":3}}},
+              {"0":"textInsert","1":[0,1],"2":"name","24":[2,1,3],"64":"ab","79":[0,3,9]},
+              {"0":"textInsert","1":[0,1],"2":"name","64":"c","65":[0,3,9],"79":[0,3,11]},
+              {"0":"textDelete","1":[0,1],"2":"name","80":[[0,3,9],[2,1,3]]},
+              {"0":"textRestore","1":[0,1],"2":"name","9":{"18":{"10":0,"11":3}},"80":[[0,3,9]]}
+            ],
+            "27": 1760000000000,
+            "28": ["1AAAAAAAAAAAA","0000000000000","1BBBBBBBBBBBB"]
+          },
+          "hex": "07080130050562617463680231300300023131030302313203070231330504656469740231340613070501300506637265617465013106020300030102313605066669677572650231370704013705046b6570740867656f6d6574727907020b636f6f7264696e61746573060106050602030003000602030a03000602030a030a06020300030a06020300030004747970650507506f6c79676f6e06702e6c696e6b050f314242424242424242424242422d3206702e7479706505046b65707401380702013606020301030101370501560704013005037365740131060203020302013205046e616d6501330702026964050f314242424242424242424242422d32047479706505046b657074070401300505706c6163650131060203020302013600013705015707020130050664656c657465013105096974656d3a30303031070301300507726573746f72650131060203020303013907010231380702023130030002313103020704013005036d617801310602030103000132050e636f756e7465722e666967757265013303040708013005066174746163680231300300023136050666696775726502323005026231023231030a0232320303013606020301030101370501580709013005066174746163680231300300023136050666696775726502323005026231023231030d023232030201360602030203020137050158023838030307020130050664657461636802383706020300030a07050130050a7665727465784d6f766501310602030003010132050867656f6d6574727901340603030003030302013506020301030207070130050c766572746578496e7365727401310602030003010132050867656f6d657472790232330603030003030300023234060303020301030101340603030003030306013506020303030407070130050c766572746578496e7365727401310602030003010132050867656f6d657472790232330603030003030300013406030300030303080135060203050306023635060303020301030107060130050a70617274496e7365727401310602030003010132050867656f6d657472790133060206020300030006020301030101340603030003030307023635060303000303030007040130050c76657274657844656c65746501310602030003010132050867656f6d657472790134060303000303030207050130050b70617274526573746f726501310602030003010132050867656f6d65747279013406030300030303070139070102313807020231300300023131030307060130050a74657874496e736572740131060203000301013205046e616d65023234060303020301030302363405026162023739060303000303030907060130050a74657874496e736572740131060203000301013205046e616d650236340501630236350603030003030309023739060303000303030b07040130050a7465787444656c6574650131060203000301013205046e616d6502383006020603030003030309060303020301030307050130050b74657874526573746f72650131060203000301013205046e616d650238300601060303000303030901390701023138070202313003000231310303023237038080e682b9660232380603050d31414141414141414141414141050d30303030303030303030303030050d31424242424242424242424242"
+        },
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1AAAAAAAAAAAA",
+            "batchNumber": 4,
+            "seen": 8,
+            "purpose": "undo",
+            "operations": [
+              {"type":"set","id":"1AAAAAAAAAAAA-1","field":"name","value":"8SSSSSSSSSSSS-1"}
+            ]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 4,
+            "12": 8,
+            "13": "undo",
+            "14": [{"0":"set","1":[0,1],"2":"name","3":"8SSSSSSSSSSSS-1"}]
+          },
+          "hex": "07060130050562617463680231300300023131030402313203080231330504756e646f02313406010704013005037365740131060203000301013205046e616d650133050f385353535353535353535353532d31"
+        },
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1CCCCCCCCCCCC",
+            "batchNumber": 1,
+            "seen": 8,
+            "purpose": "edit",
+            "operations": [{"type":"set","id":"1CCCCCCCCCCCC-1","field":"name","value":"c"}],
+            "previousWriters": ["1AAAAAAAAAAAA"]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 3,
+            "11": 1,
+            "12": 8,
+            "13": "edit",
+            "14": [{"0":"set","1":[3,1],"2":"name","3":"c"}],
+            "28": ["1CCCCCCCCCCCC"],
+            "61": ["1AAAAAAAAAAAA"]
+          },
+          "hex": "070801300505626174636802313003030231310301023132030802313305046564697402313406010704013005037365740131060203030301013205046e616d6501330501630232380601050d314343434343434343434343430236310601050d31414141414141414141414141"
+        },
+        {
+          "readable": {"type":"catchUp","serial":12},
+          "compact": {"0":"catchUp","15":12},
+          "hex": "07020130050763617463685570023135030c"
+        },
+        {
+          "readable": {
+            "type": "presence",
+            "state": {"cursor":[1,2],"type":"kept"},
+            "drags": {
+              "a": {"id":"1AAAAAAAAAAAA-1"},
+              "b": {"id":"1BBBBBBBBBBBB-2","field":"geometry","elements":["1BBBBBBBBBBBB-1-0"]}
+            }
+          },
+          "compact": {
+            "0": "presence",
+            "56": {"cursor":[1,2],"type":"kept"},
+            "57": {
+              "a": {"id":"1AAAAAAAAAAAA-1"},
+              "b": {"id":"1BBBBBBBBBBBB-2","field":"geometry","elements":["1BBBBBBBBBBBB-1-0"]}
+            }
+          },
+          "hex": "07030130050870726573656e6365023536070206637572736f72060203010302047479706505046b657074023537070201610701026964050f314141414141414141414141412d310162070308656c656d656e747306010511314242424242424242424242422d312d30056669656c64050867656f6d65747279026964050f314242424242424242424242422d32"
+        },
+        {
+          "readable": {"type":"snapshotPut","serial":12,"name":"n1","summaryDigest":"d1"},
+          "compact": {"0":"snapshotPut","15":12,"39":"n1","43":"d1"},
+          "hex": "07040130050b736e617073686f74507574023135030c02333905026e3102343305026431"
+        }
+      ]
+    },
+    {
+      "name": "a sequencer to a replica",
+      "messages": [
+        {
+          "readable": {
+            "type": "welcome",
+            "protocol": "tsuzuri/1.0",
+            "serial": 12,
+            "snapshot": {"name":"n1","serial":10,"summaryDigest":"d1"},
+            "capabilities": ["presence","blocks","rules"],
+            "limits": {"batchBytes":1048576,"recordBytes":65536,"records":0,"presenceBytes":65536},
+            "durable": true,
+            "readOnly": false
+          },
+          "compact": {
+            "0": "welcome",
+            "15": 12,
+            "26": {"15":10,"39":"n1","43":"d1"},
+            "35": "tsuzuri/1.0",
+            "41": ["presence","blocks","rules"],
+            "44": {"45":1048576,"46":65536,"47":0,"84":65536},
+            "48": true,
+            "49": false
+          },
+          "hex": "07080130050777656c636f6d65023135030c0232360703023135030a02333905026e3102343305026431023335050b7473757a7572692f312e300234310603050870726573656e63650506626c6f636b73050572756c657302343407040234350380808001023436038080080234370300023834038080080234380202343901"
+        },
+        {
+          "readable": {"type":"accepted","writer":"1AAAAAAAAAAAA","batchNumber":3,"serial":13},
+          "compact": {"0":"accepted","10":0,"11":3,"15":13,"28":["1AAAAAAAAAAAA"]},
+          "hex": "070501300508616363657074656402313003000231310303023135030d0232380601050d31414141414141414141414141"
+        },
+        {
+          "readable": {
+            "type": "batches",
+            "batches": [
+              {
+                "serial": 14,
+                "writer": "1BBBBBBBBBBBB",
+                "batchNumber": 5,
+                "seen": 12,
+                "purpose": "edit",
+                "operations": [
+                  {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.name","value":"b"},
+                  {
+                    "type": "vertexMove",
+                    "id": "1AAAAAAAAAAAA-1",
+                    "field": "geometry",
+                    "element": "1AAAAAAAAAAAA-3-1",
+                    "at": [5,5]
+                  }
+                ],
+                "acceptedAt": 1760000000123,
+                "time": 1760000000100,
+                "user": {"id":"bob","verified":true},
+                "route": "client",
+                "token": "t1",
+                "decision": "edit"
+              },
+              {
+                "serial": 15,
+                "writer": "8SSSSSSSSSSSS",
+                "batchNumber": 1,
+                "seen": 14,
+                "purpose": "job",
+                "operations": [{"type":"replace","snapshot":"n2"}],
+                "acceptedAt": 1760000000200,
+                "user": {"id":"job","verified":true},
+                "route": "job",
+                "decision": "edit"
+              }
+            ]
+          },
+          "compact": {
+            "0": "batches",
+            "28": ["1BBBBBBBBBBBB","8SSSSSSSSSSSS"],
+            "34": [
+              {
+                "10": 1,
+                "11": 5,
+                "12": 12,
+                "13": "edit",
+                "14": [
+                  {"0":"set","1":[0,1],"2":"p.name","3":"b"},
+                  {"0":"vertexMove","1":[0,1],"2":"geometry","4":[0,3,1],"5":[5,5]}
+                ],
+                "15": 14,
+                "27": 1760000000100,
+                "29": {"1":"bob","30":true},
+                "31": "client",
+                "32": "t1",
+                "33": "edit",
+                "81": 1760000000123
+              },
+              {
+                "10": 2,
+                "11": 1,
+                "12": 14,
+                "13": "job",
+                "14": [{"0":"replace","26":"n2"}],
+                "15": 15,
+                "29": {"1":"job","30":true},
+                "31": "job",
+                "33": "edit",
+                "81": 1760000000200
+              }
+            ]
+          },
+          "hex": "070301300507626174636865730232380602050d31424242424242424242424242050d385353535353535353535353530233340602070c02313003010231310305023132030c0231330504656469740231340602070401300503736574013106020300030101320506702e6e616d65013305016207050130050a7665727465784d6f766501310602030003010132050867656f6d65747279013406030300030303010135060203050305023135030e02323703a481e682b966023239070201310503626f62023330020233310506636c69656e740233320502743102333305046564697402383103bb81e682b966070a02313003020231310301023132030e02313305036a6f6202313406010702013005077265706c61636502323605026e32023135030f0232390702013105036a6f620233300202333105036a6f62023333050465646974023831038883e682b966"
+        },
+        {
+          "readable": {
+            "type": "refused",
+            "writer": "1AAAAAAAAAAAA",
+            "batchNumber": 6,
+            "retryable": false,
+            "reason": "rules",
+            "skipped": {"reason":"parentMissing","operation":0}
+          },
+          "compact": {
+            "0": "refused",
+            "10": "1AAAAAAAAAAAA",
+            "11": 6,
+            "50": false,
+            "51": "rules",
+            "54": {"51":"parentMissing","55":0}
+          },
+          "hex": "07060130050772656675736564023130050d31414141414141414141414141023131030602353001023531050572756c65730235340702023531050d706172656e744d697373696e670235350300"
+        },
+        {
+          "readable": {
+            "type": "refused",
+            "writer": "1AAAAAAAAAAAA",
+            "batchNumber": 7,
+            "retryable": false,
+            "reason": "limit",
+            "limit": "batchBytes",
+            "limitValue": 2000000,
+            "current": 1048576
+          },
+          "compact": {
+            "0": "refused",
+            "10": "1AAAAAAAAAAAA",
+            "11": 7,
+            "50": false,
+            "51": "limit",
+            "52": "batchBytes",
+            "53": 1048576,
+            "83": 2000000
+          },
+          "hex": "07080130050772656675736564023130050d3141414141414141414141414102313103070235300102353105056c696d6974023532050a626174636842797465730235330380808001023833038092f401"
+        },
+        {
+          "readable": {"type":"reset","snapshot":null},
+          "compact": {"0":"reset","26":null},
+          "hex": "070201300505726573657402323600"
+        },
+        {
+          "readable": {
+            "type": "presence",
+            "writer": "1BBBBBBBBBBBB",
+            "user": {"id":"bob","name":"Bob"},
+            "state": {"cursor":[3,4]},
+            "drags": {"a": {"id":"1AAAAAAAAAAAA-1","field":"geometry","elements":["1AAAAAAAAAAAA-3-1"]}},
+            "whole": true,
+            "follows": {"writer":"1BBBBBBBBBBBB","batchNumber":2},
+            "serial": 11
+          },
+          "compact": {
+            "0": "presence",
+            "10": "1BBBBBBBBBBBB",
+            "15": 11,
+            "29": {"1":"bob","39":"Bob"},
+            "56": {"cursor":[3,4]},
+            "57": {"a": {"id":"1AAAAAAAAAAAA-1","field":"geometry","elements":["1AAAAAAAAAAAA-3-1"]}},
+            "85": true,
+            "86": {"10":"1BBBBBBBBBBBB","11":2}
+          },
+          "hex": "07080130050870726573656e6365023130050d31424242424242424242424242023135030b023239070201310503626f620233390503426f62023536070106637572736f7206020303030402353707010161070308656c656d656e747306010511314141414141414141414141412d332d31056669656c64050867656f6d65747279026964050f314141414141414141414141412d31023835020238360702023130050d314242424242424242424242420231310302"
+        },
+        {
+          "readable": {
+            "type": "presence",
+            "writer": "1CCCCCCCCCCCC",
+            "user": {"id":"carol"},
+            "state": {"cursor":[5,6]},
+            "drags": {}
+          },
+          "compact": {
+            "0": "presence",
+            "10": "1CCCCCCCCCCCC",
+            "29": {"1":"carol"},
+            "56": {"cursor":[5,6]},
+            "57": {}
+          },
+          "hex": "07050130050870726573656e6365023130050d314343434343434343434343430232390701013105056361726f6c023536070106637572736f720602030503060235370700"
+        },
+        {
+          "readable": {"type":"notice","body":{"text":"maintenance at noon","type":"kept"}},
+          "compact": {"0":"notice","59":{"text":"maintenance at noon","type":"kept"}},
+          "hex": "0702013005066e6f746963650235390702047465787405136d61696e74656e616e6365206174206e6f6f6e047479706505046b657074"
+        },
+        {
+          "readable": {"type":"permission","readOnly":true},
+          "compact": {"0":"permission","49":true},
+          "hex": "07020130050a7065726d697373696f6e02343902"
+        },
+        {
+          "readable": {"type":"maintenance","on":true},
+          "compact": {"0":"maintenance","60":true},
+          "hex": "07020130050b6d61696e74656e616e636502363002"
+        },
+        {
+          "readable": {"type":"closing","reason":"schema","retryable":false},
+          "compact": {"0":"closing","50":false,"51":"schema"},
+          "hex": "070301300507636c6f73696e67023530010235310506736368656d61"
+        },
+        {
+          "readable": {"type":"closing","reason":"full","retryable":true,"retryAfter":7500},
+          "compact": {"0":"closing","50":true,"51":"full","82":7500},
+          "hex": "070401300507636c6f73696e6702353002023531050466756c6c023832038c75"
+        }
+      ]
+    },
+    {
+      "name": "a batch of a server, and what is not an id stays",
+      "messages": [
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "8SSSSSSSSSSSS",
+            "batchNumber": 1,
+            "seen": 0,
+            "purpose": "setup",
+            "operations": [
+              {"type":"create","id":"0000000000000-0","kind":"settings"},
+              {"type":"set","id":5,"field":"name","value":1},
+              {"type":"replace","snapshot":"abc"},
+              {"type":"textInsert","id":"1AAAAAAAAAAAA-1","future":1},
+              {
+                "type": "create",
+                "id": "1AAAAAAAAAAAA-a",
+                "kind": "layer",
+                "place": {"parent":null,"key":"V"}
+              }
+            ]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 1,
+            "12": 0,
+            "13": "setup",
+            "14": [
+              {"0":"create","1":[1,0],"16":"settings"},
+              {"0":"set","1":5,"2":"name","3":1},
+              {"0":"replace","26":"abc"},
+              {"0":"textInsert","1":[2,1],"future":1},
+              {"0":"create","1":"1AAAAAAAAAAAA-a","8":{"6":null,"7":"V"},"16":"layer"}
+            ],
+            "28": ["8SSSSSSSSSSSS","0000000000000","1AAAAAAAAAAAA"]
+          },
+          "hex": "07070130050562617463680231300300023131030102313203000231330505736574757002313406050703013005066372656174650131060203010300023136050873657474696e677307040130050373657401310305013205046e616d65013303010702013005077265706c616365023236050361626307030130050a74657874496e7365727401310602030203010666757475726503010704013005066372656174650131050f314141414141414141414141412d6102313605056c617965720138070201360001370501560232380603050d38535353535353535353535353050d30303030303030303030303030050d31414141414141414141414141"
+        }
+      ]
+    },
+    {
+      "name": "operations of many records",
+      "messages": [
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1BBBBBBBBBBBB",
+            "batchNumber": 2,
+            "seen": 9,
+            "purpose": "edit",
+            "operations": [
+              {
+                "type": "setMany",
+                "selection": {
+                  "rows": [["1AAAAAAAAAAAA-A",[0,[2,3]]],["1CCCCCCCCCCCC-1",[[0,100000]]]],
+                  "ids": ["1AAAAAAAAAAAA-1","item:0001","1BBBBBBBBBBBB-2","1CCCCCCCCCCCC-4"]
+                },
+                "field": "s.color",
+                "value": {"ids":["1AAAAAAAAAAAA-1"],"rows":1}
+              },
+              {"type":"setMany","selection":{"ids":["1AAAAAAAAAAAA-2"]},"field":"s.color"},
+              {
+                "type": "setMany",
+                "selection": {"rows":[["1AAAAAAAAAAAA-A",[1]]]},
+                "field": "p.n",
+                "value": 3
+              }
+            ]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 2,
+            "12": 9,
+            "13": "edit",
+            "14": [
+              {
+                "0": "setMany",
+                "2": "s.color",
+                "3": {"ids":["1AAAAAAAAAAAA-1"],"rows":1},
+                "66": {
+                  "67": [[[1,10],{"$bytes":"AAUD"}],[[2,1],{"$bytes":"AaCNBg=="}]],
+                  "68": [[1,1],"item:0001",[0,2],[2,4]]
+                }
+              },
+              {"0":"setMany","2":"s.color","66":{"68":{"$bytes":"AgQ="}}},
+              {"0":"setMany","2":"p.n","3":3,"66":{"67":[[[1,10],{"$bytes":"BA=="}]]}}
+            ],
+            "28": ["1BBBBBBBBBBBB","1AAAAAAAAAAAA","1CCCCCCCCCCCC"]
+          },
+          "hex": "070701300505626174636802313003000231310302023132030902313305046564697402313406030704013005077365744d616e7901320507732e636f6c6f7201330702036964730601050f314141414141414141414141412d3104726f7773030102363607020236370602060206020301030a0a0300050306020602030203010a0401a08d06023638060406020301030105096974656d3a303030310602030003020602030203040703013005077365744d616e7901320507732e636f6c6f7202363607010236380a0202040704013005077365744d616e7901320503702e6e0133030302363607010236370601060206020301030a0a01040232380603050d31424242424242424242424242050d31414141414141414141414141050d31434343434343434343434343"
+        },
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1BBBBBBBBBBBB",
+            "batchNumber": 3,
+            "seen": 10,
+            "purpose": "edit",
+            "operations": [
+              {"type":"setMany","selection":{"ids":["1CCCCCCCCCCCC-4"]},"field":"p.n","value":4}
+            ]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 3,
+            "12": 10,
+            "13": "edit",
+            "14": [{"0":"setMany","2":"p.n","3":4,"66":{"68":{"$bytes":"BAg="}}}]
+          },
+          "hex": "070601300505626174636802313003000231310303023132030a02313305046564697402313406010704013005077365744d616e7901320503702e6e0133030402363607010236380a020408"
+        },
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1BBBBBBBBBBBB",
+            "batchNumber": 4,
+            "seen": 11,
+            "purpose": "edit",
+            "operations": [
+              {"type":"deleteMany","selection":{"rows":[["1AAAAAAAAAAAA-A",[[0,4]]]]}},
+              {
+                "type": "restoreMany",
+                "selection": {"ids":["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]},
+                "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":1}}
+              }
+            ]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 4,
+            "12": 11,
+            "13": "edit",
+            "14": [
+              {"0":"deleteMany","66":{"67":[[[1,10],{"$bytes":"AQQ="}]]}},
+              {"0":"restoreMany","9":{"18":{"10":0,"11":1}},"66":{"68":{"$bytes":"AgIAAg=="}}}
+            ]
+          },
+          "hex": "070601300505626174636802313003000231310304023132030b023133050465646974023134060207020130050a64656c6574654d616e7902363607010236370601060206020301030a0a02010407030130050b726573746f72654d616e7902363607010236380a040202000201390701023138070202313003000231310301"
+        }
+      ]
+    },
+    {
+      "name": "the lists of selections as bytes",
+      "messages": [
+        {
+          "readable": {
+            "type": "batch",
+            "writer": "1AAAAAAAAAAAA",
+            "batchNumber": 1,
+            "seen": 0,
+            "purpose": "edit",
+            "operations": [
+              {
+                "type": "setMany",
+                "selection": {
+                  "rows": [["1AAAAAAAAAAAA-A",[0,[2,3],10,[4,2],[20,1]]],["1CCCCCCCCCCCC-1",[7,3]]]
+                },
+                "field": "s.color",
+                "value": "red"
+              },
+              {
+                "type": "setMany",
+                "selection": {
+                  "ids": ["1AAAAAAAAAAAA-5","1AAAAAAAAAAAA-3","1BBBBBBBBBBBB-Z8","1AAAAAAAAAAAA-4"]
+                },
+                "field": "s.color",
+                "value": "blue"
+              },
+              {
+                "type": "setMany",
+                "selection": {
+                  "rows": [["1BBBBBBBBBBBB-7",[[0,100000]]]],
+                  "ids": ["1AAAAAAAAAAAA-1","item:0001","1BBBBBBBBBBBB-2"]
+                },
+                "field": "p.n",
+                "value": 1
+              },
+              {
+                "type": "setMany",
+                "selection": {"rows":[["1BBBBBBBBBBBB-7",[63]]],"ids":[]},
+                "field": "p.n",
+                "value": 2
+              }
+            ]
+          },
+          "compact": {
+            "0": "batch",
+            "10": 0,
+            "11": 1,
+            "12": 0,
+            "13": "edit",
+            "14": [
+              {
+                "0": "setMany",
+                "2": "s.color",
+                "3": "red",
+                "66": {"67":[[[0,10],{"$bytes":"AAUDFBsCOQE="}],[[1,1],{"$bytes":"HBI="}]]}
+              },
+              {"0":"setMany","2":"s.color","3":"blue","66":{"68":{"$bytes":"AAoAAwTKDwPHDw=="}}},
+              {
+                "0": "setMany",
+                "2": "p.n",
+                "3": 1,
+                "66": {"67":[[[2,7],{"$bytes":"AaCNBg=="}]],"68":[[0,1],"item:0001",[2,2]]}
+              },
+              {"0":"setMany","2":"p.n","3":2,"66":{"67":[[[2,7],[63]]],"68":[]}}
+            ],
+            "28": ["1AAAAAAAAAAAA","1CCCCCCCCCCCC","1BBBBBBBBBBBB"]
+          },
+          "hex": "070701300505626174636802313003000231310301023132030002313305046564697402313406040704013005077365744d616e7901320507732e636f6c6f720133050372656402363607010236370602060206020300030a0a08000503141b02390106020602030103010a021c120704013005077365744d616e7901320507732e636f6c6f7201330504626c756502363607010236380a0a000a000304ca0f03c70f0704013005077365744d616e7901320503702e6e013303010236360702023637060106020602030203070a0401a08d06023638060306020300030105096974656d3a303030310602030203020704013005077365744d616e7901320503702e6e013303020236360702023637060106020602030203070601033f02363806000232380603050d31414141414141414141414141050d31434343434343434343434343050d31424242424242424242424242"
+        }
+      ]
+    }
+  ],
+  "invalid": [
+    {
+      "name": "an array as a record id of the readable form",
+      "table": [],
+      "form": "readable",
+      "operations": [{"type":"set","id":[0,1]}]
+    },
+    {
+      "name": "a number as a writer of the readable form",
+      "table": [],
+      "form": "readable",
+      "operations": [{"type":"attach","writer":3}]
+    },
+    {
+      "name": "a member named by a number in the readable form",
+      "table": [],
+      "form": "readable",
+      "operations": [{"2":"name","type":"set"}]
+    },
+    {
+      "name": "a record id as text in the compact form",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"set","1":"1AAAAAAAAAAAA-1"}]
+    },
+    {
+      "name": "a writer as text in the compact form",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"attach","10":"1AAAAAAAAAAAA"}]
+    },
+    {
+      "name": "a writer not in the table",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"set","1":[1,1]}]
+    },
+    {
+      "name": "an array of three numbers as a record id",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"set","1":[0,1,2]}]
+    },
+    {
+      "name": "a negative number in an id",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"set","1":[0,-1]}]
+    },
+    {
+      "name": "a member named by its name in the compact form",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"1":[0,1],"type":"set"}]
+    },
+    {
+      "name": "an array in the ids of a selection of the readable form",
+      "table": [],
+      "form": "readable",
+      "operations": [{"type":"setMany","selection":{"ids":[[0,1]]},"field":"name"}]
+    },
+    {
+      "name": "a record id as text in the ids of a selection of the compact form",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"68":["1AAAAAAAAAAAA-1"]}}]
+    },
+    {
+      "name": "a member of a selection named by its name in the compact form",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"ids":[[0,1]]}}]
+    },
+    {
+      "name": "bytes as the rows of an attach of a selection of the readable form",
+      "table": [],
+      "form": "readable",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-A",{"$bytes":"AA=="}]]},
+          "field": "name"
+        }
+      ]
+    },
+    {
+      "name": "bytes as the ids of a selection of the readable form",
+      "table": [],
+      "form": "readable",
+      "operations": [{"type":"setMany","selection":{"ids":{"$bytes":"AAI="}},"field":"name"}]
+    },
+    {
+      "name": "rows of a selection whose bytes end inside a number",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"gA=="}]]}}]
+    },
+    {
+      "name": "a run of rows of a selection without its count",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"AQ=="}]]}}]
+    },
+    {
+      "name": "ids of a selection whose bytes end inside an id",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"68":{"$bytes":"AA=="}}}]
+    },
+    {
+      "name": "a number of more than 10 bytes in a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [
+        {"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"gICAgICAgICAgAA="}]]}}
+      ]
+    },
+    {
+      "name": "a number of a selection not in its shortest form",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"gAA="}]]}}]
+    },
+    {
+      "name": "a run of 0 rows in a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"AQA="}]]}}]
+    },
+    {
+      "name": "a row before 0 in a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"Ag=="}]]}}]
+    },
+    {
+      "name": "a row over 2^53 - 1 in a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"gICAgICAgEA="}]]}}]
+    },
+    {
+      "name": "a run of rows that ends over 2^53 - 1 in a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"67":[[[0,10],{"$bytes":"+f///////z8C"}]]}}]
+    },
+    {
+      "name": "a writer not in the table in the ids bytes of a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"68":{"$bytes":"AgI="}}}]
+    },
+    {
+      "name": "a record number before 0 in the ids bytes of a selection",
+      "table": ["1AAAAAAAAAAAA"],
+      "form": "compact",
+      "operations": [{"0":"setMany","2":"name","66":{"68":{"$bytes":"AAE="}}}]
+    }
+  ]
+}

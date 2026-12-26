@@ -1,0 +1,236 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "replace-block-after-version",
+  "description": "A attaches a block of three rows after the version v1, and B writes a field of its second row. A server restores v1, which does not hold the attach: the attach becomes detached, its revision the replace, and its rows tombstones with their fields. B, who had not seen the replace, writes a field of the first two rows as rows of the attach: the write is kept in them (tombstoned). A, who had not seen it either, detaches the attach, which is detached already (unchanged), then attaches its name again with the same members: the attach is attached, and its rows stay tombstones.",
+  "schema": "drawing",
+  "blocks": {
+    "blk": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+      {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2}
+    ]
+  },
+  "snapshots": {
+    "v1": {
+      "serial": 1,
+      "records": [
+        {
+          "id": "0000000000000-0",
+          "kind": "settings",
+          "live": true,
+          "fields": {"background":"white"},
+          "created": [1,"8SSSSSSSSSSSS",1]
+        },
+        {
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "live": true,
+          "fields": {"name":"Layer 1"},
+          "created": [1,"8SSSSSSSSSSSS",1]
+        }
+      ],
+      "blocks": [],
+      "order": {"$root":["0000000000000-1"]}
+    }
+  },
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 1,
+          "count": 3,
+          "parent": "0000000000000-1",
+          "key": "V"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"1AAAAAAAAAAAA-2","field":"p.n","value":9}]
+    },
+    {
+      "serial": 4,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "job",
+      "operations": [{"type":"replace","snapshot":"v1"}]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[[0,2]]]]},
+          "field": "p.n",
+          "value": 5
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "undo",
+      "operations": [{"type":"detach","attach":"1AAAAAAAAAAAA-1"}]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "redo",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 1,
+          "count": 3,
+          "parent": "0000000000000-1",
+          "key": "V"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"tombstoned"}]},
+    {"serial":6,"operations":[{"status":"unchanged"}]},
+    {"serial":7,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 7,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "base": [4,"8SSSSSSSSSSSS",2]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "base": [4,"8SSSSSSSSSSSS",2]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V11"},
+        "deleted": true,
+        "live": false,
+        "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":5},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "base": [4,"8SSSSSSSSSSSS",2],
+        "writes": {"p.n":[5,"1BBBBBBBBBBBB",2]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V12"},
+        "deleted": true,
+        "live": false,
+        "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":5},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "base": [4,"8SSSSSSSSSSSS",2],
+        "writes": {"p.n":[5,"1BBBBBBBBBBBB",2]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V13"},
+        "deleted": true,
+        "live": false,
+        "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "base": [4,"8SSSSSSSSSSSS",2],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "name": "1AAAAAAAAAAAA-1",
+        "block": "blk",
+        "kind": "figure",
+        "writer": "1AAAAAAAAAAAA",
+        "first": 1,
+        "count": 3,
+        "parent": "0000000000000-1",
+        "key": "V",
+        "attached": true,
+        "revision": [7,"1AAAAAAAAAAAA",3]
+      }
+    ],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3"]
+    }
+  },
+  "digest": "7820409f11ca882443668731d3ec064f003a2a69fdfbc1552b9e68942d6e44fa"
+}

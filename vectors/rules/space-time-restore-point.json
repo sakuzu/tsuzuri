@@ -1,0 +1,135 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "space-time-restore-point",
+  "description": "The undo of a delete of a point brings the point back from its tombstone, on the condition that the delete is its revision: it keeps its id and its place, before a point another writer added after it meanwhile, and its position, bit for bit.",
+  "schema": "space-time",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [5400.25,-3200.5,-12.5,1700000000],
+              [1000000,-2000000.75,0,1700000000.125],
+              [-73519.1,88211.3,-0.3,1700000060.5],
+              [123456.789,-0.001,4807.81,1700003600.001]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexDelete",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "element": "1BBBBBBBBBBBB-1-0",
+          "at": [-4500000.25,7200000.5,-415,1700086400.5]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [
+            [5400.25,-3200.5,-12.5,1700000000],
+            [1000000,-2000000.75,0,1700000000.125],
+            [-4500000.25,7200000.5,-415,1700086400.5],
+            [-73519.1,88211.3,-0.3,1700000060.5],
+            [123456.789,-0.001,4807.81,1700003600.001]
+          ]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[5400.25,-3200.5,-12.5,1700000000]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [1000000,-2000000.75,0,1700000000.125],
+                "revision": [4,"1AAAAAAAAAAAA",3]
+              },
+              {
+                "id": "1BBBBBBBBBBBB-1-0",
+                "in": null,
+                "point": [-4500000.25,7200000.5,-415,1700086400.5],
+                "created": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[-73519.1,88211.3,-0.3,1700000060.5]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": null,
+                "point": [123456.789,-0.001,4807.81,1700003600.001]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "417e26c60edb40c42e9bd4628536d28fa7625013c5e476df04f84db5de36bb9b"
+}

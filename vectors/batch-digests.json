@@ -1,0 +1,33 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "description": "The digest of a batch (protocol.md, section 6.1): the SHA-256 of the canonical bytes of the object of its members writer, batchNumber, seen, purpose and operations, and previousWriters when it has them, in the readable form. The claimed time is not taken, so a resend with another time is the same batch",
+  "cases": [
+    {
+      "name": "readable-without-time",
+      "batch": {
+        "writer": "1BBBBBBBBBBBB",
+        "batchNumber": 4,
+        "seen": 12,
+        "purpose": "edit",
+        "operations": [
+          {
+            "type": "create",
+            "id": "1BBBBBBBBBBBB-7",
+            "kind": "figure",
+            "place": {"parent":"0000000000000-1","key":"V"},
+            "fields": {
+              "geometry": {"type":"Point","coordinates":[1.5,-2]},
+              "p.label": "one"
+            }
+          },
+          {"type":"set","id":"1AAAAAAAAAAAA-3","field":"p.label","value":"two"},
+          {"type":"delete","id":"1AAAAAAAAAAAA-2"}
+        ],
+        "previousWriters": ["1CCCCCCCCCCCC"],
+        "time": 1760000000000
+      },
+      "digested": "07060b62617463684e756d62657203040a6f7065726174696f6e7306030705066669656c647307020867656f6d6574727907020b636f6f7264696e617465730602043ff8000000000000034204747970650505506f696e7407702e6c6162656c05036f6e65026964050f314242424242424242424242422d37046b696e64050666696775726505706c6163650702036b657905015606706172656e74050f303030303030303030303030302d31047479706505066372656174650704056669656c640507702e6c6162656c026964050f314141414141414141414141412d33047479706505037365740576616c7565050374776f0702026964050f314141414141414141414141412d320474797065050664656c6574650f70726576696f7573577269746572730601050d3143434343434343434343434307707572706f7365050465646974047365656e030c06777269746572050d31424242424242424242424242",
+      "digest": "49cec4ecbbee8268da0bea32c8d278635a04e1d0fec71a6a9f2802476204d24f"
+    }
+  ]
+}

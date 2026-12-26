@@ -1,0 +1,79 @@
+{
+  "name": "example.features",
+  "version": "1.0",
+  "coordinateSystem": "plane",
+  "kinds": {
+    "layer": {
+      "parents": ["$root"],
+      "fields": {
+        "name": { "type": "string" }
+      }
+    },
+    "feature": {
+      "parents": ["layer"],
+      "bulk": true,
+      "fields": {
+        "geometry": { "type": "object", "merge": "shape", "points": "coordinates" },
+        "type": { "type": "string" },
+        "name": { "type": "string" },
+        "sourceKey": { "type": "string" }
+      },
+      "prefixes": {
+        "p.": {},
+        "s.": {}
+      },
+      "columns": {
+        "type": { "type": "value", "field": "type" },
+        "geometry": {
+          "type": "shape",
+          "field": "geometry",
+          "name": "type",
+          "others": "geometryKeys",
+          "closedDepth": { "Polygon": 1, "MultiPolygon": 1 }
+        },
+        "style": { "type": "value", "prefix": "s." },
+        "properties": { "type": "struct", "prefix": "p." },
+        "sourceKey": { "type": "value", "field": "sourceKey" }
+      }
+    },
+    "flagged": {
+      "parents": ["layer"],
+      "bulk": true,
+      "fields": {
+        "geometry": { "type": "object", "merge": "shape", "points": "coordinates" },
+        "type": { "type": "string" },
+        "visible": { "type": "boolean" },
+        "locked": { "type": "boolean" }
+      },
+      "prefixes": {
+        "p.": {}
+      },
+      "columns": {
+        "type": { "type": "value", "field": "type" },
+        "geometry": {
+          "type": "shape",
+          "field": "geometry",
+          "name": "type",
+          "closedDepth": { "Polygon": 1, "MultiPolygon": 1 }
+        },
+        "hidden": { "type": "flag", "field": "visible", "inverted": true },
+        "locked": { "type": "flag", "field": "locked" },
+        "properties": { "type": "struct", "prefix": "p." }
+      }
+    },
+    "outlined": {
+      "parents": ["layer"],
+      "bulk": true,
+      "fields": {
+        "outline": { "type": "object", "merge": "shape", "points": "coordinates" }
+      },
+      "prefixes": {
+        "o.": { "type": "object", "merge": "shape", "points": "coordinates" }
+      },
+      "columns": {
+        "outline": { "type": "value", "field": "outline" },
+        "others": { "type": "struct", "prefix": "o." }
+      }
+    }
+  }
+}

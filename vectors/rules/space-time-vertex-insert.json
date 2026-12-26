@@ -1,0 +1,147 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "space-time-vertex-insert",
+  "description": "Two writers add a point after the same point at once: both stay, the later one right after the point it names. A point added before the first point goes first (as shape-insert-both-after-one).",
+  "schema": "space-time",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [5400.25,-3200.5,-12.5,1700000000],
+              [1000000,-2000000.75,0,1700000000.125],
+              [-73519.1,88211.3,-0.3,1700000060.5],
+              [123456.789,-0.001,4807.81,1700003600.001]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "after": "1AAAAAAAAAAAA-1-0",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "at": [-4500000.5,7200000.25,8848.86,1700086400]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "after": "1AAAAAAAAAAAA-1-0",
+          "element": "1BBBBBBBBBBBB-1-0",
+          "at": [-4500000.25,7200000.5,-415,1700086400.5]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "before": "1AAAAAAAAAAAA-1-0",
+          "element": "1CCCCCCCCCCCC-1-0",
+          "at": [3000000,-3000000,1e-9,1699999999.999]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [
+            [3000000,-3000000,1e-9,1699999999.999],
+            [5400.25,-3200.5,-12.5,1700000000],
+            [-4500000.25,7200000.5,-415,1700086400.5],
+            [-4500000.5,7200000.25,8848.86,1700086400],
+            [1000000,-2000000.75,0,1700000000.125],
+            [-73519.1,88211.3,-0.3,1700000060.5],
+            [123456.789,-0.001,4807.81,1700003600.001]
+          ]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {
+                "id": "1CCCCCCCCCCCC-1-0",
+                "in": null,
+                "point": [3000000,-3000000,1e-9,1699999999.999],
+                "created": [4,"1CCCCCCCCCCCC",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[5400.25,-3200.5,-12.5,1700000000]},
+              {
+                "id": "1BBBBBBBBBBBB-1-0",
+                "in": null,
+                "point": [-4500000.25,7200000.5,-415,1700086400.5],
+                "created": [3,"1BBBBBBBBBBBB",1]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-0",
+                "in": null,
+                "point": [-4500000.5,7200000.25,8848.86,1700086400],
+                "created": [2,"1AAAAAAAAAAAA",2]
+              },
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1000000,-2000000.75,0,1700000000.125]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[-73519.1,88211.3,-0.3,1700000060.5]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": null,
+                "point": [123456.789,-0.001,4807.81,1700003600.001]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "e07808ccb7fe4f28684f3c99724a1c3f265f7ba9a885b422e60a40fed1843b76"
+}

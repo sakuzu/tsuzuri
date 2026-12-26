@@ -1,0 +1,220 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "set-many-rows",
+  "description": "A setMany names rows of an attach, by the name of the attach (the id of its first record), by their numbers and runs of numbers, and writes each row it names. Once the attach is detached, what it writes to its rows is kept in them (tombstoned), and shows when it is attached again.",
+  "schema": "drawing",
+  "blocks": {
+    "blk": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+      {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":2},
+      {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":3}
+    ]
+  },
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 1,
+          "count": 4,
+          "parent": "0000000000000-1",
+          "key": "V"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[0,[2,2]]]]},
+          "field": "p.n",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "undo",
+      "operations": [{"type":"detach","attach":"1AAAAAAAAAAAA-1"}]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[[0,4]]]]},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 5,
+      "purpose": "redo",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 1,
+          "count": 4,
+          "parent": "0000000000000-1",
+          "key": "V"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"tombstoned"}]},
+    {"serial":6,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V11"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":7,"s.color":"red"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"s.color":[5,"1BBBBBBBBBBBB",2],"p.n":[3,"1BBBBBBBBBBBB",1]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V12"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1,"s.color":"red"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"s.color":[5,"1BBBBBBBBBBBB",2]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V13"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[2,2]},"p.n":7,"s.color":"red"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"s.color":[5,"1BBBBBBBBBBBB",2],"p.n":[3,"1BBBBBBBBBBBB",1]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[2,2]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V14"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[3,3]},"p.n":7,"s.color":"red"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"s.color":[5,"1BBBBBBBBBBBB",2],"p.n":[3,"1BBBBBBBBBBBB",1]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,3]}]
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "name": "1AAAAAAAAAAAA-1",
+        "block": "blk",
+        "kind": "figure",
+        "writer": "1AAAAAAAAAAAA",
+        "first": 1,
+        "count": 4,
+        "parent": "0000000000000-1",
+        "key": "V",
+        "attached": true,
+        "revision": [6,"1AAAAAAAAAAAA",3]
+      }
+    ],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2","1AAAAAAAAAAAA-3","1AAAAAAAAAAAA-4"]
+    }
+  },
+  "digest": "34548e266de3d8e656359bd39d3cb3c984ee52abcb2cebb07ee3847008b1f9ba"
+}

@@ -1,0 +1,45 @@
+# Changelog
+
+All notable changes to the Tsuzuri protocol, its schema and its test vectors are recorded here. This
+file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The versions are those of the
+protocol ([section 20](spec/protocol.md#20-versions-of-the-protocol)), apart from the versions of
+its implementations, and each version published is tagged `vX.Y.Z`.
+
+## [1.0.0] - 2026-12-26
+
+The first version. The same batches give the same document for as long as the major version is 1.
+
+### Added
+
+What the protocol holds:
+
+- Documents of records: a kind, named fields, and a place under a parent, in the order of a key
+  (section 5). The values are those of Tabane (section 4)
+- Batches of operations on records, on shapes point by point, on texts character by character, on
+  many records at once, and on blocks of rows (sections 6 and 7)
+- The rules that apply the batches in the order of one serial, with the result of every operation,
+  and a summary and a digest of the state (section 8)
+- The state a writer is shown before its batches have their serials (section 9), and its undo
+  (section 10)
+- The messages of a connection and their compact form (section 11), and how a replica catches up
+  (section 12)
+- Snapshots, whose rows may be those of the imports, and a store of blocks named by their content
+  (section 13)
+- Versions of a document (section 14), the log and the chain of its digests (section 15), presence
+  (section 16), work offline (section 17) and imports (section 18)
+- What a sequencer must do, and its capabilities (section 19), and what an extension may add
+  (section 22)
+- The schema: the kinds and their parents, the fields with their types and merges, the columns of
+  blocks, and the axes of points ([spec/schema.md](spec/schema.md))
+- Test vectors of the rules, of keys, of rows, of the files of a store of blocks and of the compact
+  form ([vectors/](vectors/README.md))
+
+What it leaves to the user:
+
+- The meaning of the records, of the numbers of a point and of a credential
+- Where versions, comments, titles and permissions are kept
+
+### Limits
+
+- The vectors do not cover the exchange of messages between a sequencer and a client (section 21)
+- An upload of a block that stopped begins again from the start (section 13.2)

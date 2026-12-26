@@ -1,0 +1,122 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "migrate-keeps-last-writes",
+  "description": "A deletes a layer; a server migrates the document to a new major version of its schema, with a snapshot of the state; A, who saw the migrate, restores the layer under the condition that its delete is the revision. The migrate is the revision of nothing, so the condition holds and the layer is restored. B then renames it: the batches after the migrate are read with the schema the vector names, of which the new major version changes no kind and no field.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"delete","id":"0000000000000-1"}]
+    },
+    {
+      "serial": 3,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "job",
+      "operations": [
+        {"type":"migrate","snapshot":"m2","schema":{"name":"example.drawing","version":"2.0"}}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "0000000000000-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"Layer 2"}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 2"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"$deleted":[4,"1AAAAAAAAAAAA",2],"name":[5,"1BBBBBBBBBBBB",1]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "db72f03e1c6b16a53395772c2a08a0fca763fa13a7777fe47711ddddcb972c11",
+  "snapshots": {
+    "m2": {
+      "serial": 2,
+      "records": [
+        {
+          "id": "0000000000000-0",
+          "kind": "settings",
+          "live": true,
+          "fields": {"background":"white"},
+          "created": [1,"8SSSSSSSSSSSS",1]
+        },
+        {
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "deleted": true,
+          "live": false,
+          "fields": {"name":"Layer 1"},
+          "created": [1,"8SSSSSSSSSSSS",1],
+          "writes": {"$deleted":[2,"1AAAAAAAAAAAA",1]}
+        }
+      ],
+      "blocks": [],
+      "order": {"$root":["0000000000000-1"]}
+    }
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-typing-runs",
+  "description": "Two writers type at the same place at once, each character after the one it typed before, their batches taken in turn: the run of each writer stays together, and the later run goes first.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1AAAAAAAAAAAA-1-0",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": "x"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1AAAAAAAAAAAA-1-0",
+          "character": "1AAAAAAAAAAAA-2-0",
+          "text": "b"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1BBBBBBBBBBBB-1-0",
+          "character": "1BBBBBBBBBBBB-2-0",
+          "text": "y"
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1AAAAAAAAAAAA-2-0",
+          "character": "1AAAAAAAAAAAA-3-0",
+          "text": "c"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1xyabc"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L"},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a"},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"},
+              {"id":"1BBBBBBBBBBBB-1-0","text":"x","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1BBBBBBBBBBBB-2-0","text":"y","created":[5,"1BBBBBBBBBBBB",2]},
+              {"id":"1AAAAAAAAAAAA-1-0","text":"a","created":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"1AAAAAAAAAAAA-2-0","text":"b","created":[4,"1AAAAAAAAAAAA",2]},
+              {"id":"1AAAAAAAAAAAA-3-0","text":"c","created":[6,"1AAAAAAAAAAAA",3]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "e5e145c83c982a97471ad567ce68dd69aabb95fe0054c9cf35a3fce8406ef11e"
+}

@@ -1,0 +1,180 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "offline-element-after-replace",
+  "description": "The document is replaced by a version that does not hold a point added after it. A batch written before the replace and applied after it that moves that point names an element the field does not have: the move is skipped alone (missing), and is not kept in a tombstone. Its move of a point the version holds is applied.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0]]}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "after": "1AAAAAAAAAAAA-1-0",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "at": [5,0]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "job",
+      "operations": [{"type":"replace","snapshot":"v2"}]
+    },
+    {
+      "serial": 5,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "at": [5,5]
+        },
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,5]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"missing"},{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "base": [4,"8SSSSSSSSSSSS",2]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "base": [4,"8SSSSSSSSSSSS",2]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,5]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "base": [4,"8SSSSSSSSSSSS",2],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,5],"revision":[5,"1CCCCCCCCCCCC",1]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "723f023e41e28fe71a1f8e7571e8db9296402df0c93c4eeca6306120e05c83af",
+  "snapshots": {
+    "v2": {
+      "serial": 2,
+      "records": [
+        {
+          "id": "0000000000000-0",
+          "kind": "settings",
+          "live": true,
+          "fields": {"background":"white"},
+          "created": [1,"8SSSSSSSSSSSS",1]
+        },
+        {
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "live": true,
+          "fields": {"name":"Layer 1"},
+          "created": [1,"8SSSSSSSSSSSS",1]
+        },
+        {
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "live": true,
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0]]}},
+          "created": [2,"1AAAAAAAAAAAA",1],
+          "shapes": {
+            "geometry": {
+              "root": "list",
+              "elements": [
+                {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+                {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,0]}
+              ]
+            }
+          }
+        }
+      ],
+      "blocks": [],
+      "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+    }
+  }
+}

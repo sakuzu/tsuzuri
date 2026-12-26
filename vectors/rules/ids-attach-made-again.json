@@ -1,0 +1,275 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "ids-attach-made-again",
+  "description": "An instance wrote offline as A: an import, a move of a point of a row, a setMany, a deleteMany and a restoreMany of its rows, the undo of the import and its redo. Its replica makes them again as D after writerInUse: no block is written again, and the attach of the same block takes the name of the first id of D (D-1) with the writer and the first number of D; the redo, the detach and the rows of the selections name it, the move names the point by the writer D and the batch 0, and the condition names the batch made again. The ids of the elements of the writer before name no point of the rows, and a move that names one is skipped alone (missing).",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"a"}]
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1DDDDDDDDDDDD",
+          "first": 1,
+          "count": 3,
+          "parent": "0000000000000-1",
+          "key": "W"
+        }
+      ],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 3
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1DDDDDDDDDDDD-2",
+          "field": "geometry",
+          "element": "1DDDDDDDDDDDD-0-1",
+          "at": [10,5]
+        }
+      ],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 4
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1DDDDDDDDDDDD-1",[[0,2]]]]},
+          "field": "p.n",
+          "value": 7
+        }
+      ],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 5
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"deleteMany","selection":{"rows":[["1DDDDDDDDDDDD-1",[2]]]}}],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 6
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 5,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "restoreMany",
+          "selection": {"rows":[["1DDDDDDDDDDDD-1",[2]]]},
+          "condition": {"revision":{"writer":"1DDDDDDDDDDDD","batchNumber":4}}
+        }
+      ],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 7
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 6,
+      "seen": 2,
+      "purpose": "undo",
+      "operations": [{"type":"detach","attach":"1DDDDDDDDDDDD-1"}],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 8
+    },
+    {
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 7,
+      "seen": 2,
+      "purpose": "redo",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1DDDDDDDDDDDD",
+          "first": 1,
+          "count": 3,
+          "parent": "0000000000000-1",
+          "key": "W"
+        }
+      ],
+      "previousWriters": ["1AAAAAAAAAAAA"],
+      "serial": 9
+    },
+    {
+      "serial": 10,
+      "writer": "1DDDDDDDDDDDD",
+      "batchNumber": 8,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1DDDDDDDDDDDD-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-0-1",
+          "at": [10,9]
+        }
+      ],
+      "previousWriters": ["1AAAAAAAAAAAA"]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"applied"}]},
+    {"serial":7,"operations":[{"status":"applied","lost":[]}]},
+    {"serial":8,"operations":[{"status":"applied"}]},
+    {"serial":9,"operations":[{"status":"applied"}]},
+    {"serial":10,"operations":[{"status":"missing"}]}
+  ],
+  "state": {
+    "serial": 10,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"a"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"name":[2,"1AAAAAAAAAAAA",1]}
+      },
+      {
+        "id": "1DDDDDDDDDDDD-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"W11"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0],[20,0]]},"p.n":7},
+        "created": [3,"1DDDDDDDDDDDD",1],
+        "writes": {"p.n":[5,"1DDDDDDDDDDDD",3]},
+        "block": "1DDDDDDDDDDDD-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1DDDDDDDDDDDD-0-0","in":null,"point":[0,0]},
+              {"id":"1DDDDDDDDDDDD-0-1","in":null,"point":[10,0]},
+              {"id":"1DDDDDDDDDDDD-0-2","in":null,"point":[20,0]}
+            ]
+          }
+        }
+      },
+      {
+        "id": "1DDDDDDDDDDDD-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"W12"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,1],[10,5],[20,1]]},"p.n":7},
+        "created": [3,"1DDDDDDDDDDDD",1],
+        "writes": {"p.n":[5,"1DDDDDDDDDDDD",3]},
+        "block": "1DDDDDDDDDDDD-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1DDDDDDDDDDDD-0-0","in":null,"point":[0,1]},
+              {"id":"1DDDDDDDDDDDD-0-1","in":null,"point":[10,5],"revision":[4,"1DDDDDDDDDDDD",2]},
+              {"id":"1DDDDDDDDDDDD-0-2","in":null,"point":[20,1]}
+            ]
+          }
+        }
+      },
+      {
+        "id": "1DDDDDDDDDDDD-3",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"W13"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,2],[10,2],[20,2]]}},
+        "created": [3,"1DDDDDDDDDDDD",1],
+        "writes": {"$deleted":[7,"1DDDDDDDDDDDD",5]},
+        "block": "1DDDDDDDDDDDD-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1DDDDDDDDDDDD-0-0","in":null,"point":[0,2]},
+              {"id":"1DDDDDDDDDDDD-0-1","in":null,"point":[10,2]},
+              {"id":"1DDDDDDDDDDDD-0-2","in":null,"point":[20,2]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "name": "1DDDDDDDDDDDD-1",
+        "block": "blk",
+        "kind": "figure",
+        "writer": "1DDDDDDDDDDDD",
+        "first": 1,
+        "count": 3,
+        "parent": "0000000000000-1",
+        "key": "W",
+        "attached": true,
+        "revision": [9,"1DDDDDDDDDDDD",7]
+      }
+    ],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1DDDDDDDDDDDD-1","1DDDDDDDDDDDD-2","1DDDDDDDDDDDD-3"]
+    }
+  },
+  "digest": "1382e463485fa16935805103055823a31812da6e87d47a80b86b2b9890d5216f",
+  "blocks": {
+    "blk": [
+      {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0],[20,0]]}},
+      {"geometry":{"type":"LineString","coordinates":[[0,1],[10,1],[20,1]]}},
+      {"geometry":{"type":"LineString","coordinates":[[0,2],[10,2],[20,2]]}}
+    ]
+  }
+}

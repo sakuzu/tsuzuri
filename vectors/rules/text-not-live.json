@@ -1,0 +1,132 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-not-live",
+  "description": "Characters written to a record that is not live are kept in its tombstone (tombstoned), and show when the record comes back. A delete of a character after a delete of its record in the same batch changes nothing (unchanged): the character comes back with the record.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"delete","id":"0000000000000-1"}]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": "!"
+        },
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0"]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "restore",
+          "id": "0000000000000-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {"type":"delete","id":"0000000000000-1"},
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-1"]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"tombstoned"},{"status":"tombstoned"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"},{"status":"unchanged"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "deleted": true,
+        "live": false,
+        "fields": {"name":"ayer 1!"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"$deleted":[5,"1CCCCCCCCCCCC",1]},
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L","deleted":true,"revision":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a"},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"},
+              {"id":"1BBBBBBBBBBBB-1-0","text":"!","created":[3,"1BBBBBBBBBBBB",1]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "49a4057c29c3742a6ef4e428b517607dcb8dbe84f7135fe1d757cba9a432550b"
+}

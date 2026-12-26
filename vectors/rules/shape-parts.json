@@ -1,0 +1,231 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "shape-parts",
+  "description": "The rings and parts of a shape are elements too: a writer adds a hole to one polygon while another deletes the other polygon. A move of a point of the deleted polygon, and a hole added to it, that come after the delete are kept in its tombstone (tombstoned).",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {
+            "geometry": {
+              "type": "MultiPolygon",
+              "coordinates": [[[[0,0],[10,0],[0,10],[0,0]]],[[[100,0],[110,0],[100,10],[100,0]]]]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-1-0",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "value": [[1,1],[2,1],[1,2],[1,1]]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partDelete",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-6"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-8",
+          "at": [101,1]
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "in": "1AAAAAAAAAAAA-1-6",
+          "after": "1AAAAAAAAAAAA-1-7",
+          "element": "1CCCCCCCCCCCC-2-0",
+          "value": [[0,0],[1,0],[0,1],[0,0]]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"tombstoned"}]},
+    {"serial":6,"operations":[{"status":"tombstoned"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0],[10,0],[0,10],[0,0]],[[1,1],[2,1],[1,2],[1,1]]]]
+          }
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-1","point":[10,0]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[0,10]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-2-0","in":"1AAAAAAAAAAAA-1-0","created":[3,"1AAAAAAAAAAAA",2]},
+              {
+                "id": "1AAAAAAAAAAAA-2-1",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [1,1],
+                "created": [3,"1AAAAAAAAAAAA",2]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-2",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [2,1],
+                "created": [3,"1AAAAAAAAAAAA",2]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-3",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [1,2],
+                "created": [3,"1AAAAAAAAAAAA",2]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-4",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [1,1],
+                "created": [3,"1AAAAAAAAAAAA",2]
+              },
+              {"id":"1AAAAAAAAAAAA-1-6","in":null,"deleted":true,"revision":[4,"1BBBBBBBBBBBB",1]},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6"},
+              {
+                "id": "1AAAAAAAAAAAA-1-8",
+                "in": "1AAAAAAAAAAAA-1-7",
+                "point": [101,1],
+                "revision": [5,"1CCCCCCCCCCCC",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-7","point":[110,0]},
+              {"id":"1AAAAAAAAAAAA-1-A","in":"1AAAAAAAAAAAA-1-7","point":[100,10]},
+              {"id":"1AAAAAAAAAAAA-1-B","in":"1AAAAAAAAAAAA-1-7","point":[100,0]},
+              {"id":"1CCCCCCCCCCCC-2-0","in":"1AAAAAAAAAAAA-1-6","created":[6,"1CCCCCCCCCCCC",2]},
+              {
+                "id": "1CCCCCCCCCCCC-2-1",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [0,0],
+                "created": [6,"1CCCCCCCCCCCC",2]
+              },
+              {
+                "id": "1CCCCCCCCCCCC-2-2",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [1,0],
+                "created": [6,"1CCCCCCCCCCCC",2]
+              },
+              {
+                "id": "1CCCCCCCCCCCC-2-3",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [0,1],
+                "created": [6,"1CCCCCCCCCCCC",2]
+              },
+              {
+                "id": "1CCCCCCCCCCCC-2-4",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [0,0],
+                "created": [6,"1CCCCCCCCCCCC",2]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "5183f9709b36e8a3a26ccd6a374447bc3efa25dd17be178639035215f5c3a325"
+}

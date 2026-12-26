@@ -1,0 +1,119 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "plane-same-point",
+  "description": "Two writers move the same point at once: the move the sequencer took later stays; the move of another point stays too (as shape-same-point).",
+  "schema": "plane",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [5400.25,-3200.5],
+              [1000000,-2000000.75],
+              [-73519.1,88211.3],
+              [123456.789,-0.001]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [5400.75,-3199.125]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [999999.5,-2000001.25]
+        },
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-2",
+          "at": [-4500000.5,7200000.25]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"},{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [
+            [5400.25,-3200.5],
+            [999999.5,-2000001.25],
+            [-4500000.5,7200000.25],
+            [123456.789,-0.001]
+          ]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[5400.25,-3200.5]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [999999.5,-2000001.25],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-1-2",
+                "in": null,
+                "point": [-4500000.5,7200000.25],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-3","in":null,"point":[123456.789,-0.001]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "5d0219d6630bf17871092f807181011ee1ef11fbbcd8c135db538bc33d0d8814"
+}

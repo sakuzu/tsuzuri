@@ -1,0 +1,108 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "offline-later-stays",
+  "description": "A writer comes back after writing offline: its batch has its serial when it arrives, so a field another writer wrote while it was away takes the offline value; a field nobody wrote takes it too, and what the other writer wrote to other targets stays.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"1AAAAAAAAAAAA-1","field":"name","value":"online"}]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"opacity","value":0.5}]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"name","value":"offline"},
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"offline"}
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"},{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1","opacity":0.5},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"opacity":[4,"1BBBBBBBBBBBB",2]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"name":"offline","p.note":"offline"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"name":[5,"1AAAAAAAAAAAA",2],"p.note":[5,"1AAAAAAAAAAAA",2]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "4b314a9d91ab7b04e46e32b0db91d705c68fadd71daeba44410da6d5824911c7"
+}

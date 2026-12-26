@@ -1,0 +1,210 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "plane-part-insert",
+  "description": "A writer adds a list to one part while another deletes the other part. A move of a point of the deleted part, and a list added to it, that come after the delete are kept in its tombstone (as shape-parts).",
+  "schema": "plane",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": [
+              [[[5400.25,-3200.5],[1000000,-2000000.75],[-73519.1,88211.3],[5400.25,-3200.5]]],
+              [[[65536.5,-65536.5],[-10000000,10000000],[0.5,-0.5],[65536.5,-65536.5]]]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "in": "1AAAAAAAAAAAA-1-0",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "value": [
+            [2500000.125,-1250000.0625],
+            [-999.999,999.999],
+            [7777777.7,-7777777.7],
+            [2500000.125,-1250000.0625]
+          ]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"partDelete","id":"1AAAAAAAAAAAA-1","field":"shape","element":"1AAAAAAAAAAAA-1-6"}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-8",
+          "at": [42.42,-42.42]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "in": "1AAAAAAAAAAAA-1-6",
+          "after": "1AAAAAAAAAAAA-1-7",
+          "element": "1CCCCCCCCCCCC-2-0",
+          "value": [
+            [123456.789,-0.001],
+            [5400.75,-3199.125],
+            [999999.5,-2000001.25],
+            [123456.789,-0.001]
+          ]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"tombstoned"}]},
+    {"serial":5,"operations":[{"status":"tombstoned"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": [
+            [
+              [[5400.25,-3200.5],[1000000,-2000000.75],[-73519.1,88211.3],[5400.25,-3200.5]],
+              [
+                [2500000.125,-1250000.0625],
+                [-999.999,999.999],
+                [7777777.7,-7777777.7],
+                [2500000.125,-1250000.0625]
+              ]
+            ]
+          ]
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[5400.25,-3200.5]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-1","point":[1000000,-2000000.75]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[-73519.1,88211.3]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":"1AAAAAAAAAAAA-1-1","point":[5400.25,-3200.5]},
+              {"id":"1AAAAAAAAAAAA-2-0","in":"1AAAAAAAAAAAA-1-0","created":[2,"1AAAAAAAAAAAA",2]},
+              {
+                "id": "1AAAAAAAAAAAA-2-1",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [2500000.125,-1250000.0625],
+                "created": [2,"1AAAAAAAAAAAA",2]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-2",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [-999.999,999.999],
+                "created": [2,"1AAAAAAAAAAAA",2]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-3",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [7777777.7,-7777777.7],
+                "created": [2,"1AAAAAAAAAAAA",2]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-2-4",
+                "in": "1AAAAAAAAAAAA-2-0",
+                "point": [2500000.125,-1250000.0625],
+                "created": [2,"1AAAAAAAAAAAA",2]
+              },
+              {"id":"1AAAAAAAAAAAA-1-6","in":null,"deleted":true,"revision":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6"},
+              {
+                "id": "1AAAAAAAAAAAA-1-8",
+                "in": "1AAAAAAAAAAAA-1-7",
+                "point": [42.42,-42.42],
+                "revision": [4,"1CCCCCCCCCCCC",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-7","point":[-10000000,10000000]},
+              {"id":"1AAAAAAAAAAAA-1-A","in":"1AAAAAAAAAAAA-1-7","point":[0.5,-0.5]},
+              {"id":"1AAAAAAAAAAAA-1-B","in":"1AAAAAAAAAAAA-1-7","point":[65536.5,-65536.5]},
+              {"id":"1CCCCCCCCCCCC-2-0","in":"1AAAAAAAAAAAA-1-6","created":[5,"1CCCCCCCCCCCC",2]},
+              {
+                "id": "1CCCCCCCCCCCC-2-1",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [123456.789,-0.001],
+                "created": [5,"1CCCCCCCCCCCC",2]
+              },
+              {
+                "id": "1CCCCCCCCCCCC-2-2",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [5400.75,-3199.125],
+                "created": [5,"1CCCCCCCCCCCC",2]
+              },
+              {
+                "id": "1CCCCCCCCCCCC-2-3",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [999999.5,-2000001.25],
+                "created": [5,"1CCCCCCCCCCCC",2]
+              },
+              {
+                "id": "1CCCCCCCCCCCC-2-4",
+                "in": "1CCCCCCCCCCCC-2-0",
+                "point": [123456.789,-0.001],
+                "created": [5,"1CCCCCCCCCCCC",2]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "1984b1f68ac5ca875edd74ff1a9f1ded8c7d14df61970fa7d75a52d74e803066"
+}

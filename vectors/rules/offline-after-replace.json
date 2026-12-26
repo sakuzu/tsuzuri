@@ -1,0 +1,148 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "offline-after-replace",
+  "description": "The document is replaced by a version: every target is last written by the replace, and a record the version does not hold (made after it) becomes a tombstone with its fields. A batch written before the replace and applied after it is applied as any other: its writes stay, and its write of the record made after the version is kept in the tombstone (tombstoned). A field merged by max keeps the larger of the value before and the value of the version.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"max","id":"0000000000000-0","field":"counter.figure","value":3}]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"max","id":"0000000000000-0","field":"counter.figure","value":8}]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"0000000000000-1","field":"name","value":"B"},
+        {
+          "type": "create",
+          "id": "1BBBBBBBBBBBB-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"k"},
+          "fields": {"name":"y"}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 4,
+      "purpose": "job",
+      "operations": [{"type":"replace","snapshot":"v2"}]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"0000000000000-1","field":"name","value":"A"},
+        {"type":"set","id":"0000000000000-1","field":"opacity","value":0.2},
+        {"type":"set","id":"1BBBBBBBBBBBB-1","field":"name","value":"z"}
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"applied"},{"status":"applied"},{"status":"tombstoned"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white","counter.figure":8},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "base": [5,"8SSSSSSSSSSSS",2]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"A","opacity":0.2},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "base": [5,"8SSSSSSSSSSSS",2],
+        "writes": {"name":[6,"1AAAAAAAAAAAA",3],"opacity":[6,"1AAAAAAAAAAAA",3]}
+      },
+      {
+        "id": "1BBBBBBBBBBBB-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"k"},
+        "deleted": true,
+        "live": false,
+        "fields": {"name":"z"},
+        "created": [4,"1BBBBBBBBBBBB",1],
+        "base": [5,"8SSSSSSSSSSSS",2],
+        "writes": {"name":[6,"1AAAAAAAAAAAA",3]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1BBBBBBBBBBBB-1"]}
+  },
+  "digest": "f91338ca414c829ae32aecec9a2c62d14668dbac23b0b4e0d6232905536b11b6",
+  "snapshots": {
+    "v2": {
+      "serial": 2,
+      "records": [
+        {
+          "id": "0000000000000-0",
+          "kind": "settings",
+          "live": true,
+          "fields": {"background":"white","counter.figure":3},
+          "created": [1,"8SSSSSSSSSSSS",1],
+          "writes": {"counter.figure":[2,"1AAAAAAAAAAAA",1]}
+        },
+        {
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "live": true,
+          "fields": {"name":"Layer 1"},
+          "created": [1,"8SSSSSSSSSSSS",1]
+        }
+      ],
+      "blocks": [],
+      "order": {"$root":["0000000000000-1"]}
+    }
+  }
+}

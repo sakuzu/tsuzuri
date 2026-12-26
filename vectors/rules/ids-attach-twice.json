@@ -1,0 +1,229 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "ids-attach-twice",
+  "description": "An attach of the name of an attach attached now (the id of its first record) is not attached again, and an attach whose rows overlap the range of another of the writer is not attached. The same block is attached again under another name, with ids of its own.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk1",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 10,
+          "count": 2,
+          "parent": "0000000000000-1",
+          "key": "k"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk1",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 10,
+          "count": 2,
+          "parent": "0000000000000-1",
+          "key": "k"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk2",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 11,
+          "count": 2,
+          "parent": "0000000000000-1",
+          "key": "k"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk1",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 20,
+          "count": 2,
+          "parent": "0000000000000-1",
+          "key": "k"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"exists","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"exists","operation":0}},
+    {"serial":5,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-A",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"k11"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "block": "1AAAAAAAAAAAA-A",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-B",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"k12"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "block": "1AAAAAAAAAAAA-A",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-M",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"k11"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+        "created": [5,"1AAAAAAAAAAAA",4],
+        "block": "1AAAAAAAAAAAA-M",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-N",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"k12"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+        "created": [5,"1AAAAAAAAAAAA",4],
+        "block": "1AAAAAAAAAAAA-M",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "name": "1AAAAAAAAAAAA-A",
+        "block": "blk1",
+        "kind": "figure",
+        "writer": "1AAAAAAAAAAAA",
+        "first": 10,
+        "count": 2,
+        "parent": "0000000000000-1",
+        "key": "k",
+        "attached": true,
+        "revision": [2,"1AAAAAAAAAAAA",1]
+      },
+      {
+        "name": "1AAAAAAAAAAAA-M",
+        "block": "blk1",
+        "kind": "figure",
+        "writer": "1AAAAAAAAAAAA",
+        "first": 20,
+        "count": 2,
+        "parent": "0000000000000-1",
+        "key": "k",
+        "attached": true,
+        "revision": [5,"1AAAAAAAAAAAA",4]
+      }
+    ],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-A","1AAAAAAAAAAAA-M","1AAAAAAAAAAAA-B","1AAAAAAAAAAAA-N"]
+    }
+  },
+  "digest": "c3648c3df3e085d9d68526414f9de2fb3f58fd121783d07510cbace1492bb9cf",
+  "blocks": {
+    "blk1": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1}
+    ],
+    "blk2": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1}
+    ]
+  }
+}

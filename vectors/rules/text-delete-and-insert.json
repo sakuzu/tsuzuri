@@ -1,0 +1,104 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-delete-and-insert",
+  "description": "A writer deletes characters while another adds after one of them: a deleted character stays as a tombstone, so what is added after it keeps its place.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": [
+            "8SSSSSSSSSSSS-1-1",
+            "8SSSSSSSSSSSS-1-2",
+            "8SSSSSSSSSSSS-1-3",
+            "8SSSSSSSSSSSS-1-4"
+          ]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-3",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": "X"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"LX 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L"},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a","deleted":true,"revision":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y","deleted":true,"revision":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e","deleted":true,"revision":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"1BBBBBBBBBBBB-1-0","text":"X","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r","deleted":true,"revision":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "625bc31d1a66fd3bfe03595187d72e8337dda19c3a434cf1a86b54e6d77e6df5"
+}

@@ -1,0 +1,113 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "axes-checked-before-not-live",
+  "description": "The points written to a record that is not live are checked as any other, before the write is kept in the tombstone: a move or a set whose points do not fit is malformed and skips its batch; a move that fits is kept in the tombstone (tombstoned).",
+  "schema": "axes",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1],[10,0,2]],"axes":{"z":"EXAMPLE:height"}}}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"delete","id":"1AAAAAAAAAAAA-1"}]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,0]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "value": {"coordinates":[[0,0]],"axes":{"z":"EXAMPLE:height"}}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [10,0,3]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":5,"operations":[{"status":"tombstoned"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "deleted": true,
+        "live": false,
+        "fields": {"shape":{"axes":{"z":"EXAMPLE:height"},"coordinates":[[0,0,1],[10,0,3]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[2,"1AAAAAAAAAAAA",2]},
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,1]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,0,3],"revision":[5,"1BBBBBBBBBBBB",3]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "4f362d083ec78ce5b47a416105619b7dc9823056dacf6ea10c27fe56f1db4124"
+}

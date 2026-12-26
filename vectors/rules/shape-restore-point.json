@@ -1,0 +1,191 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "shape-restore-point",
+  "description": "The undo of a delete of a point brings the point back from its tombstone, on the condition that the delete is its revision: it keeps its id and its place, before a point another writer added after it meanwhile. A restore without a condition, or of a point as a list, is malformed.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0],[20,0],[30,0]]}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexDelete",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "element": "1BBBBBBBBBBBB-1-0",
+          "at": [15,0]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 4,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 4,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 6,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "vertexRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-2"
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 6,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partRestore",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-2",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":2}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"conditionFailed"}]},
+    {"serial":6,"operations":[{"status":"applied"}]},
+    {"serial":7,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":8,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 8,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {
+          "geometry": {"type":"LineString","coordinates":[[0,0],[10,0],[15,0],[20,0],[30,0]]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,0],"revision":[6,"1AAAAAAAAAAAA",3]},
+              {"id":"1BBBBBBBBBBBB-1-0","in":null,"point":[15,0],"created":[4,"1BBBBBBBBBBBB",1]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[20,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":null,"point":[30,0]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "c7db47bc837a143366f68a05ae87fbbfcc82f3c8cc620151f389b482021e9961"
+}

@@ -1,0 +1,141 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-invalid",
+  "description": "Malformed operations: a value of the wrong type, an operation of a type the protocol does not define, a restore without its condition, a field name of the protocol, a kind name of the protocol, a key ending with 0, and a condition on an operation that takes none (a max, a set).",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":5}]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"textReplace","id":"0000000000000-1","field":"name"}]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"restore","id":"0000000000000-1"}]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"$place","value":1}]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"create","id":"1AAAAAAAAAAAA-1","kind":"$k","place":{"parent":null,"key":"k"}}
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 6,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"place","id":"0000000000000-1","parent":null,"key":"k0"}]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 7,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "max",
+          "id": "0000000000000-1",
+          "field": "opacity",
+          "value": 1,
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 9,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 8,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "0000000000000-1",
+          "field": "opacity",
+          "value": 1,
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":3,"operations":[],"skipped":{"reason":"unsupported","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":7,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":8,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":9,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 9,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "e210f4f6e1b05c05e0403cdc8f6b3d31e5216ccb638996108b536ad9633c3b63"
+}

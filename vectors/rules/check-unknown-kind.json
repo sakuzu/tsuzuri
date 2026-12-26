@@ -1,0 +1,115 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-unknown-kind",
+  "description": "A kind the schema does not name is kept and synced: it may be placed under any parent, hold any field, and be a parent of any kind.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "sticker",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"text":"hi","anything":[1,2]}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "figure",
+          "place": {"parent":"1AAAAAAAAAAAA-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"1AAAAAAAAAAAA-1","field":"text","value":"yo"}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "sticker",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"anything":[1,2],"text":"yo"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"text":[4,"1BBBBBBBBBBBB",1]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"1AAAAAAAAAAAA-1","key":"V"},
+        "live": true,
+        "fields": {},
+        "created": [3,"1AAAAAAAAAAAA",2]
+      }
+    ],
+    "blocks": [],
+    "order": {
+      "$root": ["0000000000000-1"],
+      "0000000000000-1": ["1AAAAAAAAAAAA-1"],
+      "1AAAAAAAAAAAA-1": ["1AAAAAAAAAAAA-2"]
+    }
+  },
+  "digest": "a35f786692adc763869e5a7f2f5ecdedb5a37c4540c5107b3d21b041d530c708"
+}

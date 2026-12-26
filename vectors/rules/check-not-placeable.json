@@ -1,0 +1,94 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-not-placeable",
+  "description": "A kind that is not placed is made without a place, a null one included, and never moved; a kind that is placed is made with one.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "settings",
+          "place": {"parent":null,"key":"k"}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"create","id":"1AAAAAAAAAAAA-2","kind":"layer"}]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"place","id":"0000000000000-0","parent":null,"key":"k"}]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"create","id":"1AAAAAAAAAAAA-3","kind":"settings","place":null}]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[],"skipped":{"reason":"notPlaceable","operation":0}},
+    {"serial":3,"operations":[],"skipped":{"reason":"notPlaceable","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"notPlaceable","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"notPlaceable","operation":0}}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "4d36351413ea9fba0de5b0b6949b1dee8d8ee8566532e735ca8430fd43bc6f65"
+}

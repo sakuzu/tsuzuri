@@ -1,0 +1,347 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "axes-create",
+  "description": "Records made with shapes whose points fit their axes: z, m or both after x and y, a null where a point has no value of an axis (at the end too), a value without the key of x and y only, and a field without axes of points of any number of finite numbers. A create whose points do not fit is malformed and skips its batch: a point of x and y alone in a shape of z, null in x, a key of the axes that is empty, null, of another key or of an empty name, one that is empty or null in a shape of no point, three numbers in a value without the key, and null in a field without axes.",
+  "schema": "axes",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": {
+              "coordinates": [[0,0,12.5],[10,0,null],[10,5,14]],
+              "axes": {"z":"EXAMPLE:height"}
+            }
+          }
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0],[1,1]]}}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-3",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {
+            "shape": {
+              "coordinates": [[0,0,1,null],[1,1,null,null]],
+              "axes": {"z":"EXAMPLE:height","m":"EXAMPLE:time"}
+            }
+          }
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-4",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[5,6,null],"axes":{"m":"EXAMPLE:time"}}}
+        },
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-5",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"plain":[[0,1,2,3,4]]}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0],[1,1,2]],"axes":{"z":"EXAMPLE:height"}}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[null,0,1]],"axes":{"z":"EXAMPLE:height"}}}
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0]],"axes":{}}}
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0]],"axes":null}}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 6,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1]],"axes":{"t":"EXAMPLE:time"}}}
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 7,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1]],"axes":{"z":""}}}
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 8,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[],"axes":{}}}
+        }
+      ]
+    },
+    {
+      "serial": 9,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 9,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[],"axes":null}}
+        }
+      ]
+    },
+    {
+      "serial": 10,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 10,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1]]}}
+        }
+      ]
+    },
+    {
+      "serial": 11,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 11,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"plain":[[0,null]]}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "serial": 1,
+      "operations": [
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"},
+        {"status":"applied"}
+      ]
+    },
+    {"serial":2,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":7,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":8,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":9,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":10,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":11,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 11,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": {"axes":{"z":"EXAMPLE:height"},"coordinates":[[0,0,12.5],[10,0,null],[10,5,14]]}
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,12.5]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[10,0,null]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[10,5,14]}
+            ]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":{"coordinates":[[0,0],[1,1]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1,1]}
+            ]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {
+          "shape": {
+            "axes": {"z":"EXAMPLE:height","m":"EXAMPLE:time"},
+            "coordinates": [[0,0,1,null],[1,1,null,null]]
+          }
+        },
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,1,null]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1,1,null,null]}
+            ]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":{"axes":{"m":"EXAMPLE:time"},"coordinates":[5,6,null]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[5,6,null]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"plain":[[0,1,2,3,4]]},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "plain": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,1,2,3,4]}]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {
+      "$root": [
+        "1AAAAAAAAAAAA-1",
+        "1AAAAAAAAAAAA-2",
+        "1AAAAAAAAAAAA-3",
+        "1AAAAAAAAAAAA-4",
+        "1AAAAAAAAAAAA-5"
+      ]
+    }
+  },
+  "digest": "ae63d08ef366ffddd497b03ff917f2a2ec49c02e300220ea960d1ad0c458a094"
+}

@@ -1,0 +1,4544 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "description": "Rows of blocks read as records of a kind, records written as rows, and what each refuses (schema.md, \"Blocks\")",
+  "read": [
+    {
+      "name": "import-polygon",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-1",
+        "parent": "0000000000000-1",
+        "key": "V11",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "type": "Polygon",
+          "geometry": {
+            "name": "Polygon",
+            "depth": 2,
+            "points": [[[0,0],[10,0],[10,10],[0,10],[0,0]],[[2,2],[4,2],[4,4],[2,2]]]
+          },
+          "style": {"color":"#ff0000"},
+          "properties": {"name":"面","count":3,"none":null,"nested":{"a":[1,2]}}
+        }
+      },
+      "fields": {
+        "type": "Polygon",
+        "geometry": {
+          "type": "Polygon",
+          "coordinates": [[[0,0],[10,0],[10,10],[0,10]],[[2,2],[4,2],[4,4]]]
+        },
+        "s.color": "#ff0000",
+        "p.name": "面",
+        "p.count": 3,
+        "p.none": null,
+        "p.nested": {"a":[1,2]}
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V11"},
+        "fields": {
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[0,0],[10,0],[10,10],[0,10]],[[2,2],[4,2],[4,4]]]
+          },
+          "p.count": 3,
+          "p.name": "面",
+          "p.nested": {"a":[1,2]},
+          "p.none": null,
+          "s.color": "#ff0000",
+          "type": "Polygon"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-0","point":[10,0]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-0","point":[10,10]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-0","point":[0,10]},
+              {"id":"1AAAAAAAAAAAA-0-5","in":null},
+              {"id":"1AAAAAAAAAAAA-0-6","in":"1AAAAAAAAAAAA-0-5","point":[2,2]},
+              {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-5","point":[4,2]},
+              {"id":"1AAAAAAAAAAAA-0-8","in":"1AAAAAAAAAAAA-0-5","point":[4,4]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-dimensions",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-2",
+        "parent": "0000000000000-1",
+        "key": "V12",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-2",
+        "dimensions": "xyz",
+        "values": {
+          "type": "Mark",
+          "geometry": {"name":"Point","depth":0,"points":[5.25,-3.5,{"$f64":"7ff8000000000000"}]},
+          "style": {},
+          "properties": {"radius":100}
+        }
+      },
+      "fields": {
+        "type": "Mark",
+        "geometry": {"type":"Point","coordinates":[5.25,-3.5]},
+        "p.radius": 100
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V12"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[5.25,-3.5]},
+          "p.radius": 100,
+          "type": "Mark"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[5.25,-3.5]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-not-finite",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-6",
+        "parent": "0000000000000-1",
+        "key": "V16",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-6",
+        "dimensions": "xy",
+        "values": {
+          "type": "Point",
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "style": {},
+          "properties": {
+            "ratio": {"$f64":"7ff8000000000000"},
+            "upper": {"$f64":"7ff0000000000000"},
+            "lower": {"$f64":"fff0000000000000"}
+          }
+        }
+      },
+      "fields": {
+        "type": "Point",
+        "geometry": {"type":"Point","coordinates":[1,2]},
+        "p.ratio": {"$number":"NaN"},
+        "p.upper": {"$number":"Infinity"},
+        "p.lower": {"$number":"-Infinity"}
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V16"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[1,2]},
+          "p.lower": {"$number":"-Infinity"},
+          "p.ratio": {"$number":"NaN"},
+          "p.upper": {"$number":"Infinity"},
+          "type": "Point"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-open-ring",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-3",
+        "parent": "0000000000000-1",
+        "key": "V13",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-3",
+        "dimensions": "xyz",
+        "values": {
+          "type": "MultiPolygon",
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [
+              [[[0,0,1],[1,0,1],[1,1,{"$f64":"7ff8000000000000"}],[0,1,1]]],
+              [[[5,5,2],[6,5,2],[6,6,2],[5,6,2],[5,5,2]]]
+            ]
+          },
+          "style": {}
+        }
+      },
+      "fields": {
+        "type": "MultiPolygon",
+        "geometry": {
+          "type": "MultiPolygon",
+          "coordinates": [[[[0,0,1],[1,0,1],[1,1],[0,1,1]]],[[[5,5,2],[6,5,2],[6,6,2],[5,6,2]]]]
+        }
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V13"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0,1],[1,0,1],[1,1],[0,1,1]]],[[[5,5,2],[6,5,2],[6,6,2],[5,6,2]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0"},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-1","point":[0,0,1]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-1","point":[1,0,1]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-1","point":[1,1]},
+              {"id":"1AAAAAAAAAAAA-0-5","in":"1AAAAAAAAAAAA-0-1","point":[0,1,1]},
+              {"id":"1AAAAAAAAAAAA-0-6","in":null},
+              {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-6"},
+              {"id":"1AAAAAAAAAAAA-0-8","in":"1AAAAAAAAAAAA-0-7","point":[5,5,2]},
+              {"id":"1AAAAAAAAAAAA-0-9","in":"1AAAAAAAAAAAA-0-7","point":[6,5,2]},
+              {"id":"1AAAAAAAAAAAA-0-A","in":"1AAAAAAAAAAAA-0-7","point":[6,6,2]},
+              {"id":"1AAAAAAAAAAAA-0-B","in":"1AAAAAAAAAAAA-0-7","point":[5,6,2]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-no-type-field",
+      "schema": "drawing",
+      "kind": "figure",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-4",
+        "parent": "0000000000000-1",
+        "key": "V14",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-4",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"LineString","depth":1,"points":[[0,0],[1,1]]},
+          "style": {"width":2}
+        }
+      },
+      "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[1,1]]},"s.width":2},
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V14"},
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[1,1]]},"s.width":2},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[1,1]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-shape-keys",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-A",
+        "parent": "0000000000000-1",
+        "key": "V1A",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-A",
+        "dimensions": "xy",
+        "values": {
+          "type": "LineString",
+          "geometry": {"name":"LineString","depth":1,"points":[[0,0],[2,1]]},
+          "geometryKeys": {"note":"kept","size":2},
+          "style": {}
+        }
+      },
+      "fields": {
+        "type": "LineString",
+        "geometry": {"note":"kept","size":2,"type":"LineString","coordinates":[[0,0],[2,1]]}
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V1A"},
+        "fields": {
+          "geometry": {"note":"kept","size":2,"type":"LineString","coordinates":[[0,0],[2,1]]},
+          "type": "LineString"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[2,1]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "snapshot-row",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": null,
+        "parent": "0000000000000-1",
+        "key": "V15",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": null
+      },
+      "row": {
+        "id": "1BBBBBBBBBBBB-9",
+        "dimensions": "xy",
+        "values": {
+          "type": "Polygon",
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[1,0],[1,1],[0,1],[0,0]]]},
+          "style": {},
+          "properties": {"name":"b"}
+        },
+        "deleted": true,
+        "created": [12,"1BBBBBBBBBBBB",4],
+        "revisions": {
+          "p.name": [15,"1AAAAAAAAAAAA",8],
+          "$place": [16,"1AAAAAAAAAAAA",9],
+          "$deleted": [17,"1BBBBBBBBBBBB",5],
+          "$base": [14,"8SSSSSSSSSSSS",1]
+        }
+      },
+      "fields": {
+        "type": "Polygon",
+        "geometry": {"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1]]]},
+        "p.name": "b"
+      },
+      "record": {
+        "id": "1BBBBBBBBBBBB-9",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V15"},
+        "deleted": true,
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1]]]},
+          "p.name": "b",
+          "type": "Polygon"
+        },
+        "created": [12,"1BBBBBBBBBBBB",4],
+        "base": [14,"8SSSSSSSSSSSS",1],
+        "writes": {
+          "$deleted": [17,"1BBBBBBBBBBBB",5],
+          "$place": [16,"1AAAAAAAAAAAA",9],
+          "p.name": [15,"1AAAAAAAAAAAA",8]
+        },
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1BBBBBBBBBBBB-4-0","in":null},
+              {"id":"1BBBBBBBBBBBB-4-1","in":"1BBBBBBBBBBBB-4-0","point":[0,0]},
+              {"id":"1BBBBBBBBBBBB-4-2","in":"1BBBBBBBBBBBB-4-0","point":[1,0]},
+              {"id":"1BBBBBBBBBBBB-4-3","in":"1BBBBBBBBBBBB-4-0","point":[1,1]},
+              {"id":"1BBBBBBBBBBBB-4-4","in":"1BBBBBBBBBBBB-4-0","point":[0,1]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "snapshot-geometry-written",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": null,
+        "parent": "0000000000000-1",
+        "key": "V16",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": null
+      },
+      "row": {
+        "id": "1BBBBBBBBBBBB-A",
+        "dimensions": "xy",
+        "values": {
+          "type": "LineString",
+          "geometry": {"name":"LineString","depth":1,"points":[[0,0],[2,2],[3,1]]},
+          "style": {}
+        },
+        "created": [12,"1BBBBBBBBBBBB",4],
+        "revisions": {"geometry":[20,"1AAAAAAAAAAAA",11]}
+      },
+      "fields": {
+        "type": "LineString",
+        "geometry": {"type":"LineString","coordinates":[[0,0],[2,2],[3,1]]}
+      },
+      "record": {
+        "id": "1BBBBBBBBBBBB-A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V16"},
+        "fields": {
+          "geometry": {"type":"LineString","coordinates":[[0,0],[2,2],[3,1]]},
+          "type": "LineString"
+        },
+        "created": [12,"1BBBBBBBBBBBB",4],
+        "writes": {"geometry":[20,"1AAAAAAAAAAAA",11]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-B-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-B-1","in":null,"point":[2,2]},
+              {"id":"1AAAAAAAAAAAA-B-2","in":null,"point":[3,1]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "snapshot-attached-row",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": null,
+        "parent": "0000000000000-1",
+        "key": "V17",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-7",
+        "dimensions": "xy",
+        "values": {
+          "type": "Point",
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "style": {},
+          "properties": {"n":1}
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "revisions": {"$elements":[0,"1AAAAAAAAAAAA",0],"p.n":[9,"1BBBBBBBBBBBB",2]}
+      },
+      "fields": {"type":"Point","geometry":{"type":"Point","coordinates":[1,2]},"p.n":1},
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V17"},
+        "fields": {"geometry":{"type":"Point","coordinates":[1,2]},"p.n":1,"type":"Point"},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "writes": {"p.n":[9,"1BBBBBBBBBBBB",2]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-flags",
+      "schema": "features",
+      "kind": "flagged",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-8",
+        "parent": "0000000000000-1",
+        "key": "V18",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-8",
+        "dimensions": "xy",
+        "values": {
+          "type": "Point",
+          "geometry": {"name":"Point","depth":0,"points":[3,4]},
+          "hidden": true,
+          "locked": true
+        }
+      },
+      "fields": {
+        "type": "Point",
+        "geometry": {"type":"Point","coordinates":[3,4]},
+        "visible": false,
+        "locked": true
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-8",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"V18"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[3,4]},
+          "locked": true,
+          "type": "Point",
+          "visible": false
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,4]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-flags-default",
+      "schema": "features",
+      "kind": "flagged",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-9",
+        "parent": "0000000000000-1",
+        "key": "V19",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-9",
+        "dimensions": "xy",
+        "values": {
+          "type": "Point",
+          "geometry": {"name":"Point","depth":0,"points":[5,6]},
+          "properties": {"n":9}
+        }
+      },
+      "fields": {
+        "type": "Point",
+        "geometry": {"type":"Point","coordinates":[5,6]},
+        "visible": true,
+        "locked": false,
+        "p.n": 9
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-9",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"V19"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[5,6]},
+          "locked": false,
+          "p.n": 9,
+          "type": "Point",
+          "visible": true
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[5,6]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "import-no-shape",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-B",
+        "parent": "0000000000000-1",
+        "key": "V1B",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-B",
+        "values": {"type":"Marker","sourceKey":"shop-0042","style":{},"properties":{"n":11}}
+      },
+      "fields": {"type":"Marker","p.n":11,"sourceKey":"shop-0042"},
+      "record": {
+        "id": "1AAAAAAAAAAAA-B",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V1B"},
+        "fields": {"p.n":11,"sourceKey":"shop-0042","type":"Marker"},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      }
+    },
+    {
+      "name": "import-depth",
+      "schema": "features",
+      "kind": "feature",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-C",
+        "parent": "0000000000000-1",
+        "key": "V1C",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-C",
+        "dimensions": "xy",
+        "values": {
+          "type": "Point",
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "geometryKeys": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]},
+          "style": {"dash":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]},
+          "properties": {"more":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]}
+        }
+      },
+      "fields": {
+        "type": "Point",
+        "geometry": {
+          "more": [[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],
+          "type": "Point",
+          "coordinates": [1,2]
+        },
+        "s.dash": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+        "p.more": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-C",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V1C"},
+        "fields": {
+          "geometry": {
+            "more": [[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],
+            "type": "Point",
+            "coordinates": [1,2]
+          },
+          "p.more": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+          "s.dash": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+          "type": "Point"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "plane-list",
+      "schema": "plane",
+      "kind": "item",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-1",
+        "parent": null,
+        "key": "V11",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[0,0],[3,0],[3,2],[0,0]]}}
+      },
+      "fields": {"shape":[[0,0],[3,0],[3,2],[0,0]]},
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V11"},
+        "fields": {"shape":[[0,0],[3,0],[3,2],[0,0]]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[3,0]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[3,2]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":null,"point":[0,0]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "plane-point",
+      "schema": "plane",
+      "kind": "item",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-2",
+        "parent": null,
+        "key": "V12",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-2",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":0,"points":[1.5,2.5]}}
+      },
+      "fields": {"shape":[1.5,2.5]},
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "item",
+        "place": {"parent":null,"key":"V12"},
+        "fields": {"shape":[1.5,2.5]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1.5,2.5]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "plane-nested",
+      "schema": "plane",
+      "kind": "item",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-3",
+        "parent": null,
+        "key": "V13",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-3",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":3,"points":[[[[0,0],[1,0],[1,1]]],[]]}}
+      },
+      "fields": {"shape":[[[[0,0],[1,0],[1,1]]],[]]},
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "item",
+        "place": {"parent":null,"key":"V13"},
+        "fields": {"shape":[[[[0,0],[1,0],[1,1]]],[]]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0"},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-1","point":[1,0]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-1","point":[1,1]},
+              {"id":"1AAAAAAAAAAAA-0-5","in":null}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "space-time-path",
+      "schema": "space-time",
+      "kind": "item",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-1",
+        "parent": null,
+        "key": "V11",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyzm",
+        "values": {"shape":{"name":"","depth":1,"points":[[0,0,0,0],[1,2,3,4.5],[2,2,1,9]]}}
+      },
+      "fields": {"shape":[[0,0,0,0],[1,2,3,4.5],[2,2,1,9]]},
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V11"},
+        "fields": {"shape":[[0,0,0,0],[1,2,3,4.5],[2,2,1,9]]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0,0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[1,2,3,4.5]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[2,2,1,9]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-z-in-xyzm",
+      "schema": "axes",
+      "kind": "row",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-1",
+        "parent": null,
+        "key": "V11",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [
+              [1,2,3,{"$f64":"7ff8000000000000"}],
+              [4,5,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}],
+              [6,7,8,{"$f64":"7ff8000000000000"}]
+            ]
+          },
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "fields": {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5,null],[6,7,8]]}},
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "row",
+        "place": {"parent":null,"key":"V11"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5,null],[6,7,8]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,3]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,null]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[6,7,8]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-m-in-xyzm",
+      "schema": "axes",
+      "kind": "row",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-2",
+        "parent": null,
+        "key": "V12",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-2",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [
+              [1,2,{"$f64":"7ff8000000000000"},10],
+              [4,5,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}],
+              [6,7,{"$f64":"7ff8000000000000"},30]
+            ]
+          },
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      },
+      "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null],[6,7,30]]}},
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "row",
+        "place": {"parent":null,"key":"V12"},
+        "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null],[6,7,30]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,10]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,null]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[6,7,30]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-none-in-xyzm",
+      "schema": "axes",
+      "kind": "row",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-3",
+        "parent": null,
+        "key": "V13",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-3",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [
+              [1,2,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}],
+              [4,5,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}]
+            ]
+          }
+        }
+      },
+      "fields": {"shape":{"coordinates":[[1,2],[4,5]]}},
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "row",
+        "place": {"parent":null,"key":"V13"},
+        "fields": {"shape":{"coordinates":[[1,2],[4,5]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-both-in-xyzm",
+      "schema": "axes",
+      "kind": "row",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-4",
+        "parent": null,
+        "key": "V14",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-4",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [
+              [1,2,{"$f64":"7ff8000000000000"},10],
+              [4,5,6,{"$f64":"7ff8000000000000"}],
+              [7,8,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}]
+            ]
+          },
+          "shapeKeys": {"axes":{"z":"height","m":"time"}}
+        }
+      },
+      "fields": {
+        "shape": {
+          "axes": {"z":"height","m":"time"},
+          "coordinates": [[1,2,null,10],[4,5,6,null],[7,8,null,null]]
+        }
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "row",
+        "place": {"parent":null,"key":"V14"},
+        "fields": {
+          "shape": {
+            "axes": {"z":"height","m":"time"},
+            "coordinates": [[1,2,null,10],[4,5,6,null],[7,8,null,null]]
+          }
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,null,10]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,6,null]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[7,8,null,null]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-m-in-xym",
+      "schema": "axes",
+      "kind": "row",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-5",
+        "parent": null,
+        "key": "V15",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-5",
+        "dimensions": "xym",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,10],[4,5,{"$f64":"7ff8000000000000"}]]},
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      },
+      "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null]]}},
+      "record": {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "row",
+        "place": {"parent":null,"key":"V15"},
+        "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,10]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,null]}
+            ]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-point-without-a-value",
+      "schema": "axes",
+      "kind": "row",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-6",
+        "parent": null,
+        "key": "V16",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-6",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":0,"points":[1,2,{"$f64":"7ff8000000000000"}]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "fields": {"shape":{"axes":{"z":"height"},"coordinates":[1,2,null]}},
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "row",
+        "place": {"parent":null,"key":"V16"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[1,2,null]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,null]}]
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-ring",
+      "schema": "axes",
+      "kind": "area",
+      "rowPlace": {
+        "id": "1AAAAAAAAAAAA-7",
+        "parent": null,
+        "key": "V17",
+        "writer": "1AAAAAAAAAAAA",
+        "added": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-7",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {
+            "name": "Polygon",
+            "depth": 2,
+            "points": [
+              [
+                [0,0,{"$f64":"7ff8000000000000"},1],
+                [4,0,{"$f64":"7ff8000000000000"},2],
+                [4,4,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}],
+                [0,0,{"$f64":"7ff8000000000000"},1]
+              ],
+              [
+                [1,1,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}],
+                [2,1,{"$f64":"7ff8000000000000"},5],
+                [2,2,{"$f64":"7ff8000000000000"},6],
+                [1,1,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}]
+              ]
+            ]
+          },
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      },
+      "fields": {
+        "shape": {
+          "axes": {"m":"time"},
+          "type": "Polygon",
+          "coordinates": [[[0,0,1],[4,0,2],[4,4,null]],[[1,1,null],[2,1,5],[2,2,6]]]
+        }
+      },
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "area",
+        "place": {"parent":null,"key":"V17"},
+        "fields": {
+          "shape": {
+            "axes": {"m":"time"},
+            "type": "Polygon",
+            "coordinates": [[[0,0,1],[4,0,2],[4,4,null]],[[1,1,null],[2,1,5],[2,2,6]]]
+          }
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0","point":[0,0,1]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-0","point":[4,0,2]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-0","point":[4,4,null]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":null},
+              {"id":"1AAAAAAAAAAAA-0-5","in":"1AAAAAAAAAAAA-0-4","point":[1,1,null]},
+              {"id":"1AAAAAAAAAAAA-0-6","in":"1AAAAAAAAAAAA-0-4","point":[2,1,5]},
+              {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-4","point":[2,2,6]}
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "refused": [
+    {
+      "name": "kind-without-columns",
+      "schema": "features",
+      "kind": "layer",
+      "row": {"id":"1AAAAAAAAAAAA-1","values":{"type":"Point"}},
+      "reason": "columnsMissing"
+    },
+    {
+      "name": "nan-before-a-value",
+      "schema": "features",
+      "kind": "feature",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,{"$f64":"7ff8000000000000"},2]}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "unknown-cell",
+      "schema": "features",
+      "kind": "feature",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "values": {"type":"Point"},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "revisions": {"$other":[2,"1AAAAAAAAAAAA",2]}
+      },
+      "reason": "revisionInvalid"
+    },
+    {
+      "name": "flag-without-column",
+      "schema": "features",
+      "kind": "feature",
+      "row": {"id":"1AAAAAAAAAAAA-1","values":{"type":"Point","hidden":true}},
+      "reason": "columnOutsideFields"
+    },
+    {
+      "name": "name-without-key",
+      "schema": "plane",
+      "kind": "item",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"Polygon","depth":1,"points":[[0,0],[1,1]]}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "points-not-of-the-depth",
+      "schema": "plane",
+      "kind": "item",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[[0,0]]]}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "keyed-not-an-object",
+      "schema": "features",
+      "kind": "feature",
+      "row": {"id":"1AAAAAAAAAAAA-1","values":{"type":"Point","properties":"a"}},
+      "reason": "valueUnsupported"
+    },
+    {
+      "name": "value-too-deep",
+      "schema": "features",
+      "kind": "feature",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "values": {
+          "type": "Point",
+          "style": {"dash":[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]}
+        }
+      },
+      "reason": "valueUnsupported"
+    },
+    {
+      "name": "struct-value-too-deep",
+      "schema": "features",
+      "kind": "feature",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "values": {
+          "type": "Point",
+          "properties": {"more":[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]]}
+        }
+      },
+      "reason": "valueUnsupported"
+    },
+    {
+      "name": "other-key-too-deep",
+      "schema": "features",
+      "kind": "feature",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {
+          "type": "Point",
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "geometryKeys": {"more":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]}
+        }
+      },
+      "reason": "valueUnsupported"
+    },
+    {
+      "name": "axes-x-nan",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[{"$f64":"7ff8000000000000"},2,3]]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-y-nan",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,{"$f64":"7ff8000000000000"},3]]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-x-infinity",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[{"$f64":"7ff0000000000000"},2]]}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-z-infinity",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,{"$f64":"7ff0000000000000"}]]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-value-of-no-axis",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,3,{"$f64":"7ff8000000000000"}],[4,5,6,7]]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-value-without-the-key",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2,3]]}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-axis-without-a-place",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,3]]},
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-not-an-object",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2,3]]},"shapeKeys":{"axes":"xyz"}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-of-no-axis",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2]]},"shapeKeys":{"axes":{}}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-m-infinity",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xym",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,{"$f64":"fff0000000000000"}]]},
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-point-of-another-length",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,3,4]]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-null",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2]]},"shapeKeys":{"axes":null}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-of-another-key",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,3]]},
+          "shapeKeys": {"axes":{"t":"time"}}
+        }
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-of-an-empty-name",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xyz",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2,3]]},"shapeKeys":{"axes":{"z":""}}}
+      },
+      "reason": "shapeUnsupported"
+    },
+    {
+      "name": "axes-of-no-axis-and-no-point",
+      "schema": "axes",
+      "kind": "row",
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[]},"shapeKeys":{"axes":{}}}
+      },
+      "reason": "shapeUnsupported"
+    }
+  ],
+  "write": [
+    {
+      "name": "import-polygon",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V11"},
+        "fields": {
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[0,0],[10,0],[10,10],[0,10]],[[2,2],[4,2],[4,4]]]
+          },
+          "p.count": 3,
+          "p.name": "面",
+          "p.nested": {"a":[1,2]},
+          "p.none": null,
+          "s.color": "#ff0000",
+          "type": "Polygon"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-0","point":[10,0]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-0","point":[10,10]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-0","point":[0,10]},
+              {"id":"1AAAAAAAAAAAA-0-5","in":null},
+              {"id":"1AAAAAAAAAAAA-0-6","in":"1AAAAAAAAAAAA-0-5","point":[2,2]},
+              {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-5","point":[4,2]},
+              {"id":"1AAAAAAAAAAAA-0-8","in":"1AAAAAAAAAAAA-0-5","point":[4,4]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {
+            "name": "Polygon",
+            "depth": 2,
+            "points": [[[0,0],[10,0],[10,10],[0,10],[0,0]],[[2,2],[4,2],[4,4],[2,2]]]
+          },
+          "properties": {"count":3,"name":"面","nested":{"a":[1,2]},"none":null},
+          "style": {"color":"#ff0000"},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "import-dimensions",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V12"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[5.25,-3.5]},
+          "p.radius": 100,
+          "type": "Mark"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[5.25,-3.5]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[5.25,-3.5]},
+          "properties": {"radius":100},
+          "style": {},
+          "type": "Mark"
+        }
+      }
+    },
+    {
+      "name": "import-not-finite",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V16"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[1,2]},
+          "p.lower": {"$number":"-Infinity"},
+          "p.ratio": {"$number":"NaN"},
+          "p.upper": {"$number":"Infinity"},
+          "type": "Point"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "properties": {
+            "lower": {"$f64":"fff0000000000000"},
+            "ratio": {"$f64":"7ff8000000000000"},
+            "upper": {"$f64":"7ff0000000000000"}
+          },
+          "style": {},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "import-open-ring",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V13"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0,1],[1,0,1],[1,1],[0,1,1]]],[[[5,5,2],[6,5,2],[6,6,2],[5,6,2]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0"},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-1","point":[0,0,1]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-1","point":[1,0,1]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-1","point":[1,1]},
+              {"id":"1AAAAAAAAAAAA-0-5","in":"1AAAAAAAAAAAA-0-1","point":[0,1,1]},
+              {"id":"1AAAAAAAAAAAA-0-6","in":null},
+              {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-6"},
+              {"id":"1AAAAAAAAAAAA-0-8","in":"1AAAAAAAAAAAA-0-7","point":[5,5,2]},
+              {"id":"1AAAAAAAAAAAA-0-9","in":"1AAAAAAAAAAAA-0-7","point":[6,5,2]},
+              {"id":"1AAAAAAAAAAAA-0-A","in":"1AAAAAAAAAAAA-0-7","point":[6,6,2]},
+              {"id":"1AAAAAAAAAAAA-0-B","in":"1AAAAAAAAAAAA-0-7","point":[5,6,2]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyz",
+        "values": {
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [
+              [[[0,0,1],[1,0,1],[1,1,{"$f64":"7ff8000000000000"}],[0,1,1],[0,0,1]]],
+              [[[5,5,2],[6,5,2],[6,6,2],[5,6,2],[5,5,2]]]
+            ]
+          },
+          "style": {},
+          "type": "MultiPolygon"
+        }
+      }
+    },
+    {
+      "name": "import-no-type-field",
+      "schema": "drawing",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V14"},
+        "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[1,1]]},"s.width":2},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[1,1]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"LineString","depth":1,"points":[[0,0],[1,1]]},
+          "style": {"width":2}
+        }
+      }
+    },
+    {
+      "name": "import-shape-keys",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V1A"},
+        "fields": {
+          "geometry": {"note":"kept","size":2,"type":"LineString","coordinates":[[0,0],[2,1]]},
+          "type": "LineString"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[2,1]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"LineString","depth":1,"points":[[0,0],[2,1]]},
+          "geometryKeys": {"note":"kept","size":2},
+          "style": {},
+          "type": "LineString"
+        }
+      }
+    },
+    {
+      "name": "snapshot-row",
+      "schema": "features",
+      "record": {
+        "id": "1BBBBBBBBBBBB-9",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V15"},
+        "deleted": true,
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[1,0],[1,1],[0,1]]]},
+          "p.name": "b",
+          "type": "Polygon"
+        },
+        "created": [12,"1BBBBBBBBBBBB",4],
+        "base": [14,"8SSSSSSSSSSSS",1],
+        "writes": {
+          "$deleted": [17,"1BBBBBBBBBBBB",5],
+          "$place": [16,"1AAAAAAAAAAAA",9],
+          "p.name": [15,"1AAAAAAAAAAAA",8]
+        },
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1BBBBBBBBBBBB-4-0","in":null},
+              {"id":"1BBBBBBBBBBBB-4-1","in":"1BBBBBBBBBBBB-4-0","point":[0,0]},
+              {"id":"1BBBBBBBBBBBB-4-2","in":"1BBBBBBBBBBBB-4-0","point":[1,0]},
+              {"id":"1BBBBBBBBBBBB-4-3","in":"1BBBBBBBBBBBB-4-0","point":[1,1]},
+              {"id":"1BBBBBBBBBBBB-4-4","in":"1BBBBBBBBBBBB-4-0","point":[0,1]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[1,0],[1,1],[0,1],[0,0]]]},
+          "properties": {"name":"b"},
+          "style": {},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "snapshot-geometry-written",
+      "schema": "features",
+      "record": {
+        "id": "1BBBBBBBBBBBB-A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V16"},
+        "fields": {
+          "geometry": {"type":"LineString","coordinates":[[0,0],[2,2],[3,1]]},
+          "type": "LineString"
+        },
+        "created": [12,"1BBBBBBBBBBBB",4],
+        "writes": {"geometry":[20,"1AAAAAAAAAAAA",11]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-B-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-B-1","in":null,"point":[2,2]},
+              {"id":"1AAAAAAAAAAAA-B-2","in":null,"point":[3,1]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"LineString","depth":1,"points":[[0,0],[2,2],[3,1]]},
+          "style": {},
+          "type": "LineString"
+        }
+      }
+    },
+    {
+      "name": "snapshot-attached-row",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V17"},
+        "fields": {"geometry":{"type":"Point","coordinates":[1,2]},"p.n":1,"type":"Point"},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "writes": {"p.n":[9,"1BBBBBBBBBBBB",2]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "properties": {"n":1},
+          "style": {},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "import-flags",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-8",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"V18"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[3,4]},
+          "locked": true,
+          "type": "Point",
+          "visible": false
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[3,4]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[3,4]},
+          "hidden": true,
+          "locked": true,
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "import-flags-default",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-9",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"V19"},
+        "fields": {
+          "geometry": {"type":"Point","coordinates":[5,6]},
+          "locked": false,
+          "p.n": 9,
+          "type": "Point",
+          "visible": true
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[5,6]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[5,6]},
+          "properties": {"n":9},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "import-no-shape",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-B",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V1B"},
+        "fields": {"p.n":11,"sourceKey":"shop-0042","type":"Marker"},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1"
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "values": {"properties":{"n":11},"sourceKey":"shop-0042","style":{},"type":"Marker"}
+      }
+    },
+    {
+      "name": "import-depth",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-C",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"V1C"},
+        "fields": {
+          "geometry": {
+            "more": [[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],
+            "type": "Point",
+            "coordinates": [1,2]
+          },
+          "p.more": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+          "s.dash": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+          "type": "Point"
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "geometryKeys": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]},
+          "properties": {"more":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]},
+          "style": {"dash":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "plane-list",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V11"},
+        "fields": {"shape":[[0,0],[3,0],[3,2],[0,0]]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[3,0]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[3,2]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":null,"point":[0,0]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[0,0],[3,0],[3,2],[0,0]]}}
+      }
+    },
+    {
+      "name": "plane-point",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "item",
+        "place": {"parent":null,"key":"V12"},
+        "fields": {"shape":[1.5,2.5]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1.5,2.5]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":0,"points":[1.5,2.5]}}
+      }
+    },
+    {
+      "name": "plane-nested",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "item",
+        "place": {"parent":null,"key":"V13"},
+        "fields": {"shape":[[[[0,0],[1,0],[1,1]]],[]]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0"},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-1","point":[1,0]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":"1AAAAAAAAAAAA-0-1","point":[1,1]},
+              {"id":"1AAAAAAAAAAAA-0-5","in":null}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":3,"points":[[[[0,0],[1,0],[1,1]]],[]]}}
+      }
+    },
+    {
+      "name": "space-time-path",
+      "schema": "space-time",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V11"},
+        "fields": {"shape":[[0,0,0,0],[1,2,3,4.5],[2,2,1,9]]},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0,0,0]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[1,2,3,4.5]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[2,2,1,9]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyzm",
+        "values": {"shape":{"name":"","depth":1,"points":[[0,0,0,0],[1,2,3,4.5],[2,2,1,9]]}}
+      }
+    },
+    {
+      "name": "axes-z-in-xyzm",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "row",
+        "place": {"parent":null,"key":"V11"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5,null],[6,7,8]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,3]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,null]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[6,7,8]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [[1,2,3],[4,5,{"$f64":"7ff8000000000000"}],[6,7,8]]
+          },
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      }
+    },
+    {
+      "name": "axes-m-in-xyzm",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "row",
+        "place": {"parent":null,"key":"V12"},
+        "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null],[6,7,30]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,10]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,null]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[6,7,30]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xym",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [[1,2,10],[4,5,{"$f64":"7ff8000000000000"}],[6,7,30]]
+          },
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      }
+    },
+    {
+      "name": "axes-none-in-xyzm",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "row",
+        "place": {"parent":null,"key":"V13"},
+        "fields": {"shape":{"coordinates":[[1,2],[4,5]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2],[4,5]]}}
+      }
+    },
+    {
+      "name": "axes-both-in-xyzm",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "row",
+        "place": {"parent":null,"key":"V14"},
+        "fields": {
+          "shape": {
+            "axes": {"z":"height","m":"time"},
+            "coordinates": [[1,2,null,10],[4,5,6,null],[7,8,null,null]]
+          }
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,null,10]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,6,null]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":null,"point":[7,8,null,null]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyzm",
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [
+              [1,2,{"$f64":"7ff8000000000000"},10],
+              [4,5,6,{"$f64":"7ff8000000000000"}],
+              [7,8,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}]
+            ]
+          },
+          "shapeKeys": {"axes":{"z":"height","m":"time"}}
+        }
+      }
+    },
+    {
+      "name": "axes-m-in-xym",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "row",
+        "place": {"parent":null,"key":"V15"},
+        "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null]]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,10]},
+              {"id":"1AAAAAAAAAAAA-0-1","in":null,"point":[4,5,null]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xym",
+        "values": {
+          "shape": {"name":"","depth":1,"points":[[1,2,10],[4,5,{"$f64":"7ff8000000000000"}]]},
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      }
+    },
+    {
+      "name": "axes-point-without-a-value",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "row",
+        "place": {"parent":null,"key":"V16"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[1,2,null]}},
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,2,null]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xyz",
+        "values": {
+          "shape": {"name":"","depth":0,"points":[1,2,{"$f64":"7ff8000000000000"}]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      }
+    },
+    {
+      "name": "axes-ring",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "area",
+        "place": {"parent":null,"key":"V17"},
+        "fields": {
+          "shape": {
+            "axes": {"m":"time"},
+            "type": "Polygon",
+            "coordinates": [[[0,0,1],[4,0,2],[4,4,null]],[[1,1,null],[2,1,5],[2,2,6]]]
+          }
+        },
+        "created": [7,"1AAAAAAAAAAAA",3],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-0-0","in":null},
+              {"id":"1AAAAAAAAAAAA-0-1","in":"1AAAAAAAAAAAA-0-0","point":[0,0,1]},
+              {"id":"1AAAAAAAAAAAA-0-2","in":"1AAAAAAAAAAAA-0-0","point":[4,0,2]},
+              {"id":"1AAAAAAAAAAAA-0-3","in":"1AAAAAAAAAAAA-0-0","point":[4,4,null]},
+              {"id":"1AAAAAAAAAAAA-0-4","in":null},
+              {"id":"1AAAAAAAAAAAA-0-5","in":"1AAAAAAAAAAAA-0-4","point":[1,1,null]},
+              {"id":"1AAAAAAAAAAAA-0-6","in":"1AAAAAAAAAAAA-0-4","point":[2,1,5]},
+              {"id":"1AAAAAAAAAAAA-0-7","in":"1AAAAAAAAAAAA-0-4","point":[2,2,6]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xym",
+        "values": {
+          "shape": {
+            "name": "Polygon",
+            "depth": 2,
+            "points": [
+              [[0,0,1],[4,0,2],[4,4,{"$f64":"7ff8000000000000"}],[0,0,1]],
+              [[1,1,{"$f64":"7ff8000000000000"}],[2,1,5],[2,2,6],[1,1,{"$f64":"7ff8000000000000"}]]
+            ]
+          },
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      }
+    },
+    {
+      "name": "created-and-written",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"e"},
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[4,0],[4,3]]]},
+          "p.name": "written",
+          "s.color": "#00f",
+          "type": "Polygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$place":[3,"1BBBBBBBBBBBB",1],"p.name":[3,"1BBBBBBBBBBBB",1]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-0","point":[4,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-0","point":[4,3]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[4,0],[4,3],[0,0]]]},
+          "properties": {"name":"written"},
+          "style": {"color":"#00f"},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "edited-point-by-point",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"b"},
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[5,0],[4,3]]]},
+          "type": "Polygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {
+                "id": "1AAAAAAAAAAAA-1-2",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "point": [5,0],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-0","point":[4,3]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[5,0],[4,3],[0,0]]]},
+          "style": {},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "field-not-a-column",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"c"},
+        "fields": {"name":"not a column","type":"Marker"},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      "error": "fieldOutsideColumns"
+    },
+    {
+      "name": "kinds-of-values",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"d"},
+        "fields": {
+          "p.area": {"$decimal":"1.10"},
+          "p.at": {"$datetime":"2026-10-16T09:30:00"},
+          "p.day": {"$date":"2024-10-04"},
+          "p.depth": {"$number":"NaN"},
+          "p.osm": {"$bigint":"1152921504606846976"},
+          "p.target": {"featureId":{"$reference":"1AAAAAAAAAAAA-1"}},
+          "type": "Marker"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "values": {
+          "properties": {
+            "area": {"$decimal":"1.10"},
+            "at": {"$datetime":"2026-10-16T09:30:00"},
+            "day": {"$date":"2024-10-04"},
+            "depth": {"$f64":"7ff8000000000000"},
+            "osm": {"$bigint":"1152921504606846976"},
+            "target": {"featureId":{"$reference":"1AAAAAAAAAAAA-1"}}
+          },
+          "style": {},
+          "type": "Marker"
+        }
+      }
+    },
+    {
+      "name": "flags",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"f"},
+        "fields": {"locked":false,"p.n":5,"type":"Marker","visible":false},
+        "created": [4,"1AAAAAAAAAAAA",2]
+      },
+      "row": {"id":"FZZZZZZZZZZZZ-1","values":{"hidden":true,"properties":{"n":5},"type":"Marker"}}
+    },
+    {
+      "name": "a-flag-absent",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"g"},
+        "fields": {"locked":true,"type":"Marker"},
+        "created": [4,"1AAAAAAAAAAAA",2]
+      },
+      "error": "flagInvalid"
+    },
+    {
+      "name": "shape-keys",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"h"},
+        "fields": {"geometry":{"type":"Point","note":"kept","coordinates":[1,2]},"type":"Point"},
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "geometryKeys": {"note":"kept"},
+          "style": {},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "shape-name-not-a-string",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-8",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"i"},
+        "fields": {"geometry":{"type":7,"coordinates":[1,2]}},
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "shape-keys-without-column",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-9",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"j"},
+        "fields": {
+          "geometry": {"type":"Point","note":"no column","coordinates":[1,2]},
+          "locked": false,
+          "visible": true
+        },
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "shape-null",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k"},
+        "fields": {"geometry":null,"type":"Marker"},
+        "created": [5,"1AAAAAAAAAAAA",3]
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "without-a-shape",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-B",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"l"},
+        "fields": {"p.n":11,"sourceKey":"shop-0042","type":"Marker"},
+        "created": [5,"1AAAAAAAAAAAA",3]
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "values": {"properties":{"n":11},"sourceKey":"shop-0042","style":{},"type":"Marker"}
+      }
+    },
+    {
+      "name": "axes-shorter-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-M",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[4,5]}
+            ]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "axes-missing-value",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-N",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{"z":"height","m":"time"},"coordinates":[[1,2,3]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "axes-more-values",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-P",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"coordinates":[[1,2,3]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "axes-y-null",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-Q",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"coordinates":[[1,null]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,null]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "axes-of-a-string",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-R",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":"xyz","coordinates":[[1,2,3]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "axes-of-no-axis-and-no-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-S",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{},"coordinates":[]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {"shape":{"root":"list","elements":[]}}
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "axes-null-and-no-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-T",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":null,"coordinates":[[],[]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null},{"id":"1AAAAAAAAAAAA-1-1","in":null}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "one-value",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-V",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[1]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {"root":"point","elements":[{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1]}]}
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "one-value-among-points",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-W",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[[1,2],[3]]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[3]}
+            ]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "more-than-four-values",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-X",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[1,2,3,4,5]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3,4,5]}]
+          }
+        }
+      },
+      "error": "shapeUnsupported"
+    },
+    {
+      "name": "depth",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-18",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {
+          "geometry": {
+            "type": "Point",
+            "more": [[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],
+            "coordinates": [1,2]
+          },
+          "p.x": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+          "s.x": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+          "type": "Point"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "geometryKeys": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]},
+          "properties": {"x":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]},
+          "style": {"x":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "value-too-deep",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-19",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {"s.x":[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]],"type":"Point"},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      "error": "valueUnsupported"
+    },
+    {
+      "name": "struct-value-too-deep",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {"p.x":[[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]]],"type":"Point"},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      "error": "valueUnsupported"
+    },
+    {
+      "name": "other-key-too-deep",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1B",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {
+          "geometry": {
+            "type": "Point",
+            "more": [[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],
+            "coordinates": [1,2]
+          },
+          "type": "Point"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "error": "valueUnsupported"
+    },
+    {
+      "name": "depth-of-a-shape-as-a-value",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1C",
+        "kind": "outlined",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {
+          "outline": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],"coordinates":[1,2]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "outline": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "values": {
+          "outline": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],"coordinates":[1,2]}
+        }
+      }
+    },
+    {
+      "name": "shape-as-a-value-too-deep",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1D",
+        "kind": "outlined",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {
+          "outline": {"more":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],"coordinates":[1,2]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "outline": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "error": "valueUnsupported"
+    },
+    {
+      "name": "depth-of-a-shape-in-a-struct",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1E",
+        "kind": "outlined",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {
+          "o.x": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],"coordinates":[1,2]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "o.x": {"root":"point","elements":[{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]}]}
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "values": {
+          "others": {
+            "x": {"more":[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]],"coordinates":[1,2]}
+          }
+        }
+      }
+    },
+    {
+      "name": "shape-in-a-struct-too-deep",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1F",
+        "kind": "outlined",
+        "place": {"parent":"0000000000000-1","key":"a"},
+        "fields": {
+          "o.x": {"more":[[[[[[[[[[[[[[[[[[[[[[[[1]]]]]]]]]]]]]]]]]]]]]]]],"coordinates":[1,2]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "o.x": {"root":"point","elements":[{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]}]}
+        }
+      },
+      "error": "valueUnsupported"
+    },
+    {
+      "name": "one-value-deleted",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-Y",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[[1,2],[4,5]]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [3],
+                "deleted": true,
+                "revision": [3,"1AAAAAAAAAAAA",2]
+              },
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[4,5]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "FZZZZZZZZZZZZ-1",
+        "dimensions": "xy",
+        "values": {"shape":{"name":"","depth":1,"points":[[1,2],[4,5]]}}
+      }
+    }
+  ],
+  "snapshot": [
+    {
+      "name": "created-and-written",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"e"},
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[4,0],[4,3]]]},
+          "p.name": "written",
+          "s.color": "#00f",
+          "type": "Polygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$place":[3,"1BBBBBBBBBBBB",1],"p.name":[3,"1BBBBBBBBBBBB",1]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-0","point":[4,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-0","point":[4,3]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "key": "e",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {"$place":[3,"1BBBBBBBBBBBB",1],"p.name":[3,"1BBBBBBBBBBBB",1]},
+        "values": {
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[4,0],[4,3],[0,0]]]},
+          "properties": {"name":"written"},
+          "style": {"color":"#00f"},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "edited-point-by-point",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"b"},
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[5,0],[4,3]]]},
+          "type": "Polygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {
+                "id": "1AAAAAAAAAAAA-1-2",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "point": [5,0],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-0","point":[4,3]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-2",
+        "key": "b",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {"$element.2":[3,"1BBBBBBBBBBBB",1]},
+        "values": {
+          "$elementDetails": {
+            "ids": [[4,"1AAAAAAAAAAAA",1,0]],
+            "created": [],
+            "notLive": [],
+            "revisions": []
+          },
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[5,0],[4,3],[0,0]]]},
+          "style": {},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "field-not-a-column",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"c"},
+        "fields": {"name":"not a column","type":"Marker"},
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-3",
+        "key": "c",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {"$otherFields":{"fields":{"name":"not a column"}},"style":{},"type":"Marker"}
+      }
+    },
+    {
+      "name": "kinds-of-values",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"d"},
+        "fields": {
+          "p.area": {"$decimal":"1.10"},
+          "p.at": {"$datetime":"2026-10-16T09:30:00"},
+          "p.day": {"$date":"2024-10-04"},
+          "p.depth": {"$number":"NaN"},
+          "p.osm": {"$bigint":"1152921504606846976"},
+          "p.target": {"featureId":{"$reference":"1AAAAAAAAAAAA-1"}},
+          "type": "Marker"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-4",
+        "key": "d",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "properties": {
+            "area": {"$decimal":"1.10"},
+            "at": {"$datetime":"2026-10-16T09:30:00"},
+            "day": {"$date":"2024-10-04"},
+            "depth": {"$f64":"7ff8000000000000"},
+            "osm": {"$bigint":"1152921504606846976"},
+            "target": {"featureId":{"$reference":"1AAAAAAAAAAAA-1"}}
+          },
+          "style": {},
+          "type": "Marker"
+        }
+      }
+    },
+    {
+      "name": "flags",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"f"},
+        "fields": {"locked":false,"p.n":5,"type":"Marker","visible":false},
+        "created": [4,"1AAAAAAAAAAAA",2]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-5",
+        "key": "f",
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "values": {"hidden":true,"properties":{"n":5},"type":"Marker"}
+      }
+    },
+    {
+      "name": "a-flag-absent",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"g"},
+        "fields": {"locked":true,"type":"Marker"},
+        "created": [4,"1AAAAAAAAAAAA",2]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-6",
+        "key": "g",
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "values": {"$otherFields":{"absent":["visible"]},"locked":true,"type":"Marker"}
+      }
+    },
+    {
+      "name": "shape-keys",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"h"},
+        "fields": {"geometry":{"type":"Point","note":"kept","coordinates":[1,2]},"type":"Point"},
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-7",
+        "key": "h",
+        "dimensions": "xy",
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "values": {
+          "geometry": {"name":"Point","depth":0,"points":[1,2]},
+          "geometryKeys": {"note":"kept"},
+          "style": {},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "shape-name-not-a-string",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-8",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"i"},
+        "fields": {"geometry":{"type":7,"coordinates":[1,2]}},
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-8",
+        "key": "i",
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "values": {
+          "$otherFields": {
+            "fields": {"geometry":{"type":7,"coordinates":[1,2]}},
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+              }
+            }
+          },
+          "style": {}
+        }
+      }
+    },
+    {
+      "name": "shape-keys-without-column",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-9",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"j"},
+        "fields": {
+          "geometry": {"type":"Point","note":"no column","coordinates":[1,2]},
+          "locked": false,
+          "visible": true
+        },
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-9",
+        "key": "j",
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "values": {
+          "$otherFields": {
+            "fields": {"geometry":{"type":"Point","note":"no column","coordinates":[1,2]}},
+            "shapes": {
+              "geometry": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,2]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "shape-null",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-A",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k"},
+        "fields": {"geometry":null,"type":"Marker"},
+        "created": [5,"1AAAAAAAAAAAA",3]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-A",
+        "key": "k",
+        "created": [5,"1AAAAAAAAAAAA",3],
+        "values": {"$otherFields":{"fields":{"geometry":null}},"style":{},"type":"Marker"}
+      }
+    },
+    {
+      "name": "without-a-shape",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-B",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"l"},
+        "fields": {"p.n":11,"sourceKey":"shop-0042","type":"Marker"},
+        "created": [5,"1AAAAAAAAAAAA",3]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-B",
+        "key": "l",
+        "created": [5,"1AAAAAAAAAAAA",3],
+        "values": {"properties":{"n":11},"sourceKey":"shop-0042","style":{},"type":"Marker"}
+      }
+    },
+    {
+      "name": "tombstone-and-added",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k1"},
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[2,0],[4,5]]]},
+          "type": "Polygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {
+                "id": "1BBBBBBBBBBBB-1-0",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "point": [2,0],
+                "created": [3,"1BBBBBBBBBBBB",1]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-1-2",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "point": [4,0],
+                "deleted": true,
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "point": [4,5],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              }
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "key": "k1",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {"$element.4":[3,"1BBBBBBBBBBBB",1]},
+        "values": {
+          "$elementDetails": {
+            "ids": [[2,"1AAAAAAAAAAAA",1,0],[1,"1BBBBBBBBBBBB",1,0],[2,"1AAAAAAAAAAAA",1,2]],
+            "created": [[2,3]],
+            "notLive": [[3,0,[4,0],true]],
+            "revisions": [[3,[3,"1BBBBBBBBBBBB",1]]]
+          },
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[2,0],[4,5],[0,0]]]},
+          "style": {},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "tombstone-with-revisions",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k2"},
+        "fields": {"geometry":{"type":"Polygon","coordinates":[[[0,0],[4,4]]]},"type":"Polygon"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {
+                "id": "1AAAAAAAAAAAA-1-2",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "point": [5,0],
+                "deleted": true,
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-0","point":[4,4]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-2",
+        "key": "k2",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$elementDetails": {
+            "ids": [[4,"1AAAAAAAAAAAA",1,0]],
+            "created": [],
+            "notLive": [[2,0,[5,0],true]],
+            "revisions": [[2,[3,"1BBBBBBBBBBBB",1]]]
+          },
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[4,4],[0,0]]]},
+          "style": {},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "multi-polygon-edited",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-3",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k3"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [
+              [[[0,0],[0.5,0],[9,9]]],
+              [[[20,0],[25,0],[25,5]],[[30,30],[31,30],[31,31]]]
+            ]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": "1AAAAAAAAAAAA-1-1",
+                "point": [0.5,0],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[9,9]},
+              {
+                "id": "1AAAAAAAAAAAA-1-5",
+                "in": "1AAAAAAAAAAAA-1-0",
+                "deleted": true,
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5","point":[1,1]},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-5","point":[3,1]},
+              {
+                "id": "1AAAAAAAAAAAA-1-8",
+                "in": "1AAAAAAAAAAAA-1-5",
+                "point": [3,3],
+                "deleted": true,
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-9","in":null},
+              {"id":"1AAAAAAAAAAAA-1-A","in":"1AAAAAAAAAAAA-1-9"},
+              {"id":"1AAAAAAAAAAAA-1-B","in":"1AAAAAAAAAAAA-1-A","point":[20,0]},
+              {"id":"1AAAAAAAAAAAA-1-C","in":"1AAAAAAAAAAAA-1-A","point":[25,0]},
+              {"id":"1AAAAAAAAAAAA-1-D","in":"1AAAAAAAAAAAA-1-A","point":[25,5]},
+              {"id":"1BBBBBBBBBBBB-1-1","in":"1AAAAAAAAAAAA-1-9","created":[3,"1BBBBBBBBBBBB",1]},
+              {
+                "id": "1BBBBBBBBBBBB-1-2",
+                "in": "1BBBBBBBBBBBB-1-1",
+                "point": [30,30],
+                "created": [3,"1BBBBBBBBBBBB",1]
+              },
+              {
+                "id": "1BBBBBBBBBBBB-1-3",
+                "in": "1BBBBBBBBBBBB-1-1",
+                "point": [31,30],
+                "created": [3,"1BBBBBBBBBBBB",1]
+              },
+              {
+                "id": "1BBBBBBBBBBBB-1-4",
+                "in": "1BBBBBBBBBBBB-1-1",
+                "point": [31,31],
+                "created": [3,"1BBBBBBBBBBBB",1]
+              }
+            ],
+            "example": {
+              "a": [40,"1BBBBBBBBBBBB",8],
+              "b": [41,"1AAAAAAAAAAAA",9],
+              "c": [42,"1BBBBBBBBBBBB",10]
+            }
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-3",
+        "key": "k3",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {
+          "$element.3": [3,"1BBBBBBBBBBBB",1],
+          "$example.a": [40,"1BBBBBBBBBBBB",8],
+          "$example.b": [41,"1AAAAAAAAAAAA",9],
+          "$example.c": [42,"1BBBBBBBBBBBB",10]
+        },
+        "values": {
+          "$elementDetails": {
+            "ids": [[14,"1AAAAAAAAAAAA",1,0],[4,"1BBBBBBBBBBBB",1,1]],
+            "created": [[14,3],[15,3],[16,3],[17,3]],
+            "notLive": [[5,0,null,true],[6,5,[1,1],false],[7,5,[3,1],false],[8,5,[3,3],true]],
+            "revisions": [[5,[3,"1BBBBBBBBBBBB",1]],[8,[3,"1BBBBBBBBBBBB",1]]]
+          },
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [
+              [[[0,0],[0.5,0],[9,9],[0,0]]],
+              [[[20,0],[25,0],[25,5],[20,0]],[[30,30],[31,30],[31,31],[30,30]]]
+            ]
+          },
+          "style": {},
+          "type": "MultiPolygon"
+        }
+      }
+    },
+    {
+      "name": "multi-polygon-whole",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k4"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0],[9,0],[9,9]]],[[[20,0],[25,0],[25,5]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-1","point":[9,0]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[9,9]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":null},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5"},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6","point":[20,0]},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-6","point":[25,0]},
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-6","point":[25,5]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-4",
+        "key": "k4",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [[[[0,0],[9,0],[9,9],[0,0]]],[[[20,0],[25,0],[25,5],[20,0]]]]
+          },
+          "style": {},
+          "type": "MultiPolygon"
+        }
+      }
+    },
+    {
+      "name": "closed-ring",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-9",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k9"},
+        "fields": {
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[6,0],[6,6],[0,0]]]},
+          "type": "Polygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-0","point":[6,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-0","point":[6,6]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-0","point":[0,0]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-9",
+        "key": "k9",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "geometry": {"name":"Polygon","depth":2,"points":[[[0,0],[6,0],[6,6],[0,0],[0,0]]]},
+          "style": {},
+          "type": "Polygon"
+        }
+      }
+    },
+    {
+      "name": "point-root",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k5"},
+        "fields": {"geometry":{"type":"Point","coordinates":[1,3]},"type":"Point"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,3],"revision":[3,"1BBBBBBBBBBBB",1]}
+            ],
+            "example": {
+              "a": [40,"1BBBBBBBBBBBB",8],
+              "b": [41,"1AAAAAAAAAAAA",9],
+              "c": [42,"1BBBBBBBBBBBB",10]
+            }
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-5",
+        "key": "k5",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {
+          "$element.0": [3,"1BBBBBBBBBBBB",1],
+          "$example.a": [40,"1BBBBBBBBBBBB",8],
+          "$example.b": [41,"1AAAAAAAAAAAA",9],
+          "$example.c": [42,"1BBBBBBBBBBBB",10]
+        },
+        "values": {
+          "$elementDetails": {
+            "ids": [[1,"1AAAAAAAAAAAA",1,0]],
+            "created": [],
+            "notLive": [],
+            "revisions": []
+          },
+          "geometry": {"name":"Point","depth":0,"points":[1,3]},
+          "style": {},
+          "type": "Point"
+        }
+      }
+    },
+    {
+      "name": "point-root-deleted-record",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-6",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k6"},
+        "deleted": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[3,4]},"type":"Point"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[3,"1BBBBBBBBBBBB",1]},
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[3,4]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-6",
+        "key": "k6",
+        "deleted": true,
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {"$deleted":[3,"1BBBBBBBBBBBB",1]},
+        "values": {"geometry":{"name":"Point","depth":0,"points":[3,4]},"style":{},"type":"Point"}
+      }
+    },
+    {
+      "name": "z-and-m",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-7",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k7"},
+        "fields": {
+          "geometry": {"type":"LineString","coordinates":[[0,0,10],[1,1,11,100],[2,2]]},
+          "type": "LineString"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,10]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1,1,11,100]},
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[2,2]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-7",
+        "key": "k7",
+        "dimensions": "xyzm",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "geometry": {
+            "name": "LineString",
+            "depth": 1,
+            "points": [
+              [0,0,10,{"$f64":"7ff8000000000000"}],
+              [1,1,11,100],
+              [2,2,{"$f64":"7ff8000000000000"},{"$f64":"7ff8000000000000"}]
+            ]
+          },
+          "style": {},
+          "type": "LineString"
+        }
+      }
+    },
+    {
+      "name": "five-values",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-8",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k8"},
+        "fields": {
+          "geometry": {"type":"LineString","coordinates":[[0,0,1,2,3],[1,1,1,2,3]]},
+          "type": "LineString"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,1,2,3]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1,1,1,2,3]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-8",
+        "key": "k8",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"geometry":{"type":"LineString","coordinates":[[0,0,1,2,3],[1,1,1,2,3]]}},
+            "shapes": {
+              "geometry": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[0,0,1,2,3]},
+                  {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[1,1,1,2,3]}
+                ]
+              }
+            }
+          },
+          "style": {},
+          "type": "LineString"
+        }
+      }
+    },
+    {
+      "name": "z-and-m-of-parts",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-9",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k9"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0,7],[0,0.5,7],[3,3,7]],[[1,1,8],[2,1,8],[2,2,8]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0,7]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "in": "1AAAAAAAAAAAA-1-1",
+                "point": [0,0.5,7],
+                "revision": [3,"1BBBBBBBBBBBB",1]
+              },
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[3,3,7]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5","point":[1,1,8]},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-5","point":[2,1,8]},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-5","point":[2,2,8]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-9",
+        "key": "k9",
+        "dimensions": "xyz",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {"$element.3":[3,"1BBBBBBBBBBBB",1]},
+        "values": {
+          "$elementDetails": {
+            "ids": [[9,"1AAAAAAAAAAAA",1,0]],
+            "created": [],
+            "notLive": [],
+            "revisions": []
+          },
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [[[[0,0,7],[0,0.5,7],[3,3,7],[0,0,7]],[[1,1,8],[2,1,8],[2,2,8],[1,1,8]]]]
+          },
+          "style": {},
+          "type": "MultiPolygon"
+        }
+      }
+    },
+    {
+      "name": "elements-of-another-write",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k4"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0],[9,0],[9,9]]],[[[20,0],[25,0],[25,5]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"geometry":[30,"1BBBBBBBBBBBB",7]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-1","point":[9,0]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[9,9]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":null},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5"},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6","point":[20,0]},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-6","point":[25,0]},
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-6","point":[25,5]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-4",
+        "key": "k4",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "revisions": {"geometry":[30,"1BBBBBBBBBBBB",7],"$elements":[0,"1AAAAAAAAAAAA",1]},
+        "values": {
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [[[[0,0],[9,0],[9,9],[0,0]]],[[[20,0],[25,0],[25,5],[20,0]]]]
+          },
+          "style": {},
+          "type": "MultiPolygon"
+        }
+      }
+    },
+    {
+      "name": "flag-not-a-boolean",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-5",
+        "kind": "flagged",
+        "place": {"parent":"0000000000000-1","key":"f"},
+        "fields": {"p.n":5,"type":"Marker","visible":"yes"},
+        "created": [4,"1AAAAAAAAAAAA",2]
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-5",
+        "key": "f",
+        "created": [4,"1AAAAAAAAAAAA",2],
+        "values": {
+          "$otherFields": {"fields":{"visible":"yes"},"absent":["locked"]},
+          "properties": {"n":5},
+          "type": "Marker"
+        }
+      }
+    },
+    {
+      "name": "not-placed",
+      "schema": "features",
+      "record": {
+        "id": "1AAAAAAAAAAAA-4",
+        "kind": "feature",
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0],[9,0],[9,9]]],[[[20,0],[25,0],[25,5]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-1","point":[9,0]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[9,9]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":null},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5"},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6","point":[20,0]},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-6","point":[25,0]},
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-6","point":[25,5]}
+            ]
+          }
+        }
+      },
+      "error": "placeMissing"
+    },
+    {
+      "name": "axes-without-a-value",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-A",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {
+          "shape": {"axes":{"z":"height","m":"time"},"coordinates":[[1,2,null,4],[3,4,5,null]]}
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,null,4]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[3,4,5,null]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-A",
+        "key": "a",
+        "dimensions": "xyzm",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "shape": {
+            "name": "",
+            "depth": 1,
+            "points": [[1,2,{"$f64":"7ff8000000000000"},4],[3,4,5,{"$f64":"7ff8000000000000"}]]
+          },
+          "shapeKeys": {"axes":{"z":"height","m":"time"}}
+        }
+      }
+    },
+    {
+      "name": "axes-of-a-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-B",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[1,2,3]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-B",
+        "key": "a",
+        "dimensions": "xyz",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "shape": {"name":"","depth":0,"points":[1,2,3]},
+          "shapeKeys": {"axes":{"z":"height"}}
+        }
+      }
+    },
+    {
+      "name": "opaque-id",
+      "schema": "features",
+      "record": {
+        "id": "an-opaque-id",
+        "kind": "feature",
+        "place": {"parent":"0000000000000-1","key":"k4"},
+        "fields": {
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[0,0],[9,0],[9,9]]],[[[20,0],[25,0],[25,5]]]]
+          },
+          "type": "MultiPolygon"
+        },
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1","point":[0,0]},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-1","point":[9,0]},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-1","point":[9,9]},
+              {"id":"1AAAAAAAAAAAA-1-5","in":null},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5"},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6","point":[20,0]},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-6","point":[25,0]},
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-6","point":[25,5]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "an-opaque-id",
+        "key": "k4",
+        "dimensions": "xy",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "geometry": {
+            "name": "MultiPolygon",
+            "depth": 3,
+            "points": [[[[0,0],[9,0],[9,9],[0,0]]],[[[20,0],[25,0],[25,5],[20,0]]]]
+          },
+          "style": {},
+          "type": "MultiPolygon"
+        }
+      }
+    },
+    {
+      "name": "kind-without-columns",
+      "schema": "features",
+      "record": {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "fields": {},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      "error": "columnsMissing"
+    },
+    {
+      "name": "axes-shorter-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-M",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[4,5]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-M",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5]]}},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]},
+                  {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[4,5]}
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-missing-value",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-N",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{"z":"height","m":"time"},"coordinates":[[1,2,3]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-N",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"axes":{"z":"height","m":"time"},"coordinates":[[1,2,3]]}},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-more-values",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-P",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"coordinates":[[1,2,3]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-P",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"coordinates":[[1,2,3]]}},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-y-null",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-Q",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"coordinates":[[1,null]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,null]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-Q",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"coordinates":[[1,null]]}},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,null]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-of-a-string",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-R",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":"xyz","coordinates":[[1,2,3]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-R",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"axes":"xyz","coordinates":[[1,2,3]]}},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-of-no-axis-and-no-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-S",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{},"coordinates":[]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {"shape":{"root":"list","elements":[]}}
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-S",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"axes":{},"coordinates":[]}},
+            "shapes": {"shape":{"root":"list","elements":[]}}
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-null-and-no-point",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-T",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":null,"coordinates":[[],[]]}},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null},{"id":"1AAAAAAAAAAAA-1-1","in":null}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-T",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":{"axes":null,"coordinates":[[],[]]}},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-1-0","in":null},
+                  {"id":"1AAAAAAAAAAAA-1-1","in":null}
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "one-value",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-V",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[1]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {"root":"point","elements":[{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1]}]}
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-V",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":[1]},
+            "shapes": {
+              "shape": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "one-value-among-points",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-W",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[[1,2],[3]]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]},
+              {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[3]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-W",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":[[1,2],[3]]},
+            "shapes": {
+              "shape": {
+                "root": "list",
+                "elements": [
+                  {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2]},
+                  {"id":"1AAAAAAAAAAAA-1-1","in":null,"point":[3]}
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "more-than-four-values",
+      "schema": "plane",
+      "record": {
+        "id": "1AAAAAAAAAAAA-X",
+        "kind": "item",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":[1,2,3,4,5]},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3,4,5]}]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-X",
+        "key": "a",
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$otherFields": {
+            "fields": {"shape":[1,2,3,4,5]},
+            "shapes": {
+              "shape": {
+                "root": "point",
+                "elements": [{"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,3,4,5]}]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "axes-edited",
+      "schema": "axes",
+      "record": {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "row",
+        "place": {"parent":null,"key":"a"},
+        "fields": {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[6,7,null]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null,"point":[1,2,10]},
+              {
+                "id": "1AAAAAAAAAAAA-1-1",
+                "in": null,
+                "point": [4,5,null],
+                "deleted": true,
+                "revision": [2,"1AAAAAAAAAAAA",2]
+              },
+              {"id":"1AAAAAAAAAAAA-1-2","in":null,"point":[6,7,null]}
+            ]
+          }
+        }
+      },
+      "row": {
+        "id": "1AAAAAAAAAAAA-1",
+        "key": "a",
+        "dimensions": "xym",
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "values": {
+          "$elementDetails": {
+            "ids": [[3,"1AAAAAAAAAAAA",1,0]],
+            "created": [],
+            "notLive": [[1,-1,[4,5,null],true]],
+            "revisions": [[1,[2,"1AAAAAAAAAAAA",2]]]
+          },
+          "shape": {"name":"","depth":1,"points":[[1,2,10],[6,7,{"$f64":"7ff8000000000000"}]]},
+          "shapeKeys": {"axes":{"m":"time"}}
+        }
+      }
+    }
+  ],
+  "importBlocks": [
+    {
+      "name": "pages-into-blocks",
+      "schema": "features",
+      "kind": "feature",
+      "records": [
+        {
+          "type": "Polygon",
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[10,0],[10,10],[0,10]]]},
+          "s.color": "#ff0000",
+          "p.name": "a",
+          "sourceKey": "k-0"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[1,2]},"sourceKey":"k-1"},
+        {
+          "type": "LineString",
+          "geometry": {"type":"LineString","coordinates":[[0,0,1],[1,1]]},
+          "sourceKey": "k-2"
+        },
+        {"type":"Marker","sourceKey":"k-3","p.n":3},
+        {
+          "type": "MultiPolygon",
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[5,5],[6,5],[6,6],[5,6]]],[[[8,8],[9,8],[9,9],[8,9]]]]
+          },
+          "sourceKey": "k-4"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[3,4,5,6]},"sourceKey":"k-5"},
+        {
+          "type": "Point",
+          "geometry": {"type":"Point","coordinates":[7,8]},
+          "p.label": "終わり",
+          "sourceKey": "k-6"
+        }
+      ],
+      "sizes": {"targetRows":2,"targetVertices":40000,"targetBytes":350},
+      "blocks": [
+        {"rows":2,"name":"8f085a760d71413bc27137e53d7d2703260fd4233feb9f666834fc90736a7b47"},
+        {"rows":2,"name":"29ef7fe06aeea4776f93581e83ca392d5581cd4d88d32fd1b325af2551d330ef"},
+        {"rows":3,"name":"eaa58637a914033f3c9ff8ea4801d75d67e24bc150cfcb9201285781a6f5a34b"}
+      ]
+    },
+    {
+      "name": "a-page-larger-than-a-block",
+      "schema": "features",
+      "kind": "feature",
+      "records": [
+        {
+          "type": "Polygon",
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[10,0],[10,10],[0,10]]]},
+          "s.color": "#ff0000",
+          "p.name": "a",
+          "sourceKey": "k-0"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[1,2]},"sourceKey":"k-1"},
+        {
+          "type": "LineString",
+          "geometry": {"type":"LineString","coordinates":[[0,0,1],[1,1]]},
+          "sourceKey": "k-2"
+        },
+        {"type":"Marker","sourceKey":"k-3","p.n":3},
+        {
+          "type": "MultiPolygon",
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[5,5],[6,5],[6,6],[5,6]]],[[[8,8],[9,8],[9,9],[8,9]]]]
+          },
+          "sourceKey": "k-4"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[3,4,5,6]},"sourceKey":"k-5"},
+        {
+          "type": "Point",
+          "geometry": {"type":"Point","coordinates":[7,8]},
+          "p.label": "終わり",
+          "sourceKey": "k-6"
+        }
+      ],
+      "sizes": {"targetRows":2,"targetVertices":40000,"targetBytes":1},
+      "blocks": [
+        {"rows":2,"name":"8f085a760d71413bc27137e53d7d2703260fd4233feb9f666834fc90736a7b47"},
+        {"rows":2,"name":"29ef7fe06aeea4776f93581e83ca392d5581cd4d88d32fd1b325af2551d330ef"},
+        {"rows":2,"name":"d16e9d2ef00cbb9dee3e068a6fa79bf08b65e377341245a37c79ff2b1016fa28"},
+        {"rows":1,"name":"ec846cd2044260330a8cc77c2701ac26adeb08dc0e39464a46eb596a15482eb9"}
+      ]
+    },
+    {
+      "name": "one-block",
+      "schema": "features",
+      "kind": "feature",
+      "records": [
+        {
+          "type": "Polygon",
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[10,0],[10,10],[0,10]]]},
+          "s.color": "#ff0000",
+          "p.name": "a",
+          "sourceKey": "k-0"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[1,2]},"sourceKey":"k-1"},
+        {
+          "type": "LineString",
+          "geometry": {"type":"LineString","coordinates":[[0,0,1],[1,1]]},
+          "sourceKey": "k-2"
+        },
+        {"type":"Marker","sourceKey":"k-3","p.n":3},
+        {
+          "type": "MultiPolygon",
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[5,5],[6,5],[6,6],[5,6]]],[[[8,8],[9,8],[9,9],[8,9]]]]
+          },
+          "sourceKey": "k-4"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[3,4,5,6]},"sourceKey":"k-5"},
+        {
+          "type": "Point",
+          "geometry": {"type":"Point","coordinates":[7,8]},
+          "p.label": "終わり",
+          "sourceKey": "k-6"
+        }
+      ],
+      "sizes": {"targetRows":1000,"targetVertices":40000,"targetBytes":4194304},
+      "blocks": [
+        {"rows":7,"name":"a0a68ae17033483a4b8b90d15a1410f7ae6c53c7fd96c502ddc0d8140d90353f"}
+      ]
+    },
+    {
+      "name": "points-of-a-page",
+      "schema": "features",
+      "kind": "feature",
+      "records": [
+        {
+          "type": "Polygon",
+          "geometry": {"type":"Polygon","coordinates":[[[0,0],[10,0],[10,10],[0,10]]]},
+          "s.color": "#ff0000",
+          "p.name": "a",
+          "sourceKey": "k-0"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[1,2]},"sourceKey":"k-1"},
+        {
+          "type": "LineString",
+          "geometry": {"type":"LineString","coordinates":[[0,0,1],[1,1]]},
+          "sourceKey": "k-2"
+        },
+        {"type":"Marker","sourceKey":"k-3","p.n":3},
+        {
+          "type": "MultiPolygon",
+          "geometry": {
+            "type": "MultiPolygon",
+            "coordinates": [[[[5,5],[6,5],[6,6],[5,6]]],[[[8,8],[9,8],[9,9],[8,9]]]]
+          },
+          "sourceKey": "k-4"
+        },
+        {"type":"Point","geometry":{"type":"Point","coordinates":[3,4,5,6]},"sourceKey":"k-5"},
+        {
+          "type": "Point",
+          "geometry": {"type":"Point","coordinates":[7,8]},
+          "p.label": "終わり",
+          "sourceKey": "k-6"
+        }
+      ],
+      "sizes": {"targetRows":1000,"targetVertices":6,"targetBytes":4194304},
+      "blocks": [
+        {"rows":7,"name":"c6e962e3135d4ff8974d5103598a8e389d1adbd68c9f1f7dcbd533f743d6cd92"}
+      ]
+    },
+    {
+      "name": "axes-of-a-page",
+      "schema": "axes",
+      "kind": "row",
+      "records": [
+        {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5,null]]}},
+        {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null]]}},
+        {"shape":{"coordinates":[[1,2],[4,5]]}},
+        {"shape":{"axes":{"z":"height","m":"time"},"coordinates":[[1,2,null,10],[4,5,6,null]]}}
+      ],
+      "sizes": {"targetRows":1000,"targetVertices":40000,"targetBytes":4194304},
+      "blocks": [
+        {"rows":4,"name":"56fe5660a2d0bae3f44ec1263a7fbc6c5680b2fa965058cfcc04d5fc9ba232c5"}
+      ]
+    },
+    {
+      "name": "axes-of-a-row",
+      "schema": "axes",
+      "kind": "row",
+      "records": [
+        {"shape":{"axes":{"z":"height"},"coordinates":[[1,2,3],[4,5,null]]}},
+        {"shape":{"axes":{"m":"time"},"coordinates":[[1,2,10],[4,5,null]]}},
+        {"shape":{"coordinates":[[1,2],[4,5]]}},
+        {"shape":{"axes":{"z":"height","m":"time"},"coordinates":[[1,2,null,10],[4,5,6,null]]}}
+      ],
+      "sizes": {"targetRows":1,"targetVertices":40000,"targetBytes":4194304},
+      "blocks": [
+        {"rows":4,"name":"5f056802d2cf6423064b1df0832bc8a76e57602095d17acbc580b86b5ebea385"}
+      ]
+    }
+  ]
+}

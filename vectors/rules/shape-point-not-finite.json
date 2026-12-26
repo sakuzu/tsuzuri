@@ -1,0 +1,194 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "shape-point-not-finite",
+  "description": "NaN and the infinities are not numbers of a point: a move or an insert that holds one is malformed, and skips its batch whole before the element it names is looked up. An element that is not there skips its operation alone (missing), before the point is checked against the axes of the shape: a null in a point of a field without axes is found after it.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {"geometry":{"type":"LineString","coordinates":[[0,0],[10,0],[20,0],[30,0]]}}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "value": {"type":"LineString","coordinates":[[1,1],[2,2]]}
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"a"},
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [{"$number":"Infinity"},0]
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"b"},
+        {
+          "type": "vertexInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "element": "1BBBBBBBBBBBB-2-0",
+          "at": [0,{"$number":"NaN"}]
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"c"},
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "element": "1BBBBBBBBBBBB-3-0",
+          "value": [[0,0],[{"$number":"-Infinity"},0]]
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"d"},
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [5,5]
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 5,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"p.note","value":"e"},
+        {
+          "type": "vertexMove",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "geometry",
+          "element": "1AAAAAAAAAAAA-1-1",
+          "at": [5,null]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":7,"operations":[{"status":"applied"},{"status":"missing"}]},
+    {"serial":8,"operations":[{"status":"applied"},{"status":"missing"}]}
+  ],
+  "state": {
+    "serial": 8,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"geometry":{"type":"LineString","coordinates":[[1,1],[2,2]]},"p.note":"e"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"geometry":[3,"1AAAAAAAAAAAA",2],"p.note":[8,"1BBBBBBBBBBBB",5]},
+        "shapes": {
+          "geometry": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-2-0","in":null,"point":[1,1]},
+              {"id":"1AAAAAAAAAAAA-2-1","in":null,"point":[2,2]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "1d606bee113291b5c5393d9abca910e59dc46fe78bed371b7bc7e93aa6ab11bd"
+}

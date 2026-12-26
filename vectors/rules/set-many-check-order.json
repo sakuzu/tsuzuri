@@ -1,0 +1,164 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "set-many-check-order",
+  "description": "The checks of a setMany, in the order of the protocol, Appendix B: the form of the selection and the field name first; then the checks of a set for each record in the order of the selection, the rows before the ids, so the first record that fails gives the reason: a record that is not there (missing), a value its field does not take (invalid) before a field given to servers (serverOnly). A writer of a server writes the field.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"ids":["1AAAAAAAAAAAA-9","0000000000000-1"]},
+          "field": "lockedBy",
+          "value": "B"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"ids":["0000000000000-1","1AAAAAAAAAAAA-9"]},
+          "field": "lockedBy",
+          "value": "B"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"setMany","selection":{"ids":["0000000000000-1"]},"field":"lockedBy","value":5}
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"setMany","selection":{"rows":[["nope",[0]]]},"field":"$x","value":1}
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 5,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["nope",[0]]],"ids":["0000000000000-1"]},
+          "field": "lockedBy",
+          "value": "B"
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 2,
+      "seen": 7,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"ids":["0000000000000-1","1AAAAAAAAAAAA-1"]},
+          "field": "lockedBy",
+          "value": "S"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"missing","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"serverOnly","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":7,"operations":[],"skipped":{"reason":"missing","operation":0}},
+    {"serial":8,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 8,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1","lockedBy":"S"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"lockedBy":[8,"8SSSSSSSSSSSS",2]}
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"lockedBy":"S"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"lockedBy":[8,"8SSSSSSSSSSSS",2]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "5f6d58b72ec28c72d52e2fab1eea5a65e2e4235b229f94f9c5b1d77b2cd6252f"
+}

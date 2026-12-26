@@ -1,0 +1,16 @@
+{
+  "name": "example.plane",
+  "version": "1.0",
+  "coordinateSystem": "plane",
+  "kinds": {
+    "item": {
+      "parents": ["$root"],
+      "fields": {
+        "shape": { "type": "array", "merge": "shape" }
+      },
+      "columns": {
+        "shape": { "type": "shape", "field": "shape" }
+      }
+    }
+  }
+}

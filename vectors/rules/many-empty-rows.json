@@ -1,0 +1,142 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "many-empty-rows",
+  "description": "An entry of the rows of a selection whose list is empty names no record, whatever its attach: a setMany, a deleteMany and a restoreMany of nothing but one, of an attach that is not there, are unchanged, and the other records of a selection that holds one are written.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"V"},
+          "fields": {}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1BBBBBBBBBBBB-9",[]]]},
+          "field": "s.color",
+          "value": "red"
+        },
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"s.color","value":"blue"}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {"type":"deleteMany","selection":{"rows":[["1BBBBBBBBBBBB-9",[]]]}},
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"s.width","value":2}
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "restoreMany",
+          "selection": {"rows":[["1BBBBBBBBBBBB-9",[]]]},
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        },
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"s.dash","value":3}
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 5,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1BBBBBBBBBBBB-9",[]]],"ids":["1AAAAAAAAAAAA-1"]},
+          "field": "s.color",
+          "value": "green"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"unchanged"},{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"unchanged"},{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"unchanged","lost":[]},{"status":"applied"}]},
+    {"serial":6,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 6,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"s.color":"green","s.dash":3,"s.width":2},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {
+          "s.color": [6,"1AAAAAAAAAAAA",5],
+          "s.dash": [5,"1AAAAAAAAAAAA",4],
+          "s.width": [4,"1AAAAAAAAAAAA",3]
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "d771619df50dfa1e868fff277a9bd92c37f863ce62c488ff2fa35d11257947e8"
+}

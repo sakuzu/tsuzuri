@@ -1,0 +1,113 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-restore-lost",
+  "description": "A restore brings back each character whose revision is the delete its condition names: it is applied and names in lost the characters whose condition did not hold, a character another writer deleted.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0"]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-1"]
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textRestore",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0","8SSSSSSSSSSSS-1-1"],
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied","lost":["8SSSSSSSSSSSS-1-1"]}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Lyer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L","revision":[4,"1AAAAAAAAAAAA",2]},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a","deleted":true,"revision":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "74ef6521767a303ff676c08cc94dffbe37ab4e7a8a1c56414d5e04b24e65f5ba"
+}

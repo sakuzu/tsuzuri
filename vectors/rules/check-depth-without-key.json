@@ -1,0 +1,109 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-depth-without-key",
+  "description": "A shape whose value is the lists of its points has no object around them, so its lists nest one deeper than those of a shape with a key of its points: a part is added 24 deep, and not 25.",
+  "schema": "plane",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "in": "1AAAAAAAAAAAA-1-N",
+          "element": "1AAAAAAAAAAAA-2-0",
+          "value": [[]]
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "partInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "in": "1AAAAAAAAAAAA-1-N",
+          "element": "1AAAAAAAAAAAA-3-0",
+          "value": []
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":3,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 3,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [
+              {"id":"1AAAAAAAAAAAA-1-0","in":null},
+              {"id":"1AAAAAAAAAAAA-1-1","in":"1AAAAAAAAAAAA-1-0"},
+              {"id":"1AAAAAAAAAAAA-1-2","in":"1AAAAAAAAAAAA-1-1"},
+              {"id":"1AAAAAAAAAAAA-1-3","in":"1AAAAAAAAAAAA-1-2"},
+              {"id":"1AAAAAAAAAAAA-1-4","in":"1AAAAAAAAAAAA-1-3"},
+              {"id":"1AAAAAAAAAAAA-1-5","in":"1AAAAAAAAAAAA-1-4"},
+              {"id":"1AAAAAAAAAAAA-1-6","in":"1AAAAAAAAAAAA-1-5"},
+              {"id":"1AAAAAAAAAAAA-1-7","in":"1AAAAAAAAAAAA-1-6"},
+              {"id":"1AAAAAAAAAAAA-1-8","in":"1AAAAAAAAAAAA-1-7"},
+              {"id":"1AAAAAAAAAAAA-1-9","in":"1AAAAAAAAAAAA-1-8"},
+              {"id":"1AAAAAAAAAAAA-1-A","in":"1AAAAAAAAAAAA-1-9"},
+              {"id":"1AAAAAAAAAAAA-1-B","in":"1AAAAAAAAAAAA-1-A"},
+              {"id":"1AAAAAAAAAAAA-1-C","in":"1AAAAAAAAAAAA-1-B"},
+              {"id":"1AAAAAAAAAAAA-1-D","in":"1AAAAAAAAAAAA-1-C"},
+              {"id":"1AAAAAAAAAAAA-1-E","in":"1AAAAAAAAAAAA-1-D"},
+              {"id":"1AAAAAAAAAAAA-1-F","in":"1AAAAAAAAAAAA-1-E"},
+              {"id":"1AAAAAAAAAAAA-1-G","in":"1AAAAAAAAAAAA-1-F"},
+              {"id":"1AAAAAAAAAAAA-1-H","in":"1AAAAAAAAAAAA-1-G"},
+              {"id":"1AAAAAAAAAAAA-1-J","in":"1AAAAAAAAAAAA-1-H"},
+              {"id":"1AAAAAAAAAAAA-1-K","in":"1AAAAAAAAAAAA-1-J"},
+              {"id":"1AAAAAAAAAAAA-1-M","in":"1AAAAAAAAAAAA-1-K"},
+              {"id":"1AAAAAAAAAAAA-1-N","in":"1AAAAAAAAAAAA-1-M"},
+              {"id":"1AAAAAAAAAAAA-3-0","in":"1AAAAAAAAAAAA-1-N","created":[3,"1AAAAAAAAAAAA",3]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "bfe43652b428b51166935beb449315c5c2fc66c1f48203a6b9be8aa523c45651"
+}

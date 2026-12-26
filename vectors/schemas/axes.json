@@ -1,0 +1,55 @@
+{
+  "name": "example.axes",
+  "version": "1.0",
+  "coordinateSystem": "plane",
+  "kinds": {
+    "item": {
+      "parents": ["$root"],
+      "fields": {
+        "shape": {
+          "type": "object",
+          "merge": "shape",
+          "points": "coordinates",
+          "axes": "axes"
+        },
+        "plain": { "type": "array", "merge": "shape" }
+      }
+    },
+    "row": {
+      "parents": ["$root"],
+      "bulk": true,
+      "fields": {
+        "shape": {
+          "type": "object",
+          "merge": "shape",
+          "points": "coordinates",
+          "axes": "axes"
+        }
+      },
+      "columns": {
+        "shape": { "type": "shape", "field": "shape", "others": "shapeKeys" }
+      }
+    },
+    "area": {
+      "parents": ["$root"],
+      "bulk": true,
+      "fields": {
+        "shape": {
+          "type": "object",
+          "merge": "shape",
+          "points": "coordinates",
+          "axes": "axes"
+        }
+      },
+      "columns": {
+        "shape": {
+          "type": "shape",
+          "field": "shape",
+          "name": "type",
+          "others": "shapeKeys",
+          "closedDepth": { "Polygon": 1 }
+        }
+      }
+    }
+  }
+}

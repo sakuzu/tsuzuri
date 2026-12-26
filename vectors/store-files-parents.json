@@ -1,0 +1,2213 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "description": "The files of the store of blocks, of a snapshot of rows of many parents (protocol.md, sections 13.1 and 13.2, Appendix A): rows at the root, which come first, a page of rows of three parents and more, and a parent whose rows go on in the next block. The order of the rows is that of the ids of their parents, not of their places",
+  "schema": "figures",
+  "batches": [
+    {
+      "batchNumber": 1,
+      "operations": [
+        {
+          "fields": {
+            "name": "Layer 1"
+          },
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "layer",
+          "place": {
+            "key": "W",
+            "parent": null
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Layer 2"
+          },
+          "id": "1AAAAAAAAAAAA-2",
+          "kind": "layer",
+          "place": {
+            "key": "V",
+            "parent": null
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Group 1"
+          },
+          "id": "1AAAAAAAAAAAA-3",
+          "kind": "group",
+          "place": {
+            "key": "V91",
+            "parent": "1AAAAAAAAAAAA-1"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Group 2"
+          },
+          "id": "1AAAAAAAAAAAA-4",
+          "kind": "group",
+          "place": {
+            "key": "V81",
+            "parent": "1AAAAAAAAAAAA-2"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Group 3"
+          },
+          "id": "1AAAAAAAAAAAA-5",
+          "kind": "group",
+          "place": {
+            "key": "V71",
+            "parent": "1AAAAAAAAAAAA-1"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Group 4"
+          },
+          "id": "1AAAAAAAAAAAA-6",
+          "kind": "group",
+          "place": {
+            "key": "V61",
+            "parent": "1AAAAAAAAAAAA-2"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Group 5"
+          },
+          "id": "1AAAAAAAAAAAA-7",
+          "kind": "group",
+          "place": {
+            "key": "V51",
+            "parent": "1AAAAAAAAAAAA-1"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "name": "Group 6"
+          },
+          "id": "1AAAAAAAAAAAA-8",
+          "kind": "group",
+          "place": {
+            "key": "V41",
+            "parent": "1AAAAAAAAAAAA-2"
+          },
+          "type": "create"
+        }
+      ],
+      "purpose": "edit",
+      "seen": 0,
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA"
+    },
+    {
+      "batchNumber": 2,
+      "operations": [
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    2
+                  ],
+                  [
+                    3,
+                    3
+                  ],
+                  [
+                    4,
+                    4
+                  ],
+                  [
+                    0,
+                    5
+                  ],
+                  [
+                    1,
+                    6
+                  ],
+                  [
+                    2,
+                    7
+                  ],
+                  [
+                    3,
+                    8
+                  ],
+                  [
+                    4,
+                    9
+                  ],
+                  [
+                    0,
+                    10
+                  ],
+                  [
+                    1,
+                    11
+                  ],
+                  [
+                    0,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 100
+          },
+          "id": "1AAAAAAAAAAAA-34",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-8"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    10,
+                    0
+                  ],
+                  [
+                    11,
+                    1
+                  ],
+                  [
+                    12,
+                    2
+                  ],
+                  [
+                    13,
+                    3
+                  ],
+                  [
+                    14,
+                    4
+                  ],
+                  [
+                    10,
+                    5
+                  ],
+                  [
+                    11,
+                    6
+                  ],
+                  [
+                    12,
+                    7
+                  ],
+                  [
+                    13,
+                    8
+                  ],
+                  [
+                    14,
+                    9
+                  ],
+                  [
+                    10,
+                    10
+                  ],
+                  [
+                    11,
+                    11
+                  ],
+                  [
+                    10,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 101
+          },
+          "id": "1AAAAAAAAAAAA-35",
+          "kind": "figure",
+          "place": {
+            "key": "V021",
+            "parent": "1AAAAAAAAAAAA-8"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    20,
+                    0
+                  ],
+                  [
+                    21,
+                    1
+                  ],
+                  [
+                    22,
+                    2
+                  ],
+                  [
+                    23,
+                    3
+                  ],
+                  [
+                    24,
+                    4
+                  ],
+                  [
+                    20,
+                    5
+                  ],
+                  [
+                    21,
+                    6
+                  ],
+                  [
+                    22,
+                    7
+                  ],
+                  [
+                    23,
+                    8
+                  ],
+                  [
+                    24,
+                    9
+                  ],
+                  [
+                    20,
+                    10
+                  ],
+                  [
+                    21,
+                    11
+                  ],
+                  [
+                    20,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 102
+          },
+          "id": "1AAAAAAAAAAAA-36",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    30,
+                    0
+                  ],
+                  [
+                    31,
+                    1
+                  ],
+                  [
+                    32,
+                    2
+                  ],
+                  [
+                    33,
+                    3
+                  ],
+                  [
+                    34,
+                    4
+                  ],
+                  [
+                    30,
+                    5
+                  ],
+                  [
+                    31,
+                    6
+                  ],
+                  [
+                    32,
+                    7
+                  ],
+                  [
+                    33,
+                    8
+                  ],
+                  [
+                    34,
+                    9
+                  ],
+                  [
+                    30,
+                    10
+                  ],
+                  [
+                    31,
+                    11
+                  ],
+                  [
+                    30,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 103
+          },
+          "id": "1AAAAAAAAAAAA-37",
+          "kind": "figure",
+          "place": {
+            "key": "V021",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    40,
+                    0
+                  ],
+                  [
+                    41,
+                    1
+                  ],
+                  [
+                    42,
+                    2
+                  ],
+                  [
+                    43,
+                    3
+                  ],
+                  [
+                    44,
+                    4
+                  ],
+                  [
+                    40,
+                    5
+                  ],
+                  [
+                    41,
+                    6
+                  ],
+                  [
+                    42,
+                    7
+                  ],
+                  [
+                    43,
+                    8
+                  ],
+                  [
+                    44,
+                    9
+                  ],
+                  [
+                    40,
+                    10
+                  ],
+                  [
+                    41,
+                    11
+                  ],
+                  [
+                    40,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 104
+          },
+          "id": "1AAAAAAAAAAAA-38",
+          "kind": "figure",
+          "place": {
+            "key": "V031",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    50,
+                    0
+                  ],
+                  [
+                    51,
+                    1
+                  ],
+                  [
+                    52,
+                    2
+                  ],
+                  [
+                    53,
+                    3
+                  ],
+                  [
+                    54,
+                    4
+                  ],
+                  [
+                    50,
+                    5
+                  ],
+                  [
+                    51,
+                    6
+                  ],
+                  [
+                    52,
+                    7
+                  ],
+                  [
+                    53,
+                    8
+                  ],
+                  [
+                    54,
+                    9
+                  ],
+                  [
+                    50,
+                    10
+                  ],
+                  [
+                    51,
+                    11
+                  ],
+                  [
+                    50,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 105
+          },
+          "id": "1AAAAAAAAAAAA-39",
+          "kind": "figure",
+          "place": {
+            "key": "V041",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    60,
+                    0
+                  ],
+                  [
+                    61,
+                    1
+                  ],
+                  [
+                    62,
+                    2
+                  ],
+                  [
+                    63,
+                    3
+                  ],
+                  [
+                    64,
+                    4
+                  ],
+                  [
+                    60,
+                    5
+                  ],
+                  [
+                    61,
+                    6
+                  ],
+                  [
+                    62,
+                    7
+                  ],
+                  [
+                    63,
+                    8
+                  ],
+                  [
+                    64,
+                    9
+                  ],
+                  [
+                    60,
+                    10
+                  ],
+                  [
+                    61,
+                    11
+                  ],
+                  [
+                    60,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 106
+          },
+          "id": "1AAAAAAAAAAAA-3A",
+          "kind": "figure",
+          "place": {
+            "key": "V051",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    70,
+                    0
+                  ],
+                  [
+                    71,
+                    1
+                  ],
+                  [
+                    72,
+                    2
+                  ],
+                  [
+                    73,
+                    3
+                  ],
+                  [
+                    74,
+                    4
+                  ],
+                  [
+                    70,
+                    5
+                  ],
+                  [
+                    71,
+                    6
+                  ],
+                  [
+                    72,
+                    7
+                  ],
+                  [
+                    73,
+                    8
+                  ],
+                  [
+                    74,
+                    9
+                  ],
+                  [
+                    70,
+                    10
+                  ],
+                  [
+                    71,
+                    11
+                  ],
+                  [
+                    70,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 107
+          },
+          "id": "1AAAAAAAAAAAA-3B",
+          "kind": "figure",
+          "place": {
+            "key": "V061",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    80,
+                    0
+                  ],
+                  [
+                    81,
+                    1
+                  ],
+                  [
+                    82,
+                    2
+                  ],
+                  [
+                    83,
+                    3
+                  ],
+                  [
+                    84,
+                    4
+                  ],
+                  [
+                    80,
+                    5
+                  ],
+                  [
+                    81,
+                    6
+                  ],
+                  [
+                    82,
+                    7
+                  ],
+                  [
+                    83,
+                    8
+                  ],
+                  [
+                    84,
+                    9
+                  ],
+                  [
+                    80,
+                    10
+                  ],
+                  [
+                    81,
+                    11
+                  ],
+                  [
+                    80,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 108
+          },
+          "id": "1AAAAAAAAAAAA-3C",
+          "kind": "figure",
+          "place": {
+            "key": "V071",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    90,
+                    0
+                  ],
+                  [
+                    91,
+                    1
+                  ],
+                  [
+                    92,
+                    2
+                  ],
+                  [
+                    93,
+                    3
+                  ],
+                  [
+                    94,
+                    4
+                  ],
+                  [
+                    90,
+                    5
+                  ],
+                  [
+                    91,
+                    6
+                  ],
+                  [
+                    92,
+                    7
+                  ],
+                  [
+                    93,
+                    8
+                  ],
+                  [
+                    94,
+                    9
+                  ],
+                  [
+                    90,
+                    10
+                  ],
+                  [
+                    91,
+                    11
+                  ],
+                  [
+                    90,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 109
+          },
+          "id": "1AAAAAAAAAAAA-3D",
+          "kind": "figure",
+          "place": {
+            "key": "V081",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    100,
+                    0
+                  ],
+                  [
+                    101,
+                    1
+                  ],
+                  [
+                    102,
+                    2
+                  ],
+                  [
+                    103,
+                    3
+                  ],
+                  [
+                    104,
+                    4
+                  ],
+                  [
+                    100,
+                    5
+                  ],
+                  [
+                    101,
+                    6
+                  ],
+                  [
+                    102,
+                    7
+                  ],
+                  [
+                    103,
+                    8
+                  ],
+                  [
+                    104,
+                    9
+                  ],
+                  [
+                    100,
+                    10
+                  ],
+                  [
+                    101,
+                    11
+                  ],
+                  [
+                    100,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 110
+          },
+          "id": "1AAAAAAAAAAAA-3E",
+          "kind": "figure",
+          "place": {
+            "key": "V091",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    110,
+                    0
+                  ],
+                  [
+                    111,
+                    1
+                  ],
+                  [
+                    112,
+                    2
+                  ],
+                  [
+                    113,
+                    3
+                  ],
+                  [
+                    114,
+                    4
+                  ],
+                  [
+                    110,
+                    5
+                  ],
+                  [
+                    111,
+                    6
+                  ],
+                  [
+                    112,
+                    7
+                  ],
+                  [
+                    113,
+                    8
+                  ],
+                  [
+                    114,
+                    9
+                  ],
+                  [
+                    110,
+                    10
+                  ],
+                  [
+                    111,
+                    11
+                  ],
+                  [
+                    110,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 111
+          },
+          "id": "1AAAAAAAAAAAA-3F",
+          "kind": "figure",
+          "place": {
+            "key": "V101",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    120,
+                    0
+                  ],
+                  [
+                    121,
+                    1
+                  ],
+                  [
+                    122,
+                    2
+                  ],
+                  [
+                    123,
+                    3
+                  ],
+                  [
+                    124,
+                    4
+                  ],
+                  [
+                    120,
+                    5
+                  ],
+                  [
+                    121,
+                    6
+                  ],
+                  [
+                    122,
+                    7
+                  ],
+                  [
+                    123,
+                    8
+                  ],
+                  [
+                    124,
+                    9
+                  ],
+                  [
+                    120,
+                    10
+                  ],
+                  [
+                    121,
+                    11
+                  ],
+                  [
+                    120,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 112
+          },
+          "id": "1AAAAAAAAAAAA-3G",
+          "kind": "figure",
+          "place": {
+            "key": "V111",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    130,
+                    0
+                  ],
+                  [
+                    131,
+                    1
+                  ],
+                  [
+                    132,
+                    2
+                  ],
+                  [
+                    133,
+                    3
+                  ],
+                  [
+                    134,
+                    4
+                  ],
+                  [
+                    130,
+                    5
+                  ],
+                  [
+                    131,
+                    6
+                  ],
+                  [
+                    132,
+                    7
+                  ],
+                  [
+                    133,
+                    8
+                  ],
+                  [
+                    134,
+                    9
+                  ],
+                  [
+                    130,
+                    10
+                  ],
+                  [
+                    131,
+                    11
+                  ],
+                  [
+                    130,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 113
+          },
+          "id": "1AAAAAAAAAAAA-3H",
+          "kind": "figure",
+          "place": {
+            "key": "V121",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    140,
+                    0
+                  ],
+                  [
+                    141,
+                    1
+                  ],
+                  [
+                    142,
+                    2
+                  ],
+                  [
+                    143,
+                    3
+                  ],
+                  [
+                    144,
+                    4
+                  ],
+                  [
+                    140,
+                    5
+                  ],
+                  [
+                    141,
+                    6
+                  ],
+                  [
+                    142,
+                    7
+                  ],
+                  [
+                    143,
+                    8
+                  ],
+                  [
+                    144,
+                    9
+                  ],
+                  [
+                    140,
+                    10
+                  ],
+                  [
+                    141,
+                    11
+                  ],
+                  [
+                    140,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 114
+          },
+          "id": "1AAAAAAAAAAAA-3J",
+          "kind": "figure",
+          "place": {
+            "key": "V131",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    150,
+                    0
+                  ],
+                  [
+                    151,
+                    1
+                  ],
+                  [
+                    152,
+                    2
+                  ],
+                  [
+                    153,
+                    3
+                  ],
+                  [
+                    154,
+                    4
+                  ],
+                  [
+                    150,
+                    5
+                  ],
+                  [
+                    151,
+                    6
+                  ],
+                  [
+                    152,
+                    7
+                  ],
+                  [
+                    153,
+                    8
+                  ],
+                  [
+                    154,
+                    9
+                  ],
+                  [
+                    150,
+                    10
+                  ],
+                  [
+                    151,
+                    11
+                  ],
+                  [
+                    150,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 115
+          },
+          "id": "1AAAAAAAAAAAA-3K",
+          "kind": "figure",
+          "place": {
+            "key": "V141",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    160,
+                    0
+                  ],
+                  [
+                    161,
+                    1
+                  ],
+                  [
+                    162,
+                    2
+                  ],
+                  [
+                    163,
+                    3
+                  ],
+                  [
+                    164,
+                    4
+                  ],
+                  [
+                    160,
+                    5
+                  ],
+                  [
+                    161,
+                    6
+                  ],
+                  [
+                    162,
+                    7
+                  ],
+                  [
+                    163,
+                    8
+                  ],
+                  [
+                    164,
+                    9
+                  ],
+                  [
+                    160,
+                    10
+                  ],
+                  [
+                    161,
+                    11
+                  ],
+                  [
+                    160,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 116
+          },
+          "id": "1AAAAAAAAAAAA-3M",
+          "kind": "figure",
+          "place": {
+            "key": "V151",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    170,
+                    0
+                  ],
+                  [
+                    171,
+                    1
+                  ],
+                  [
+                    172,
+                    2
+                  ],
+                  [
+                    173,
+                    3
+                  ],
+                  [
+                    174,
+                    4
+                  ],
+                  [
+                    170,
+                    5
+                  ],
+                  [
+                    171,
+                    6
+                  ],
+                  [
+                    172,
+                    7
+                  ],
+                  [
+                    173,
+                    8
+                  ],
+                  [
+                    174,
+                    9
+                  ],
+                  [
+                    170,
+                    10
+                  ],
+                  [
+                    171,
+                    11
+                  ],
+                  [
+                    170,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 117
+          },
+          "id": "1AAAAAAAAAAAA-3N",
+          "kind": "figure",
+          "place": {
+            "key": "V161",
+            "parent": "1AAAAAAAAAAAA-6"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    180,
+                    0
+                  ],
+                  [
+                    181,
+                    1
+                  ],
+                  [
+                    182,
+                    2
+                  ],
+                  [
+                    183,
+                    3
+                  ],
+                  [
+                    184,
+                    4
+                  ],
+                  [
+                    180,
+                    5
+                  ],
+                  [
+                    181,
+                    6
+                  ],
+                  [
+                    182,
+                    7
+                  ],
+                  [
+                    183,
+                    8
+                  ],
+                  [
+                    184,
+                    9
+                  ],
+                  [
+                    180,
+                    10
+                  ],
+                  [
+                    181,
+                    11
+                  ],
+                  [
+                    180,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 118
+          },
+          "id": "1AAAAAAAAAAAA-3P",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-3"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    190,
+                    0
+                  ],
+                  [
+                    191,
+                    1
+                  ],
+                  [
+                    192,
+                    2
+                  ],
+                  [
+                    193,
+                    3
+                  ],
+                  [
+                    194,
+                    4
+                  ],
+                  [
+                    190,
+                    5
+                  ],
+                  [
+                    191,
+                    6
+                  ],
+                  [
+                    192,
+                    7
+                  ],
+                  [
+                    193,
+                    8
+                  ],
+                  [
+                    194,
+                    9
+                  ],
+                  [
+                    190,
+                    10
+                  ],
+                  [
+                    191,
+                    11
+                  ],
+                  [
+                    190,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 119
+          },
+          "id": "1AAAAAAAAAAAA-3Q",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": null
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    200,
+                    0
+                  ],
+                  [
+                    201,
+                    1
+                  ],
+                  [
+                    202,
+                    2
+                  ],
+                  [
+                    203,
+                    3
+                  ],
+                  [
+                    204,
+                    4
+                  ],
+                  [
+                    200,
+                    5
+                  ],
+                  [
+                    201,
+                    6
+                  ],
+                  [
+                    202,
+                    7
+                  ],
+                  [
+                    203,
+                    8
+                  ],
+                  [
+                    204,
+                    9
+                  ],
+                  [
+                    200,
+                    10
+                  ],
+                  [
+                    201,
+                    11
+                  ],
+                  [
+                    200,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 120
+          },
+          "id": "1AAAAAAAAAAAA-3R",
+          "kind": "figure",
+          "place": {
+            "key": "V021",
+            "parent": null
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    210,
+                    0
+                  ],
+                  [
+                    211,
+                    1
+                  ],
+                  [
+                    212,
+                    2
+                  ],
+                  [
+                    213,
+                    3
+                  ],
+                  [
+                    214,
+                    4
+                  ],
+                  [
+                    210,
+                    5
+                  ],
+                  [
+                    211,
+                    6
+                  ],
+                  [
+                    212,
+                    7
+                  ],
+                  [
+                    213,
+                    8
+                  ],
+                  [
+                    214,
+                    9
+                  ],
+                  [
+                    210,
+                    10
+                  ],
+                  [
+                    211,
+                    11
+                  ],
+                  [
+                    210,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 121
+          },
+          "id": "1AAAAAAAAAAAA-3S",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-5"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    220,
+                    0
+                  ],
+                  [
+                    221,
+                    1
+                  ],
+                  [
+                    222,
+                    2
+                  ],
+                  [
+                    223,
+                    3
+                  ],
+                  [
+                    224,
+                    4
+                  ],
+                  [
+                    220,
+                    5
+                  ],
+                  [
+                    221,
+                    6
+                  ],
+                  [
+                    222,
+                    7
+                  ],
+                  [
+                    223,
+                    8
+                  ],
+                  [
+                    224,
+                    9
+                  ],
+                  [
+                    220,
+                    10
+                  ],
+                  [
+                    221,
+                    11
+                  ],
+                  [
+                    220,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 122
+          },
+          "id": "1AAAAAAAAAAAA-3T",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-1"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    230,
+                    0
+                  ],
+                  [
+                    231,
+                    1
+                  ],
+                  [
+                    232,
+                    2
+                  ],
+                  [
+                    233,
+                    3
+                  ],
+                  [
+                    234,
+                    4
+                  ],
+                  [
+                    230,
+                    5
+                  ],
+                  [
+                    231,
+                    6
+                  ],
+                  [
+                    232,
+                    7
+                  ],
+                  [
+                    233,
+                    8
+                  ],
+                  [
+                    234,
+                    9
+                  ],
+                  [
+                    230,
+                    10
+                  ],
+                  [
+                    231,
+                    11
+                  ],
+                  [
+                    230,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 123
+          },
+          "id": "1AAAAAAAAAAAA-3V",
+          "kind": "figure",
+          "place": {
+            "key": "V021",
+            "parent": "1AAAAAAAAAAAA-1"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    240,
+                    0
+                  ],
+                  [
+                    241,
+                    1
+                  ],
+                  [
+                    242,
+                    2
+                  ],
+                  [
+                    243,
+                    3
+                  ],
+                  [
+                    244,
+                    4
+                  ],
+                  [
+                    240,
+                    5
+                  ],
+                  [
+                    241,
+                    6
+                  ],
+                  [
+                    242,
+                    7
+                  ],
+                  [
+                    243,
+                    8
+                  ],
+                  [
+                    244,
+                    9
+                  ],
+                  [
+                    240,
+                    10
+                  ],
+                  [
+                    241,
+                    11
+                  ],
+                  [
+                    240,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 124
+          },
+          "id": "1AAAAAAAAAAAA-3W",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-4"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    250,
+                    0
+                  ],
+                  [
+                    251,
+                    1
+                  ],
+                  [
+                    252,
+                    2
+                  ],
+                  [
+                    253,
+                    3
+                  ],
+                  [
+                    254,
+                    4
+                  ],
+                  [
+                    250,
+                    5
+                  ],
+                  [
+                    251,
+                    6
+                  ],
+                  [
+                    252,
+                    7
+                  ],
+                  [
+                    253,
+                    8
+                  ],
+                  [
+                    254,
+                    9
+                  ],
+                  [
+                    250,
+                    10
+                  ],
+                  [
+                    251,
+                    11
+                  ],
+                  [
+                    250,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 125
+          },
+          "id": "1AAAAAAAAAAAA-3X",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-2"
+          },
+          "type": "create"
+        },
+        {
+          "fields": {
+            "geometry": {
+              "coordinates": [
+                [
+                  [
+                    260,
+                    0
+                  ],
+                  [
+                    261,
+                    1
+                  ],
+                  [
+                    262,
+                    2
+                  ],
+                  [
+                    263,
+                    3
+                  ],
+                  [
+                    264,
+                    4
+                  ],
+                  [
+                    260,
+                    5
+                  ],
+                  [
+                    261,
+                    6
+                  ],
+                  [
+                    262,
+                    7
+                  ],
+                  [
+                    263,
+                    8
+                  ],
+                  [
+                    264,
+                    9
+                  ],
+                  [
+                    260,
+                    10
+                  ],
+                  [
+                    261,
+                    11
+                  ],
+                  [
+                    260,
+                    0
+                  ]
+                ]
+              ],
+              "type": "Polygon"
+            },
+            "p.n": 126
+          },
+          "id": "1AAAAAAAAAAAA-3Y",
+          "kind": "figure",
+          "place": {
+            "key": "V011",
+            "parent": "1AAAAAAAAAAAA-7"
+          },
+          "type": "create"
+        }
+      ],
+      "purpose": "edit",
+      "seen": 1,
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA"
+    }
+  ],
+  "compaction": {
+    "partBytes": 1048576,
+    "blockBytes": 2048,
+    "snapshots": [
+      {
+        "serial": 2
+      }
+    ]
+  },
+  "files": [
+    {
+      "name": "fca8e9036967a7705a7139503f8b9811beff66de87fad4a6bef07d6558218f28",
+      "content": "block",
+      "origin": "server",
+      "parts": [
+        "stored",
+        "zstd"
+      ],
+      "read": {
+        "caches": [],
+        "rows": 13,
+        "snapshot": "4e32962fc1a3786cfa760237748cc50517bdd9c620d18edd3be68e123304826f",
+        "summaryDigest": "53d28be7dc1e724429ae415151c6fd25f13b63f7b6a63bda4a08401b826848fc"
+      },
+      "file": "54424e460200090901e00582020054424e4201010de00528b52ffd4400e0019d0700728b2a32506d0000f1ffffffbb168088e90b0af0affa3751ce50fe225706241566078cc1c22b142565f22f4d390634408f2ef451df3c6ddb3ff6b8638e370e4d32e892471639641003d6ce034c44888f153d95e569ed4207b586e2a07042d069085ba721343974905201b73b3b15e78aa818d8ed657da2441539015997cd7f9a0c46a2a226543419cce58730bd817c17898afa9e4445ed4d5679f8eb2f9ee2314e8bb362b6b16864346c2c05bb1f00705c30c5d0f67d860387407875601838049ce36a0358d74f50600cd80326a66a0be030e03070fca0dd94d092190188039d0142007800649ec800c184ea84501217b18302489d58b8"
+    },
+    {
+      "name": "fca8e9036967a7705a7139503f8b9811beff66de87fad4a6bef07d6558218f28",
+      "content": "block",
+      "origin": "tabane-go",
+      "compress": true,
+      "partEnds": [
+        9,
+        745
+      ],
+      "caches": [
+        {
+          "part": 1,
+          "name": "example.short",
+          "method": "stored",
+          "content": "61206361636865"
+        },
+        {
+          "part": 1,
+          "name": "example.long",
+          "method": "zstd",
+          "content": "61206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c617374207061676520"
+        }
+      ],
+      "parts": [
+        "stored",
+        "zstd"
+      ],
+      "read": {
+        "caches": [
+          {
+            "part": 1,
+            "name": "example.long",
+            "method": "zstd",
+            "content": "61206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c61737420706167652061206361636865206f6620746865206c617374207061676520"
+          },
+          {
+            "part": 1,
+            "name": "example.short",
+            "method": "stored",
+            "content": "61206361636865"
+          }
+        ],
+        "rows": 13,
+        "snapshot": "4e32962fc1a3786cfa760237748cc50517bdd9c620d18edd3be68e123304826f",
+        "summaryDigest": "53d28be7dc1e724429ae415151c6fd25f13b63f7b6a63bda4a08401b826848fc"
+      },
+      "file": "54424e460200090901e005820202010c6578616d706c652e6c6f6e6701c8012f010d6578616d706c652e73686f727400070754424e4201010de00528b52ffd4400e0019d0700728b2a32506d0000f1ffffffbb168088e90b0af0affa3751ce50fe225706241566078cc1c22b142565f22f4d390634408f2ef451df3c6ddb3ff6b8638e370e4d32e892471639641003d6ce034c44888f153d95e569ed4207b586e2a07042d069085ba721343974905201b73b3b15e78aa818d8ed657da2441539015997cd7f9a0c46a2a226543419cce58730bd817c17898afa9e4445ed4d5679f8eb2f9ee2314e8bb362b6b16864346c2c05bb1f00705c30c5d0f67d860387407875601838049ce36a0358d74f50600cd80326a66a0be030e03070fca0dd94d092190188039d0142007800649ec800c184ea84501217b18302489d58b828b52ffd0400150100940161206361636865206f6620746865206c617374207061676520015414042bb13822b7e4ab61206361636865"
+    },
+    {
+      "name": "0d2c88f6fc54af96eb1f541298d387dec9e6a662bb251b426be5a8f4c8be92aa",
+      "content": "block",
+      "origin": "server",
+      "parts": [
+        "stored",
+        "zstd"
+      ],
+      "read": {
+        "caches": [],
+        "rows": 12,
+        "snapshot": "4e32962fc1a3786cfa760237748cc50517bdd9c620d18edd3be68e123304826f",
+        "summaryDigest": "dd0245bf203e60745ac8d4f10df54972a618e0c91d52a2e14304292ff6d5c3b4"
+      },
+      "file": "54424e460200090901d804e2010054424e4201010cd80428b52ffd440058019d0600d4090c0115294a5294a5294a02016b0b017e01020b0f31412d360100000456303631000456303738393130313233343536310137313101010200020c00020867656f6d6574727900000107506f6c79676f6e02010c010c0e00ff0faa0186014401010101440141000a9aa801004b00000a70726f706572746965730301016e000718ab01ac01ad01ae01af01b001b101b201b301b401b501be01000000000017007046c0c4d0e67ce310b3062c16c4a49665100806180c0c06ce3c0c170b3da01d10064e403b200c5c032629ed4a1115861303bd3fbe83"
+    },
+    {
+      "name": "594f1b143c656a3896b82d2f116cfd465b759e45e11b82cd8d26d0110ebe58f8",
+      "content": "block",
+      "origin": "server",
+      "parts": [
+        "stored",
+        "zstd"
+      ],
+      "read": {
+        "caches": [],
+        "rows": 2,
+        "snapshot": "4e32962fc1a3786cfa760237748cc50517bdd9c620d18edd3be68e123304826f",
+        "summaryDigest": "cb62eeb6b380f60858678aa888555030b99424519d61818bd59397cbe05167ef"
+      },
+      "file": "54424e460200090901ad0184010054424e42010102ad0128b52ffd0400bd03006207191f803901cabce7d25b16c9aa96740eb58589e161da037b1a429d547853fadd076ddbab23acb546bf1e8f31c527c128252de24fda1cfe3b585594fcfc8c20443560a2dd52717a0ef8204036b3f9aec03cacce310f6b37101a17c873f1ce524114ce2238030600a015d8006a0031cf70940163b830c2b359b8"
+    },
+    {
+      "name": "4e32962fc1a3786cfa760237748cc50517bdd9c620d18edd3be68e123304826f",
+      "content": "manifest",
+      "origin": "server",
+      "parts": [
+        "zstd"
+      ],
+      "read": {
+        "blocks": [
+          {
+            "kind": "figure",
+            "name": "fca8e9036967a7705a7139503f8b9811beff66de87fad4a6bef07d6558218f28",
+            "summaryDigest": "53d28be7dc1e724429ae415151c6fd25f13b63f7b6a63bda4a08401b826848fc"
+          },
+          {
+            "kind": "figure",
+            "name": "0d2c88f6fc54af96eb1f541298d387dec9e6a662bb251b426be5a8f4c8be92aa",
+            "summaryDigest": "dd0245bf203e60745ac8d4f10df54972a618e0c91d52a2e14304292ff6d5c3b4"
+          },
+          {
+            "kind": "figure",
+            "name": "594f1b143c656a3896b82d2f116cfd465b759e45e11b82cd8d26d0110ebe58f8",
+            "summaryDigest": "cb62eeb6b380f60858678aa888555030b99424519d61818bd59397cbe05167ef"
+          }
+        ],
+        "extra": {
+          "targetChanges": []
+        },
+        "serial": 2,
+        "summaryDigest": "8e3cfed90f1836442df64024715b4a96780bf425e04ae12407b1948cddea9237"
+      },
+      "file": "54424e460101e4118e070028b52ffd4408e407c41400426a8133206d9b01014019ea180c007c21003877c83e6c0ad68df29bbf5101cffbc13915fcbf9becb62c024c1088ad5354f8c0154b6f14ee3d27df2f966fa7c30e9460abe908e9385a1fe33b1f752b9be7fceb6b1eba976d3365a4f559e8f2b9e6c58cdd7bd1999e1b8a3f5fe76782ca543130281ab22ca83ed3ebe6de8c0e2574313e97d071f339bd58138a34459c09459a145c38d7681014abbc642dccdf0a4dd8f2111ec8317da5428ce1e891381c3f8b1b98be521930ec316ae4508cc6d03fb929b556c3bfeb4f9769cc03d2681a4fd2fd0a0944a1f8e881a28740a3e9df755b3cfc44893cb9b1d5348e9e05011e4c9d76c6b38f2a34614c37c560fcd6158bdf357af0244977c03295f365a90b4b5988588d99277cfb8d7b83a3c3135f37adfbc3f7144a0be3c3f946f7ecb09b36d2e9d408e3759e5bcf8fc26503848c8b4788a53a2ca5c14161a909b53afa76de9767856fa37bd6a1b3d6c558e3d3fb584e074feafcc1ecf623cdf5c19b639ef33adc00a800593ba248082448d323c2e7383f20803518d3f48e7eaa13c661851ceecd85836d3d3d992de62351ada8bce401598ac35218d6c4844398a3a9a6f1b31e56632d6d755805d6d296b6a3df19dfa6cbd3dd843062d9e4b7b13e5cb39c8f63ccf9adfba47666a781d47159612365959146a7a13febcd126ceb8f3cb83d6458fa77856247bf23e9423466352db912641b631a38a078104520400388a04ec1144f5cf72c00e5780993538237b289c87920338ae4f464a0186fc274cac143b4e11e69208c01fb8e804413acbb24293396f63d3a053f9e30d9f188b14cec0d2c91116142359aac4e4f46fe1236b02a990ee09ad0c2129dcd6c029f598b03e446d18ca4bd5d220c2492fb6c0cbe3d4354003f5234190885087211c610411ac19078963cc66bb47d2921070039616534313531353163366664323566313362363366376236613633626461346130383430316238323638343866630540646430323435626632303365363037343561633864346631306466353439373261363138653063393164353261326531343330343239326666366435633362340540636236326565623662333830663630383538363738616138383835353530333062393934323435313964363138313862643539333937636265303531363765660d7461726765744368616e676573060009706172746974696f6e0701047479706505056f7264657206746162616e6503019a0ea1ba"
+    },
+    {
+      "name": "4e32962fc1a3786cfa760237748cc50517bdd9c620d18edd3be68e123304826f",
+      "content": "manifest",
+      "origin": "tabane-go",
+      "compress": false,
+      "partEnds": [],
+      "parts": [
+        "stored"
+      ],
+      "read": {
+        "blocks": [
+          {
+            "kind": "figure",
+            "name": "fca8e9036967a7705a7139503f8b9811beff66de87fad4a6bef07d6558218f28",
+            "summaryDigest": "53d28be7dc1e724429ae415151c6fd25f13b63f7b6a63bda4a08401b826848fc"
+          },
+          {
+            "kind": "figure",
+            "name": "0d2c88f6fc54af96eb1f541298d387dec9e6a662bb251b426be5a8f4c8be92aa",
+            "summaryDigest": "dd0245bf203e60745ac8d4f10df54972a618e0c91d52a2e14304292ff6d5c3b4"
+          },
+          {
+            "kind": "figure",
+            "name": "594f1b143c656a3896b82d2f116cfd465b759e45e11b82cd8d26d0110ebe58f8",
+            "summaryDigest": "cb62eeb6b380f60858678aa888555030b99424519d61818bd59397cbe05167ef"
+          }
+        ],
+        "extra": {
+          "targetChanges": []
+        },
+        "serial": 2,
+        "summaryDigest": "8e3cfed90f1836442df64024715b4a96780bf425e04ae12407b1948cddea9237"
+      },
+      "file": "54424e460100e411e4110054424e4d070506626c6f636b73060307060c636f6e74656e74427974657303a90b0664696765737405406663613865393033363936376137373035613731333935303366386239383131626566663636646538376661643461366265663037643635353832313866323806657874656e7406020602031403be0306020300030b0369647306010604050d3141414141414141414141414103a60103bd01030d086b657952616e67650703056669727374050456303131046c61737405045630353107706172656e747306070500050f314141414141414141414141412d31050f314141414141414141414141412d32050f314141414141414141414141412d33050f314141414141414141414141412d34050f314141414141414141414141412d35050f314141414141414141414141412d3608726f77436f756e74030d07060c636f6e74656e74427974657303a1090664696765737405403064326338386636666335346166393665623166353431323938643338376465633965366136363262623235316234323662653561386634633862653932616106657874656e740602060203860103880406020300030b0369647306010604050d3141414141414141414141414103ab0103be01030c086b657952616e67650703056669727374050456303631046c61737405045630313107706172656e74730602050f314141414141414141414141412d36050f314141414141414141414141412d3708726f77436f756e74030c07060c636f6e74656e74427974657303b6020664696765737405403539346631623134336336353661333839366238326432663131366366643436356237353965343565313162383263643864323664303131306562653538663806657874656e74060206020300030e06020300030b0369647306010604050d3141414141414141414141414103a40103a5010302086b657952616e67650703056669727374050456303131046c61737405045630323107706172656e74730601050f314141414141414141414141412d3808726f77436f756e74030210636f6f7264696e61746553797374656d07010673797374656d0505706c616e6505657874726107080a626c6f636b4b696e647306030506666967757265050666696775726505066669677572650b626c6f636b537461746573060011696e6c696e6542756c6b5265636f72647306000d696e6c696e655265636f72647306080706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d6505074c617965722031026964050f314141414141414141414141412d31046b696e6405056c61796572046c6976650205706c6163650702036b657905015706706172656e74000706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d6505074c617965722032026964050f314141414141414141414141412d32046b696e6405056c61796572046c6976650205706c6163650702036b657905015606706172656e74000706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d65050747726f75702031026964050f314141414141414141414141412d33046b696e64050567726f7570046c6976650205706c6163650702036b6579050356393106706172656e74050f314141414141414141414141412d310706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d65050747726f75702032026964050f314141414141414141414141412d34046b696e64050567726f7570046c6976650205706c6163650702036b6579050356383106706172656e74050f314141414141414141414141412d320706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d65050747726f75702033026964050f314141414141414141414141412d35046b696e64050567726f7570046c6976650205706c6163650702036b6579050356373106706172656e74050f314141414141414141414141412d310706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d65050747726f75702034026964050f314141414141414141414141412d36046b696e64050567726f7570046c6976650205706c6163650702036b6579050356363106706172656e74050f314141414141414141414141412d320706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d65050747726f75702035026964050f314141414141414141414141412d37046b696e64050567726f7570046c6976650205706c6163650702036b6579050356353106706172656e74050f314141414141414141414141412d310706076372656174656406030301050d314141414141414141414141410301066669656c64730701046e616d65050747726f75702036026964050f314141414141414141414141412d38046b696e64050567726f7570046c6976650205706c6163650702036b6579050356343106706172656e74050f314141414141414141414141412d320673657269616c03020d73756d6d6172794469676573740540386533636665643930663138333634343264663634303234373135623461393637383062663432356530346165313234303762313934386364646561393233370e73756d6d6172794469676573747306030540353364323862653764633165373234343239616534313531353163366664323566313362363366376236613633626461346130383430316238323638343866630540646430323435626632303365363037343561633864346631306466353439373261363138653063393164353261326531343330343239326666366435633362340540636236326565623662333830663630383538363738616138383835353530333062393934323435313964363138313862643539333937636265303531363765660d7461726765744368616e676573060009706172746974696f6e0701047479706505056f7264657206746162616e650301"
+    }
+  ]
+}

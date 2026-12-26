@@ -1,0 +1,224 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-checks",
+  "description": "The checks of the operations of texts: a field that does not merge as text, an empty text, an insert that names both after and before, a first character of another writer or batch, a record that is not there, character ids that are taken, characters that are not character ids, and a restore without a condition skip the batch whole. A character the field does not have skips its operation alone (missing).",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "visible",
+          "character": "1AAAAAAAAAAAA-1-0",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-0",
+          "character": "1AAAAAAAAAAAA-2-0",
+          "text": ""
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-0",
+          "before": "8SSSSSSSSSSSS-1-1",
+          "character": "1AAAAAAAAAAAA-3-0",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-0",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 5,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "name",
+          "character": "1AAAAAAAAAAAA-5-0",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 6,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"0000000000000-1","field":"name","value":"Roads"},
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1AAAAAAAAAAAA-6-4",
+          "character": "1AAAAAAAAAAAA-6-0",
+          "text": "a"
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 7,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"textDelete","id":"0000000000000-1","field":"name","characters":["x"]}
+      ]
+    },
+    {
+      "serial": 9,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 8,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textRestore",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["8SSSSSSSSSSSS-1-0"]
+        }
+      ]
+    },
+    {
+      "serial": 10,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 9,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["1BBBBBBBBBBBB-9-0"]
+        },
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1AAAAAAAAAAAA-9-0",
+          "text": "!"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":6,"operations":[],"skipped":{"reason":"missing","operation":0}},
+    {"serial":7,"operations":[],"skipped":{"reason":"exists","operation":1}},
+    {"serial":8,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":9,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":10,"operations":[{"status":"missing"},{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 10,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1!"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L"},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a"},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"},
+              {"id":"1AAAAAAAAAAAA-9-0","text":"!","created":[10,"1AAAAAAAAAAAA",9]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "f9b868f9f8c3fa6f309cf3d14b21749647b7aefce26c78b724482f7f244dc4c9"
+}

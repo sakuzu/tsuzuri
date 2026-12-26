@@ -1,0 +1,138 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-insert-empty",
+  "description": "An insert into a field that holds no value starts from the empty string. Two writers who see a text with no character add at its start, naming none: both stay, the later serial first.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "group",
+          "place": {"parent":"0000000000000-1","key":"V"}
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "name",
+          "character": "1AAAAAAAAAAAA-2-0",
+          "text": "ab"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "name",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": "xy"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 4,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "name",
+          "after": "1AAAAAAAAAAAA-2-1",
+          "character": "1AAAAAAAAAAAA-3-0",
+          "text": "c"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "group",
+        "place": {"parent":"0000000000000-1","key":"V"},
+        "live": true,
+        "fields": {"name":"xyabc"},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"1BBBBBBBBBBBB-1-0","text":"x","created":[4,"1BBBBBBBBBBBB",1]},
+              {"id":"1BBBBBBBBBBBB-1-1","text":"y","created":[4,"1BBBBBBBBBBBB",1]},
+              {"id":"1AAAAAAAAAAAA-2-0","text":"a","created":[3,"1AAAAAAAAAAAA",2]},
+              {"id":"1AAAAAAAAAAAA-2-1","text":"b","created":[3,"1AAAAAAAAAAAA",2]},
+              {"id":"1AAAAAAAAAAAA-3-0","text":"c","created":[5,"1AAAAAAAAAAAA",3]}
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "270902629d84c0612003c65e3d5529a53d51424469c2af148798de5fbbb5b4ee"
+}

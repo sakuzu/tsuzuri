@@ -1,0 +1,91 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "check-batch-head",
+  "description": "The batches of a writer are numbered from 1, and writer 0 writes none: a batch of the number 0, one of writer 0, and one that names writer 0 among the previous writers are malformed and skipped whole, their operations not read (operation -1).",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 0,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"0000000000000-1","field":"name","value":"of the number 0"}
+      ],
+      "serial": 2
+    },
+    {
+      "writer": "0000000000000",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"of writer 0"}],
+      "serial": 3
+    },
+    {
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"after writer 0"}],
+      "previousWriters": ["0000000000000"],
+      "serial": 4
+    },
+    {
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [{"type":"set","id":"0000000000000-1","field":"name","value":"taken"}],
+      "serial": 5
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[],"skipped":{"reason":"invalid","operation":-1}},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":-1}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":-1}},
+    {"serial":5,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 5,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"taken"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "writes": {"name":[5,"1AAAAAAAAAAAA",2]}
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "3b939e483aa200c2a16279b0b20b878daf605991cd624cb516e4bfd63590f690"
+}

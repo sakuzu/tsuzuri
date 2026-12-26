@@ -1,0 +1,34 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "order-none",
+  "description": "The order of the children has a member for each parent a record is placed under only: a document whose records have no place has none, not even for the root.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}}
+      ]
+    }
+  ],
+  "results": [{"serial":1,"operations":[{"status":"applied"}]}],
+  "state": {
+    "serial": 1,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      }
+    ],
+    "blocks": [],
+    "order": {}
+  },
+  "digest": "3cbb90c1eb6014648313e07a3d63dad2b693b3df8134569b07cc418340ee7d7d"
+}

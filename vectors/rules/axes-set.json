@@ -1,0 +1,93 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "axes-set",
+  "description": "The axes of a shape change only with a whole write, together with its points: a set takes z away, another gives the shape m. A set whose points do not fit the axes of the value it writes is malformed.",
+  "schema": "axes",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1AAAAAAAAAAAA-1",
+          "kind": "item",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"shape":{"coordinates":[[0,0,1]],"axes":{"z":"EXAMPLE:height"}}}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {"type":"set","id":"1AAAAAAAAAAAA-1","field":"shape","value":{"coordinates":[[0,0]]}}
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "value": {"coordinates":[[0,0,7]],"axes":{"m":"EXAMPLE:time"}}
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 4,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "set",
+          "id": "1AAAAAAAAAAAA-1",
+          "field": "shape",
+          "value": {"coordinates":[[0,0]],"axes":{"m":"EXAMPLE:time"}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "item",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"shape":{"axes":{"m":"EXAMPLE:time"},"coordinates":[[0,0,7]]}},
+        "created": [1,"1AAAAAAAAAAAA",1],
+        "writes": {"shape":[3,"1AAAAAAAAAAAA",3]},
+        "shapes": {
+          "shape": {
+            "root": "list",
+            "elements": [{"id":"1AAAAAAAAAAAA-3-0","in":null,"point":[0,0,7]}]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["1AAAAAAAAAAAA-1"]}
+  },
+  "digest": "e0e982d646b42de47dcd62d2c3802563927f667e7331c912fd165dd4f223d320"
+}

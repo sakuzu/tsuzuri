@@ -1,0 +1,278 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "set-many-invalid",
+  "description": "A selection that is not an object of rows and ids, a member of another name, a run of no rows, a row number that is not a natural number, an id that is not a string, a setMany without a field, and a condition are malformed, and skip the batch whole. A row its attach does not count, and an attach that is not there, are missing. A selection that names no record changes nothing.",
+  "schema": "drawing",
+  "blocks": {
+    "blk": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1}
+    ]
+  },
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 1,
+          "count": 2,
+          "parent": "0000000000000-1",
+          "key": "V"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "create",
+          "id": "1BBBBBBBBBBBB-1",
+          "kind": "figure",
+          "place": {"parent":"0000000000000-1","key":"W"},
+          "fields": {}
+        },
+        {"type":"setMany","selection":"x","field":"s.color","value":"red"}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[0]]],"other":1},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[[0,0]]]]},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[-1]]]},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 5,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"setMany","selection":{"ids":[5]},"field":"s.color","value":"red"}]
+    },
+    {
+      "serial": 8,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 6,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"setMany","selection":{"ids":["1AAAAAAAAAAAA-1"]},"value":"red"}]
+    },
+    {
+      "serial": 9,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 7,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[[1,2]]]]},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    },
+    {
+      "serial": 10,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 8,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-9",[0]]]},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    },
+    {
+      "serial": 11,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 9,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[0]]]},
+          "field": "s.color",
+          "value": "red",
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 12,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 10,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [{"type":"setMany","selection":{},"field":"s.color","value":"red"}]
+    },
+    {
+      "serial": 13,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 11,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "setMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[]]],"ids":[]},
+          "field": "s.color",
+          "value": "red"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[],"skipped":{"reason":"invalid","operation":1}},
+    {"serial":4,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":5,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":6,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":7,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":8,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":9,"operations":[],"skipped":{"reason":"missing","operation":0}},
+    {"serial":10,"operations":[],"skipped":{"reason":"missing","operation":0}},
+    {"serial":11,"operations":[],"skipped":{"reason":"invalid","operation":0}},
+    {"serial":12,"operations":[{"status":"unchanged"}]},
+    {"serial":13,"operations":[{"status":"unchanged"}]}
+  ],
+  "state": {
+    "serial": 13,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V11"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V12"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "name": "1AAAAAAAAAAAA-1",
+        "block": "blk",
+        "kind": "figure",
+        "writer": "1AAAAAAAAAAAA",
+        "first": 1,
+        "count": 2,
+        "parent": "0000000000000-1",
+        "key": "V",
+        "attached": true,
+        "revision": [2,"1AAAAAAAAAAAA",1]
+      }
+    ],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]}
+  },
+  "digest": "a63226f25c809156ea561301c610dfaa8712bd85924f40f2f24a23713dec3ec0"
+}

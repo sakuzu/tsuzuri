@@ -1,0 +1,208 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "delete-many-checks",
+  "description": "A deleteMany that names a row its attach does not count skips its batch whole (missing), as a delete of a record that is not there does. A restoreMany that names one is skipped alone (missing), as any operation with a condition, and brings back none of its records; the rest of its batch is applied. A restoreMany whose condition holds for no record that is a tombstone is conditionFailed and names them in lost, and one whose records are all live is unchanged.",
+  "schema": "drawing",
+  "blocks": {
+    "blk": [
+      {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+      {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1}
+    ]
+  },
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "import",
+      "operations": [
+        {
+          "type": "attach",
+          "block": "blk",
+          "kind": "figure",
+          "writer": "1AAAAAAAAAAAA",
+          "first": 1,
+          "count": 2,
+          "parent": "0000000000000-1",
+          "key": "V"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 2,
+      "purpose": "edit",
+      "operations": [
+        {"type":"delete","id":"1AAAAAAAAAAAA-1"},
+        {"type":"deleteMany","selection":{"rows":[["1AAAAAAAAAAAA-1",[1,5]]]}}
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 2,
+      "seen": 3,
+      "purpose": "edit",
+      "operations": [{"type":"deleteMany","selection":{"rows":[["1AAAAAAAAAAAA-1",[[0,2]]]]}}]
+    },
+    {
+      "serial": 5,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 3,
+      "seen": 4,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restoreMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[0,7]]]},
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":2}}
+        },
+        {
+          "type": "restoreMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[1]]]},
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 6,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 2,
+      "seen": 5,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "restoreMany",
+          "selection": {"ids":["1AAAAAAAAAAAA-1"]},
+          "condition": {"revision":{"writer":"1AAAAAAAAAAAA","batchNumber":1}}
+        }
+      ]
+    },
+    {
+      "serial": 7,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 4,
+      "seen": 6,
+      "purpose": "undo",
+      "operations": [
+        {
+          "type": "restoreMany",
+          "selection": {"rows":[["1AAAAAAAAAAAA-1",[[0,2]]]]},
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":2}}
+        }
+      ]
+    },
+    {
+      "serial": 8,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 5,
+      "seen": 7,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "restoreMany",
+          "selection": {"ids":["1AAAAAAAAAAAA-1"]},
+          "condition": {"revision":{"writer":"1BBBBBBBBBBBB","batchNumber":2}}
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"skipped":{"reason":"missing","operation":1},"operations":[]},
+    {"serial":4,"operations":[{"status":"applied"}]},
+    {"serial":5,"operations":[{"status":"missing","lost":[]},{"status":"applied","lost":[]}]},
+    {"serial":6,"operations":[{"status":"conditionFailed","lost":["1AAAAAAAAAAAA-1"]}]},
+    {"serial":7,"operations":[{"status":"applied","lost":[]}]},
+    {"serial":8,"operations":[{"status":"unchanged","lost":[]}]}
+  ],
+  "state": {
+    "serial": 8,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "1AAAAAAAAAAAA-1",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V11"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[0,0]},"p.n":0},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[7,"1BBBBBBBBBBBB",4]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[0,0]}]
+          }
+        }
+      },
+      {
+        "id": "1AAAAAAAAAAAA-2",
+        "kind": "figure",
+        "place": {"parent":"0000000000000-1","key":"V12"},
+        "live": true,
+        "fields": {"geometry":{"type":"Point","coordinates":[1,1]},"p.n":1},
+        "created": [2,"1AAAAAAAAAAAA",1],
+        "writes": {"$deleted":[5,"1BBBBBBBBBBBB",3]},
+        "block": "1AAAAAAAAAAAA-1",
+        "shapes": {
+          "geometry": {
+            "root": "point",
+            "elements": [{"id":"1AAAAAAAAAAAA-0-0","in":null,"point":[1,1]}]
+          }
+        }
+      }
+    ],
+    "blocks": [
+      {
+        "name": "1AAAAAAAAAAAA-1",
+        "block": "blk",
+        "kind": "figure",
+        "writer": "1AAAAAAAAAAAA",
+        "first": 1,
+        "count": 2,
+        "parent": "0000000000000-1",
+        "key": "V",
+        "attached": true,
+        "revision": [2,"1AAAAAAAAAAAA",1]
+      }
+    ],
+    "order": {"$root":["0000000000000-1"],"0000000000000-1":["1AAAAAAAAAAAA-1","1AAAAAAAAAAAA-2"]}
+  },
+  "digest": "9f5d40cfd27f0571b600b03f2638c559391c6efa29db8965af75726d45a7d773"
+}

@@ -1,0 +1,127 @@
+{
+  "protocol": "tsuzuri/1.0",
+  "name": "text-code-points",
+  "description": "A character is a Unicode code point: a pair of surrogates is one character with one id, and a letter and the mark that combines with it are two. A writer adds after the character of the pair, another deletes the mark.",
+  "schema": "drawing",
+  "batches": [
+    {
+      "serial": 1,
+      "writer": "8SSSSSSSSSSSS",
+      "batchNumber": 1,
+      "seen": 0,
+      "purpose": "setup",
+      "operations": [
+        {"type":"create","id":"0000000000000-0","kind":"settings","fields":{"background":"white"}},
+        {
+          "type": "create",
+          "id": "0000000000000-1",
+          "kind": "layer",
+          "place": {"parent":null,"key":"V"},
+          "fields": {"name":"Layer 1"}
+        }
+      ]
+    },
+    {
+      "serial": 2,
+      "writer": "1AAAAAAAAAAAA",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "8SSSSSSSSSSSS-1-6",
+          "character": "1AAAAAAAAAAAA-1-0",
+          "text": " 😀é"
+        }
+      ]
+    },
+    {
+      "serial": 3,
+      "writer": "1BBBBBBBBBBBB",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textInsert",
+          "id": "0000000000000-1",
+          "field": "name",
+          "after": "1AAAAAAAAAAAA-1-1",
+          "character": "1BBBBBBBBBBBB-1-0",
+          "text": "!"
+        }
+      ]
+    },
+    {
+      "serial": 4,
+      "writer": "1CCCCCCCCCCCC",
+      "batchNumber": 1,
+      "seen": 1,
+      "purpose": "edit",
+      "operations": [
+        {
+          "type": "textDelete",
+          "id": "0000000000000-1",
+          "field": "name",
+          "characters": ["1AAAAAAAAAAAA-1-3"]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {"serial":1,"operations":[{"status":"applied"},{"status":"applied"}]},
+    {"serial":2,"operations":[{"status":"applied"}]},
+    {"serial":3,"operations":[{"status":"applied"}]},
+    {"serial":4,"operations":[{"status":"applied"}]}
+  ],
+  "state": {
+    "serial": 4,
+    "records": [
+      {
+        "id": "0000000000000-0",
+        "kind": "settings",
+        "live": true,
+        "fields": {"background":"white"},
+        "created": [1,"8SSSSSSSSSSSS",1]
+      },
+      {
+        "id": "0000000000000-1",
+        "kind": "layer",
+        "place": {"parent":null,"key":"V"},
+        "live": true,
+        "fields": {"name":"Layer 1 😀!e"},
+        "created": [1,"8SSSSSSSSSSSS",1],
+        "texts": {
+          "name": {
+            "characters": [
+              {"id":"8SSSSSSSSSSSS-1-0","text":"L"},
+              {"id":"8SSSSSSSSSSSS-1-1","text":"a"},
+              {"id":"8SSSSSSSSSSSS-1-2","text":"y"},
+              {"id":"8SSSSSSSSSSSS-1-3","text":"e"},
+              {"id":"8SSSSSSSSSSSS-1-4","text":"r"},
+              {"id":"8SSSSSSSSSSSS-1-5","text":" "},
+              {"id":"8SSSSSSSSSSSS-1-6","text":"1"},
+              {"id":"1AAAAAAAAAAAA-1-0","text":" ","created":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"1AAAAAAAAAAAA-1-1","text":"😀","created":[2,"1AAAAAAAAAAAA",1]},
+              {"id":"1BBBBBBBBBBBB-1-0","text":"!","created":[3,"1BBBBBBBBBBBB",1]},
+              {"id":"1AAAAAAAAAAAA-1-2","text":"e","created":[2,"1AAAAAAAAAAAA",1]},
+              {
+                "id": "1AAAAAAAAAAAA-1-3",
+                "text": "́",
+                "deleted": true,
+                "created": [2,"1AAAAAAAAAAAA",1],
+                "revision": [4,"1CCCCCCCCCCCC",1]
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "blocks": [],
+    "order": {"$root":["0000000000000-1"]}
+  },
+  "digest": "b6e7f8e58dd5b41a5e918db5de5e889d2308fb895b7764ae268ab4043d13657a"
+}

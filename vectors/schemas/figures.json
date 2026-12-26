@@ -1,0 +1,38 @@
+{
+  "name": "example.figures",
+  "version": "1.0",
+  "coordinateSystem": "plane",
+  "kinds": {
+    "layer": {
+      "parents": ["$root"],
+      "fields": {
+        "name": { "type": "string" }
+      }
+    },
+    "group": {
+      "parents": ["layer", "group"],
+      "fields": {
+        "name": { "type": "string" }
+      }
+    },
+    "figure": {
+      "parents": ["$root", "layer", "group"],
+      "bulk": true,
+      "fields": {
+        "geometry": { "type": "object", "merge": "shape", "points": "coordinates" }
+      },
+      "prefixes": {
+        "p.": {}
+      },
+      "columns": {
+        "geometry": {
+          "type": "shape",
+          "field": "geometry",
+          "name": "type",
+          "closedDepth": { "Polygon": 1, "MultiPolygon": 1 }
+        },
+        "properties": { "type": "struct", "prefix": "p." }
+      }
+    }
+  }
+}

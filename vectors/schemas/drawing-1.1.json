@@ -1,0 +1,100 @@
+{
+  "name": "example.drawing",
+  "version": "1.1",
+  "coordinateSystem": "plane",
+  "kinds": {
+    "settings": {
+      "parents": [],
+      "fields": {
+        "background": {
+          "type": "string"
+        },
+        "counter.figure": {
+          "type": "number",
+          "merge": "max"
+        }
+      }
+    },
+    "layer": {
+      "parents": [
+        "$root"
+      ],
+      "fields": {
+        "name": {
+          "type": "string",
+          "merge": "text"
+        },
+        "visible": {
+          "type": "boolean"
+        },
+        "opacity": {
+          "type": "number"
+        },
+        "lockedBy": {
+          "type": "string",
+          "serverOnly": true
+        },
+        "label": {
+          "type": "string",
+          "addedIn": 1
+        }
+      }
+    },
+    "group": {
+      "parents": [
+        "layer",
+        "group"
+      ],
+      "fields": {
+        "name": {
+          "type": "string",
+          "merge": "text"
+        }
+      }
+    },
+    "figure": {
+      "parents": [
+        "layer",
+        "group"
+      ],
+      "bulk": true,
+      "fields": {
+        "geometry": {
+          "type": "object",
+          "merge": "shape",
+          "points": "coordinates"
+        },
+        "name": {
+          "type": "string",
+          "merge": "text"
+        }
+      },
+      "prefixes": {
+        "p.": {},
+        "s.": {}
+      },
+      "columns": {
+        "geometry": {
+          "type": "shape",
+          "field": "geometry",
+          "name": "type",
+          "closedDepth": { "Polygon": 1, "MultiPolygon": 1 }
+        },
+        "style": { "type": "value", "prefix": "s." },
+        "properties": { "type": "struct", "prefix": "p." }
+      }
+    },
+    "note": {
+      "addedIn": 1,
+      "parents": [
+        "layer"
+      ],
+      "fields": {
+        "text": {
+          "type": "string",
+          "merge": "text"
+        }
+      }
+    }
+  }
+}
