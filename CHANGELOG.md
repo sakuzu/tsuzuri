@@ -12,7 +12,8 @@ its implementations, and each version published is tagged `vX.Y.Z`.
 - A replica whose batch is refused with `writerInUse` may connect again once under the same writer
   id before it makes a new one (sections 11.5 and 11.6). The batch may then come again as it is, and
   the presences of the later connection that wait for it are passed on (section 16). What a sequencer
-  answers, and the messages, are as before
+  answers, and the messages, are as before. A sequencer that remembers the batches it refused, to
+  drop the presences that follow them, forgets them with the connection they came on
 
 ## [1.0.0] - 2026-12-26
 
