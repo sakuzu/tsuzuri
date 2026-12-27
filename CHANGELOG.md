@@ -29,9 +29,9 @@ Made clear:
   `unverifiable`
 - A batch that holds a member under a number the sequencer does not know is refused (`invalid`),
   never kept without that member (section 11.8)
-- The form of a place, of a value written to a field and of an `element` looked up in a shape is
-  checked after the record is looked up, and the form of every other member before (section 8.2 and
-  Appendix B)
+- The form of a place, whether the value of a `set`, a `setMany` or a `max` fits its field, and the
+  form of an `element` looked up in a shape are checked after the record is looked up, and the form
+  of every other member before (section 8.2 and Appendix B)
 - The number of a member has 9 digits at most (section 11.8)
 - A text frame holds no message (section 11.1)
 

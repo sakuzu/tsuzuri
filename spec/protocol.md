@@ -654,11 +654,13 @@ For each operation:
    protocol, a condition on an operation that takes none, an insert that names both `after` and
    `before`) is `invalid`; an operation of a type this version does not define is `unsupported`.
    Three are checked later, after the record is looked up, where the order of the checks says
-   ([Appendix B](#appendix-b-the-order-of-the-checks)): whether a value fits its field, the form
-   of a place, and the `element` an operation looks up in a shape. So a `place` whose
-   key is malformed, on a record that is not there, is `missing`. The form of a point is a non-empty
-   array of finite numbers and nulls, so a point that holds a NaN or an infinity is malformed:
-   whether a point fits the axes of its shape is a check ([section 8.5](#85-checks))
+   ([Appendix B](#appendix-b-the-order-of-the-checks)): whether the value of a `set`, a `setMany` or
+   a `max` fits its field, the form of a place, and the `element` an operation looks up in a shape.
+   So a `place` whose key is malformed, on a record that is not there, is `missing`. The values of a
+   `create` are checked against their fields before its id is looked up, and that the value of a
+   `max` is a finite number before the record is. The form of a point is a non-empty array of finite
+   numbers and nulls, so a point that holds a NaN or an infinity is malformed: whether a point fits
+   the axes of its shape is a check ([section 8.5](#85-checks))
 2. Its checks are made ([section 8.5](#85-checks)). The elements and characters it names are
    looked up before the other checks of them: one the field does not have skips the operation
    alone ([section 8.8](#88-shapes))
@@ -2330,9 +2332,10 @@ the shape and the element are looked up.
 Before any operation: its form (`invalid`), an operation of a type this version does not define
 (`unsupported`), a condition on an operation that takes none (`invalid`). That is the form of every
 member, a condition included, but for three, checked only where the table comes to them: the value a
-`set` or a `setMany` writes, against its field; a place (that of a `create`, the `parent` and `key`
-of a `place` and of an `attach`); and the `element` an operation looks up in a shape. The `element`
-of an insert is a new id, not looked up: its form is checked first.
+`set`, a `setMany` or a `max` writes, against its field (that the value of a `max` is a finite number
+is checked first); a place (that of a `create`, the `parent` and `key` of a `place` and of an
+`attach`); and the `element` an operation looks up in a shape. The `element` of an insert is a new
+id, not looked up: its form is checked first.
 
 | Operation | Checks, in order |
 | --- | --- |
