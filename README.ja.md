@@ -94,7 +94,9 @@ Tsuzuri は、次の 2 つの部品と一緒に使えます。どちらも、Tsu
 
 シーケンサーを書く時は、メッセージは [11 章](spec/protocol.md#11-connection)、ブロックのストアは
 [13.2 節](spec/protocol.md#132-blocks)、しなければならない事は
-[19 章](spec/protocol.md#19-requirements-and-capabilities) を読んでください。
+[19 章](spec/protocol.md#19-requirements-and-capabilities) を読んでください。動いているシーケンサーの
+メッセージは、tsuzuri-client-ts のコマンド `tsuzuri-check-sequencer` で確かめられます
+([試験する](https://github.com/sakuzu/tsuzuri-client-ts/blob/main/docs/server.ja.md#試験する))。
 
 ## 版
 

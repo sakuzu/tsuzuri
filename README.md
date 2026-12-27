@@ -101,7 +101,9 @@ Tsuzuri works with two other parts, and each can be used without Tsuzuri.
 
 To write a sequencer, read [section 11](spec/protocol.md#11-connection) for the messages,
 [section 13.2](spec/protocol.md#132-blocks) for the store of blocks, and
-[section 19](spec/protocol.md#19-requirements-and-capabilities) for what it must do.
+[section 19](spec/protocol.md#19-requirements-and-capabilities) for what it must do. The command
+`tsuzuri-check-sequencer` of tsuzuri-client-ts checks the messages of a sequencer that runs
+([Test it](https://github.com/sakuzu/tsuzuri-client-ts/blob/main/docs/server.md#test-it)).
 
 ## Versions
 
