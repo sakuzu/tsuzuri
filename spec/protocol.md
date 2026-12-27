@@ -1345,11 +1345,11 @@ refused with `writerInUse` on that connection too, the replica makes a new write
 connection ended for another reason, the replica may do so again.
 
 A replica need not wait for `collision` to know that another instance shares its writer id. The
-batches it is sent may hold one of its writer id with a number it gave no batch yet, or with the
-number of a waiting batch and another digest: that batch is of another instance. The replica may
-then make a new writer id as after `collision`, before it sends a batch under the one it has: the
-sequencer would refuse the batch of a number both used, and take the later batches, which their
-writer made over the one refused.
+batches it is sent may hold one of its writer id with a number it gave no batch yet, with the number
+of a batch it dropped before sending, or with the number of a waiting batch and another digest: that
+batch is of another instance. The replica may then make a new writer id as after `collision`, before
+it sends a batch under the one it has: the sequencer would refuse the batch of a number both used,
+and take the later batches, which their writer made over the one refused.
 
 When its replica makes a new writer id (after `collision` or `writerInUse`), it first catches up
 from the serial it has (`catchUp`, [section 12](#12-catching-up)). A waiting batch whose writer and
