@@ -7,11 +7,6 @@ its implementations, and each version published is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
-### Added
-
-- The vector `check-missing-place`: a move of a record that was never made to a place whose key is
-  malformed is `missing`
-
 ### Changed
 
 - A replica whose batch is refused with `writerInUse` may connect again once under the same writer
@@ -39,6 +34,11 @@ Made clear:
   of every other member before (section 8.2 and Appendix B)
 - The number of a member has 9 digits at most (section 11.8)
 - A text frame holds no message (section 11.1)
+
+Added:
+
+- The vector `check-missing-place`: a move of a record that was never made to a place whose key is
+  malformed is `missing`
 
 Allowed:
 
