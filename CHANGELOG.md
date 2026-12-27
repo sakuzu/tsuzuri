@@ -14,6 +14,9 @@ its implementations, and each version published is tagged `vX.Y.Z`.
   the presences of the later connection that wait for it are passed on (section 16). What a sequencer
   answers, and the messages, are as before. A sequencer that remembers the batches it refused, to
   drop the presences that follow them, forgets them with the connection they came on
+- A replica that sees, among the batches it is sent, one another instance wrote under its writer id
+  may make a new writer id at once, as after `collision`, without sending a batch first (section
+  11.5)
 
 ## [1.0.0] - 2026-12-26
 
