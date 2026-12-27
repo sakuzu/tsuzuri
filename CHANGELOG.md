@@ -5,6 +5,15 @@ file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The versi
 protocol ([section 20](spec/protocol.md#20-versions-of-the-protocol)), apart from the versions of
 its implementations, and each version published is tagged `vX.Y.Z`.
 
+## [Unreleased]
+
+### Changed
+
+- A replica whose batch is refused with `writerInUse` may connect again once under the same writer
+  id before it makes a new one (sections 11.5 and 11.6). The batch may then come again as it is, and
+  the presences of the later connection that wait for it are passed on (section 16). What a sequencer
+  answers, and the messages, are as before
+
 ## [1.0.0] - 2026-12-26
 
 The first version. The same batches give the same document for as long as the major version is 1.

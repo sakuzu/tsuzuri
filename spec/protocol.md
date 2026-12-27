@@ -1337,6 +1337,13 @@ The sequencer, for each batch:
 5. Gives the next serial, keeps the batch and what it added, then sends `accepted` to its writer
    and the batch to every other replica. Nothing is sent before the batch is kept
 
+A batch refused with `writerInUse` may be of a replica that connected again before the sequencer knew
+that its connection before ended. That connection is closed as the new one is taken in (below), so
+the replica may first connect again, once, under the same writer id: it then most often holds it,
+and sends its waiting batches again in order, as they are, from the one refused. When a batch is
+refused with `writerInUse` on that connection too, the replica makes a new writer id. Once that
+connection ended for another reason, the replica may do so again.
+
 When its replica makes a new writer id (after `collision` or `writerInUse`), it first catches up
 from the serial it has (`catchUp`, [section 12](#12-catching-up)). A waiting batch whose writer and
 number a batch of the log holds with the same digest is its own: it takes it as its `accepted` and
@@ -1391,8 +1398,9 @@ connection in:
 - When another connection names the writer id (holds it, or named it while one held it), and that
   connection, every other that names it and the new one are of one verified user, the new
   connection is taken in. When a connection holds the writer id, the new connection does not hold
-  it: its batches of that writer are refused (`writerInUse`, step 2), and its replica makes a new
-  writer id when it writes. When none holds it, the new connection holds it
+  it: its batches of that writer are refused (`writerInUse`, step 2), and its replica, when it
+  writes, connects again under the same writer id or makes a new one. When none holds it, the new
+  connection holds it
 - When one of them is of another user, or of no verified user, the new connection is closed with
   `writerInUse` before it is taken in, and its replica makes a new writer id. One writer id it is
   refused for closes it, whatever the others are, but for one set aside
@@ -1426,7 +1434,8 @@ the batch again: a refusal that is not retryable is for good.
 | `outOfOrder` | yes | an earlier batch of the writer on the connection was refused not for good; the replica sends again from that one |
 
 After `collision` and `writerInUse` the replica makes its waiting batches again under a new writer
-id ([section 11.5](#115-taking-a-batch)). What follows is of the other reasons.
+id, but for the one time it may connect again under the same one after `writerInUse` ([section
+11.5](#115-taking-a-batch)). What follows is of the other reasons.
 
 A batch refused for good leaves the waiting batches; its replica keeps it for its writer
 ([section 17](#17-offline)) and takes it out of the history. It has no serial, so the other
@@ -1920,9 +1929,11 @@ Presence is short-lived: it is passed on, never written to the log nor to a snap
   drop the presences of that connection that wait for a later batch of the same writer too (the
   batches of a writer are taken in the order of their numbers, so those waited for the batch
   refused as well): the replica, told of the refusal, sends its presence again `whole`, and names
-  the batch it made again when it made one. A replica shows a presence once its confirmed state
-  has reached `serial`, and shows what it showed before until then; while it waits, it holds, for
-  each writer and member, the last value only
+  the batch it made again when it made one. A batch refused with `writerInUse` may come again as it
+  is, on a later connection ([section 11.5](#115-taking-a-batch)): the refusal drops no presence of
+  that connection, whose presences wait for the batch as for any other. A replica shows a presence
+  once its confirmed state has reached `serial`, and shows what it showed before until then; while
+  it waits, it holds, for each writer and member, the last value only
 - What the sequencer holds. For each writer that is connected, the sequencer holds the members it
   shows now and the serial they follow, for as long as its connection lasts. A replica that connects
   is sent the presence of every other writer, each `whole`. The sequencer may send no presence to a
