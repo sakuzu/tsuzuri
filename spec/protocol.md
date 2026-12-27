@@ -653,12 +653,12 @@ For each operation:
 1. Its form is checked: a malformed operation (a missing or ill-typed member, a name of the
    protocol, a condition on an operation that takes none, an insert that names both `after` and
    `before`) is `invalid`; an operation of a type this version does not define is `unsupported`.
-   What the order of the checks ([Appendix B](#appendix-b-the-order-of-the-checks)) puts after the
-   record is checked there, its form included: whether a value fits its field, the form of a place,
-   and an `element` that is not text. So a `place` whose place is malformed, on a record that is not
-   there, is `missing`. The form of a point is a non-empty array of finite numbers and nulls, so a
-   point that holds a NaN or an infinity is malformed: whether a point fits the axes of its shape is
-   a check ([section 8.5](#85-checks))
+   Three are checked later, after the record is looked up, where the order of the checks says
+   ([Appendix B](#appendix-b-the-order-of-the-checks)): whether a value fits its field, the form
+   of a place, and the `element` an operation looks up in a shape. So a `place` whose
+   key is malformed, on a record that is not there, is `missing`. The form of a point is a non-empty
+   array of finite numbers and nulls, so a point that holds a NaN or an infinity is malformed:
+   whether a point fits the axes of its shape is a check ([section 8.5](#85-checks))
 2. Its checks are made ([section 8.5](#85-checks)). The elements and characters it names are
    looked up before the other checks of them: one the field does not have skips the operation
    alone ([section 8.8](#88-shapes))
@@ -1272,9 +1272,9 @@ after that only reports. When none differs, it keeps its state.
 A sequencer that tells its replicas of a maintenance (`maintenance` with `on` true) tells it also to
 each replica it welcomes meanwhile, after `welcome` and before any batch, and tells its end to every
 connection it told. A replica takes a new connection to be out of maintenance until it is told. A
-sequencer may refuse a batch with `maintenance` ([section 11.6](#116-refusals)) without this message,
-and may still take the batches of a server during a maintenance, which the replicas receive as any
-other.
+sequencer may refuse a batch with `maintenance` ([section 11.6](#116-refusals)) without this message.
+During a maintenance it still takes the batches of the job the maintenance is for, which the replicas
+receive as any other.
 
 A retryable `closing` may hold `retryAfter`, a number of milliseconds: the replica does not
 connect again before that time. A sequencer that turns away many connections at once tells each
@@ -1308,7 +1308,8 @@ same digest, is answered `accepted` even when its connection may no longer write
 connection holds its writer: where this document says that the batches of a connection or of a writer
 are refused, it speaks of those step 1 does not answer. Two answers may come at any step: a refusal
 not for good because the sequencer cannot take the batch now (`busy`, `maintenance`), and `invalid`
-for a batch that breaks its form ([section 6.1](#61-a-batch-as-its-writer-sends-it)).
+for a batch that breaks its form ([section 6.1](#61-a-batch-as-its-writer-sends-it)) or has no
+readable form ([section 11.8](#118-the-compact-form)).
 
 1. Takes the batches of each writer only in the order of their numbers, growing; a number the
    writer left unused ([section 3.4](#34-batch-numbers-and-document-ids)) is no gap. It keeps the
@@ -1506,10 +1507,11 @@ members are named by numbers, and ids are numbers.
 #### Members as numbers
 
 Every member the protocol names has a number, written in place of its name as its decimal digits
-without a leading zero. The members of a message, of a batch, of an operation, of a condition and of
-the structures below are named so. The members of the values a product gives are never renamed: the
-fields of a record (`fields`), a value (`value`), the members of a presence and their values
-(`state` and `drags`), a credential (`credential`) and the body of a notice (`body`).
+without a leading zero, 9 at most (a member of more digits is a name). The members of a message, of
+a batch, of an operation, of a condition and of the structures below are named so. The members of
+the values a product gives are never renamed: the fields of a record (`fields`), a value (`value`),
+the members of a presence and their values (`state` and `drags`), a credential (`credential`) and
+the body of a notice (`body`).
 
 | Number | Name | Number | Name | Number | Name | Number | Name |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -2326,8 +2328,11 @@ follow ([section 8.2](#82-one-operation)): a NaN or an infinity in one is `inval
 the shape and the element are looked up.
 
 Before any operation: its form (`invalid`), an operation of a type this version does not define
-(`unsupported`), a condition on an operation that takes none (`invalid`). The form of a member the
-table names is checked where the table names it, not here.
+(`unsupported`), a condition on an operation that takes none (`invalid`). That is the form of every
+member, a condition included, but for three, checked only where the table comes to them: the value a
+`set` or a `setMany` writes, against its field; a place (that of a `create`, the `parent` and `key`
+of a `place` and of an `attach`); and the `element` an operation looks up in a shape. The `element`
+of an insert is a new id, not looked up: its form is checked first.
 
 | Operation | Checks, in order |
 | --- | --- |
@@ -2343,7 +2348,7 @@ table names is checked where the table names it, not here.
 | `vertexInsert`, `partInsert` | the point or the list, the form of `in`, `after` and `before`, `after` and `before` not both, the id of the writer and batch, the numbers of the new elements at most 2^53 - 1 (`invalid`); the shape; `in` as an element, `after` or `before` as an element, and with none of the three the root holds no element, a tombstone included (else `missing`, alone); the list (`in`) is a part (`invalid`); `after` or `before` is in the list (`invalid`); vertices or parts as the elements of the list are (`invalid`); the value of the field with the new element nests at most 24 deep, the lists above the element counted whether they are tombstones or not (`invalid`); the points against the axes of the shape (`invalid`); the ids are free (`exists`); live, and the list is not a tombstone nor under one (else `tombstoned`) |
 | `vertexDelete`, `partDelete` | the shape; the element; not the root and of the right kind (`invalid`); not a tombstone (else `unchanged`); not under one, and live, else it becomes a tombstone (`tombstoned`), or changes nothing (`unchanged`) when an operation before in the batch made a part above it, its record or a record above that a tombstone, or detached the attach of one |
 | `vertexRestore`, `partRestore` | it has a condition (`invalid`); the shape; the element; not the root and of the right kind (`invalid`); a tombstone (else `unchanged`); the condition |
-| `textInsert` | the text is a non-empty string of Unicode, `after` and `before` are not both there, the id of the writer and batch, the numbers of the new characters at most 2^53 - 1 (`invalid`); the text; `after` or `before` as a character; the ids are free (`exists`); live |
+| `textInsert` | the text is a non-empty string of Unicode, the form of `after` and `before`, not both there, the id of the writer and batch, the numbers of the new characters at most 2^53 - 1 (`invalid`); the text; `after` or `before` as a character; the ids are free (`exists`); live |
 | `textDelete` | the form of the ids (`invalid`); the text; each character; each character that is a tombstone already is `unchanged`; live, else each other character becomes a tombstone (`tombstoned`), or changes nothing (`unchanged`) when an operation before in the batch made its record or a record above it a tombstone, or detached the attach of one |
 | `textRestore` | it has a condition, the form of the ids (`invalid`); the text; each character; then for each character in the order of `characters`, it is a tombstone (else `unchanged` for it), and the condition |
 | `replace` | the name and a writer of a server (`invalid`) |

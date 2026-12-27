@@ -29,8 +29,10 @@ Made clear:
   `unverifiable`
 - A batch that holds a member under a number the sequencer does not know is refused (`invalid`),
   never kept without that member (section 11.8)
-- The form of a place, of a value and of an `element` is checked where the order of the checks says,
-  after the record is looked up (section 8.2 and Appendix B)
+- The form of a place, of a value written to a field and of an `element` looked up in a shape is
+  checked after the record is looked up, and the form of every other member before (section 8.2 and
+  Appendix B)
+- The number of a member has 9 digits at most (section 11.8)
 - A text frame holds no message (section 11.1)
 
 Allowed:
@@ -41,10 +43,11 @@ Allowed:
 
 Asked of an implementation:
 
-- A sequencer that tells its replicas of a maintenance tells it also to those it welcomes meanwhile
-  (section 11.4)
-- A replica should send nothing but its `hello` before `welcome`, and a sequencer sends only
-  `closing` and the refusals of early batches before it (section 11.3)
+- A sequencer that tells its replicas of a maintenance tells it also to those it welcomes meanwhile,
+  and tells its end to every connection it told (section 11.4)
+- A replica should send nothing but its `hello` before `welcome`. A sequencer that receives a batch
+  before then keeps it until after `welcome` or refuses it not for good, and sends nothing else but
+  `closing` before `welcome` (section 11.3)
 
 ## [1.0.0] - 2026-12-26
 
