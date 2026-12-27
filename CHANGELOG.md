@@ -18,6 +18,34 @@ its implementations, and each version published is tagged `vX.Y.Z`.
   may make a new writer id at once, as after `collision`, without sending a batch first (section
   11.5)
 
+Places of the specification that could be read in two ways, or that said nothing. No result of the
+rules, no message and no vector changes.
+
+Made clear:
+
+- The order in which a sequencer answers a batch: a batch the log holds, sent again, is `accepted`
+  whatever its connection may do now (section 11.5). A sequencer that looked at the writer of the
+  connection before the log answers `writerInUse` where it should answer `accepted`, `collision` or
+  `unverifiable`
+- A batch that holds a member under a number the sequencer does not know is refused (`invalid`),
+  never kept without that member (section 11.8)
+- The form of a place, of a value and of an `element` is checked where the order of the checks says,
+  after the record is looked up (section 8.2 and Appendix B)
+- A text frame holds no message (section 11.1)
+
+Allowed:
+
+- The `drags` need not go to a replica whose `hello` does not name `presence` (section 16)
+- The check of the small records may pass and doubt a batch that takes an id its writer may have
+  used before (section 19.1)
+
+Asked of an implementation:
+
+- A sequencer that tells its replicas of a maintenance tells it also to those it welcomes meanwhile
+  (section 11.4)
+- A replica should send nothing but its `hello` before `welcome`, and a sequencer sends only
+  `closing` and the refusals of early batches before it (section 11.3)
+
 ## [1.0.0] - 2026-12-26
 
 The first version. The same batches give the same document for as long as the major version is 1.

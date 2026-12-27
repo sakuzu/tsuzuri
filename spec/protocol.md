@@ -653,10 +653,12 @@ For each operation:
 1. Its form is checked: a malformed operation (a missing or ill-typed member, a name of the
    protocol, a condition on an operation that takes none, an insert that names both `after` and
    `before`) is `invalid`; an operation of a type this version does not define is `unsupported`.
-   Whether a value fits its field is a check, made where the order of the checks says ([Appendix
-   B](#appendix-b-the-order-of-the-checks)). The form of a point is a non-empty array of finite
-   numbers and nulls, so a point that holds a NaN or an infinity is malformed: whether a point fits
-   the axes of its shape is a check ([section 8.5](#85-checks))
+   What the order of the checks ([Appendix B](#appendix-b-the-order-of-the-checks)) puts after the
+   record is checked there, its form included: whether a value fits its field, the form of a place,
+   and an `element` that is not text. So a `place` whose place is malformed, on a record that is not
+   there, is `missing`. The form of a point is a non-empty array of finite numbers and nulls, so a
+   point that holds a NaN or an infinity is malformed: whether a point fits the axes of its shape is
+   a check ([section 8.5](#85-checks))
 2. Its checks are made ([section 8.5](#85-checks)). The elements and characters it names are
    looked up before the other checks of them: one the field does not have skips the operation
    alone ([section 8.8](#88-shapes))
@@ -1178,7 +1180,9 @@ its previous absolute position, never by subtraction, so a move and its undo add
 The protocol is a stream of messages in both directions between a replica and a sequencer. Over
 a WebSocket, each binary frame holds one message: the canonical bytes of an object value in the
 compact form ([section 11.8](#118-the-compact-form)) whose member `type` names the message. A
-message of an unknown type is ignored. A message that cannot be decoded closes the connection.
+message of an unknown type is ignored. A message that cannot be decoded closes the connection. A
+text frame holds no message, whatever its bytes: the side that receives one ignores it or closes the
+connection.
 
 The messages on a connection keep their order. A sequencer sends the batches with their serials
 in the order of the serials, and sends `accepted` of a batch in the place of its serial.
@@ -1222,6 +1226,12 @@ batches. Replicas of one major version and different minor versions work togethe
 open what a minor version added ([schema.md, section 1.4](schema.md#14-versions)), so they decide
 every batch the same way, and a replica keeps and passes on the kinds and fields it does not know.
 
+A replica should send nothing but its `hello` before it receives `welcome`: it knows neither the
+limits nor the capabilities yet. A sequencer that receives a batch before refuses it not for good
+(`busy`, and `outOfOrder` for the later ones of its writer) or keeps it until after `welcome`, and
+may drop any other message. Before `welcome` a sequencer sends only `closing` and the refusals of
+such batches.
+
 When `durable` is false, a product must not show its writer that a batch was saved, only that it
 was sent.
 
@@ -1238,7 +1248,7 @@ was sent.
 | both | `presence` | [section 16](#16-presence) |
 | sequencer | `notice` | `body`: a message of the operator, passed to the product as it is |
 | sequencer | `permission` | `readOnly`: the permission of the connection changed |
-| sequencer | `maintenance` | `on` or `off`: the sequencer takes no batches meanwhile |
+| sequencer | `maintenance` | `on` (true or false): while it is on, the sequencer takes no batches of the replicas |
 | sequencer | `closing` | `reason`, `retryable`, and `retryAfter` when told: the connection ends; when not retryable, the replica does not connect again |
 | replica | `snapshotPut` | `serial`, `name`, `summaryDigest` (as in `welcome`): a snapshot the replica made and stored |
 | sequencer | `snapshotReady` | `name`, `serial`, `summaryDigest` (as in `welcome`): a new snapshot of the document |
@@ -1258,6 +1268,13 @@ shared row that differs. That is all this protocol asks. When one differs, a rep
 with the capability `serverOnlySnapshots` takes the snapshot of the sequencer as right: it opens
 from it as after a `reset`, with its waiting batches as they are, at most once in a session, and
 after that only reports. When none differs, it keeps its state.
+
+A sequencer that tells its replicas of a maintenance (`maintenance` with `on` true) tells it also to
+each replica it welcomes meanwhile, after `welcome` and before any batch, and tells its end to every
+connection it told. A replica takes a new connection to be out of maintenance until it is told. A
+sequencer may refuse a batch with `maintenance` ([section 11.6](#116-refusals)) without this message,
+and may still take the batches of a server during a maintenance, which the replicas receive as any
+other.
 
 A retryable `closing` may hold `retryAfter`, a number of milliseconds: the replica does not
 connect again before that time. A sequencer that turns away many connections at once tells each
@@ -1283,7 +1300,15 @@ A `closing` names its reason by one of these. A replica that does not know a rea
 
 ### 11.5 Taking a batch
 
-The sequencer, for each batch:
+The sequencer, for each batch, takes these steps, and the first that answers the batch ends them.
+Step 1 comes before step 2, and step 2 before steps 3 and 4; the checks of steps 3 and 4 come in any
+order, since what a batch holds against some limits is known only once it is applied. In step 1
+`outOfOrder` comes before the comparison with the log. So a batch the log holds, sent again with the
+same digest, is answered `accepted` even when its connection may no longer write or another
+connection holds its writer: where this document says that the batches of a connection or of a writer
+are refused, it speaks of those step 1 does not answer. Two answers may come at any step: a refusal
+not for good because the sequencer cannot take the batch now (`busy`, `maintenance`), and `invalid`
+for a batch that breaks its form ([section 6.1](#61-a-batch-as-its-writer-sends-it)).
 
 1. Takes the batches of each writer only in the order of their numbers, growing; a number the
    writer left unused ([section 3.4](#34-batch-numbers-and-document-ids)) is no gap. It keeps the
@@ -1521,6 +1546,11 @@ The members whose values hold members named so are `operations` (operations), `p
 (`{writer, batchNumber}`); a member of another name holds a value of its own. A member of a number
 a reader does not know (of an extension it does not have, or of a later version) is kept under its
 number; a member the protocol does not name keeps its name.
+
+A batch a replica sends is the exception. One that holds such a number among its own members, those
+of its operations or those of the structures in them has no readable form, so the sequencer cannot
+take its digest ([section 6.1](#61-a-batch-as-its-writer-sends-it)): it refuses the batch
+(`invalid`), and never keeps it without that member.
 
 #### Ids as numbers
 
@@ -1957,14 +1987,15 @@ Presence is short-lived: it is passed on, never written to the log nor to a snap
   it held: it is sent them again
 - The sequencer decides who sees whose presence (a viewer who is not a member, for instance, may see
   others and not be seen). It must pass the `drags` of every connection that may write to every
-  connection that may write, even when it hides their `state`. It must not pass on the `drags` of a
-  connection that may not write: such a connection writes no drag (a drag writes a batch when it
-  ends), so the sequencer leaves the `drags` out of its presence, and a presence of it with `whole`
-  takes away the `drags` it showed. When a connection may no longer write, the sequencer takes its
-  `drags` away, those of its presences that wait included (a drag taken away after the batch that
-  writes it, the end of a drag, still goes after that batch, or once that batch is refused for
-  good), and tells the others so (its presence `whole`, without `drags`); when it may write again,
-  the sequencer gives none of them back, and its replica sends its `drags` with its next drag
+  connection that may write and whose `hello` names `presence`, even when it hides their `state`. It
+  must not pass on the `drags` of a connection that may not write: such a connection writes no drag
+  (a drag writes a batch when it ends), so the sequencer leaves the `drags` out of its presence, and
+  a presence of it with `whole` takes away the `drags` it showed. When a connection may no longer
+  write, the sequencer takes its `drags` away, those of its presences that wait included (a drag
+  taken away after the batch that writes it, the end of a drag, still goes after that batch, or once
+  that batch is refused for good), and tells the others so (its presence `whole`, without `drags`);
+  when it may write again, the sequencer gives none of them back, and its replica sends its `drags`
+  with its next drag
 - The values are the product's. The sequencer decides nothing by what they hold: it only counts
   their bytes ([section 11.7](#117-limits)) and tells `state` from `drags`. How deep a value nests is
   for the replica that sends it to keep: neither the sequencer nor a replica that receives it has to
@@ -2097,17 +2128,23 @@ rules before it gives it a serial:
   record under a small parent
 - An operation on a record it does not hold is checked for its form only (the operation and its
   condition are well formed, a new record of a client is in the range of the writer, the fields
-  fit the schema, the values fit the limits) and passed. A new bulk record is taken to have a free
-  id, since a writer never uses a number twice
+  fit the schema, the values fit the limits) and passed. A new id is taken to be free, since a
+  writer never uses a number twice
 - An operation whose outcome depends on what it does not hold (a parent it does not hold) or on
-  a record it doubts is passed
+  a record it doubts is passed. A sequencer that keeps the numbers each writer used may find that a
+  `create` of any kind, or an `attach` of a new name, takes a number that was used or that it cannot
+  tell unused, as a faulty replica does: whether the id is free then depends on what it does not
+  hold
 - It refuses a batch (`rules`) only when the rules skip it whole for certain on what it holds.
   When it passes a batch that may still be skipped whole, the small records and attaches the batch
   writes are doubted: they may differ from what the replicas hold, and are decided no more until
   the state is built again from a snapshot
 
-So the check never refuses a batch the rules apply. The rules of the bulk records are applied by
-the replicas, and by the jobs of the server that make snapshots, one block after another.
+So the check never refuses a batch the rules apply. A sequencer that does not keep the numbers used
+is sure of this only as long as no writer uses a number twice: after one did, what it holds may
+differ from what the replicas hold, and it may refuse a batch they would apply. The rules of the
+bulk records are applied by the replicas, and by the jobs of the server that make snapshots, one
+block after another.
 
 ## 20. Versions of the protocol
 
@@ -2276,20 +2313,21 @@ hold the kind (`parentKind`). "The shape" means: the field name (`invalid`), the
 merges as a shape (`invalid`), the field is not given to servers (`serverOnly`), then the field
 holds a shape (else the rule of [section 8.8](#88-shapes) for an element that is not there). "An
 element" means: it is in the shape, else the same rule; it is looked up before any other check of
-the element, its list or its points. "Against the axes" means: each point fits the axes of its
-shape, of the value written for a `create` and a `set`, of the value the record holds for the
-operations of vertices and parts, and a point of a field without `axes` holds no null ([section
-8.5](#85-checks)). A value "against its field" means: it is a value, it nests at most 24 deep
-([section 4](#4-values)), and it is of the type and the merge of the field. "The text" means: the
-field name (`invalid`), the record, the field merges as text and its value is a string or absent
-(`invalid`), the field is not given to servers (`serverOnly`). "A character" means: it is in the
-field, else the rule of [section 8.12](#812-texts) for a character that is not there. "The point",
-"the points" and "the list" mean their form, when "against the axes" does not follow
-([section 8.2](#82-one-operation)): a NaN or an infinity in one is `invalid` there, before the shape
-and the element are looked up.
+the element, its list or its points, and one that is not text is `invalid` there. "Against the axes"
+means: each point fits the axes of its shape, of the value written for a `create` and a `set`, of
+the value the record holds for the operations of vertices and parts, and a point of a field without
+`axes` holds no null ([section 8.5](#85-checks)). A value "against its field" means: it is a value,
+it nests at most 24 deep ([section 4](#4-values)), and it is of the type and the merge of the field.
+"The text" means: the field name (`invalid`), the record, the field merges as text and its value is
+a string or absent (`invalid`), the field is not given to servers (`serverOnly`). "A character"
+means: it is in the field, else the rule of [section 8.12](#812-texts) for a character that is not
+there. "The point", "the points" and "the list" mean their form, when "against the axes" does not
+follow ([section 8.2](#82-one-operation)): a NaN or an infinity in one is `invalid` there, before
+the shape and the element are looked up.
 
 Before any operation: its form (`invalid`), an operation of a type this version does not define
-(`unsupported`), a condition on an operation that takes none (`invalid`).
+(`unsupported`), a condition on an operation that takes none (`invalid`). The form of a member the
+table names is checked where the table names it, not here.
 
 | Operation | Checks, in order |
 | --- | --- |
