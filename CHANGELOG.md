@@ -7,6 +7,11 @@ its implementations, and each version published is tagged `vX.Y.Z`.
 
 ## [Unreleased]
 
+### Added
+
+- The vector `check-missing-place`: a move of a record that was never made to a place whose key is
+  malformed is `missing`
+
 ### Changed
 
 - A replica whose batch is refused with `writerInUse` may connect again once under the same writer
@@ -19,7 +24,7 @@ its implementations, and each version published is tagged `vX.Y.Z`.
   11.5)
 
 Places of the specification that could be read in two ways, or that said nothing. No result of the
-rules, no message and no vector changes.
+rules, no message and no vector there was changes.
 
 Made clear:
 
