@@ -1334,8 +1334,8 @@ come at any step: a refusal not for good because the sequencer cannot take the b
    connection (step 2): it then refuses for good a batch whose number is not above the highest
    (`unverifiable`), though the log holds it, and any other (`readOnly`). A batch of such a
    connection that names more writers than the sequencer keeps
-   ([section 11.8](#118-the-compact-form)) is `readOnly` before any of this. One with another
-   digest is refused for good as `collision` (two instances that share a writer id, which the
+   ([section 11.8](#118-the-compact-form)) is `readOnly` before any of this. A batch the log
+   holds with another digest is refused for good as `collision` (two instances that share a writer id, which the
    check of a copied instance, [section 3.1](#31-writer-ids), leaves to a fault): the replica
    makes a new writer id and sends its waiting batches again under it, with new record ids for
    what they make, with no previous writers and an empty history. The writer id before is also
