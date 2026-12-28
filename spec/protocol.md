@@ -1292,7 +1292,7 @@ A `closing` names its reason by one of these. A replica that does not know a rea
 
 | Reason | Retryable | When |
 | --- | --- | --- |
-| `invalid` | no | the `hello` cannot be read |
+| `invalid` | no | the `hello` cannot be read, or is of more than 16 KiB |
 | `credential` | no | the credential is refused |
 | `permission` | no | the permission to read the document was taken away |
 | `protocol` | no | the sequencer does not speak the major version of the protocol |
@@ -1300,7 +1300,7 @@ A `closing` names its reason by one of these. A replica that does not know a rea
 | `full` | yes | the sequencer takes no more connections now; it tells `retryAfter` |
 | `unavailable` | yes | the sequencer cannot serve the document now |
 | `shutdown` | yes | the sequencer stops |
-| `behind` | yes | the connection fell too far behind what it is sent |
+| `behind` | yes | the connection fell too far behind what it is sent, or may not write and named more writers than the sequencer keeps of such a connection ([section 11.8](#118-the-compact-form)) |
 | `moved` | yes | the sequencer no longer holds what the connection was told |
 | `writerInUse` | yes | another connection named a writer of the connection and took it over, the `writer` of the connection belongs to another user, or the connection named a writer that a connection of another user, or of no verified user, names ([section 11.5](#115-taking-a-batch)) |
 
@@ -1332,7 +1332,9 @@ come at any step: a refusal not for good because the sequencer cannot take the b
    times the memory of their bytes. So the sequencer may answer a batch of a connection that may
    not write without reading them, unless the writer belongs to the verified user of the
    connection (step 2): it then refuses for good a batch whose number is not above the highest
-   (`unverifiable`), though the log holds it, and any other (`readOnly`). One with another
+   (`unverifiable`), though the log holds it, and any other (`readOnly`). A batch of such a
+   connection that names more writers than the sequencer keeps
+   ([section 11.8](#118-the-compact-form)) is `readOnly` before any of this. One with another
    digest is refused for good as `collision` (two instances that share a writer id, which the
    check of a copied instance, [section 3.1](#31-writer-ids), leaves to a fault): the replica
    makes a new writer id and sends its waiting batches again under it, with new record ids for
@@ -1571,7 +1573,10 @@ take its digest ([section 6.1](#61-a-batch-as-its-writer-sends-it)): it refuses 
 - Each side numbers the writers it names, from 0, in the order it first names them. A message
   that names a writer for the first time carries `writers`: the writer ids it adds to the table of
   its sender, in order, read before the rest of the message. The table of a side lasts as long as
-  the connection. The sequencer sends its table so far in `welcome`
+  the connection. The sequencer sends its table so far in `welcome`. It may bound the writers that
+  a connection that may not write adds to its table: it refuses the batch that adds one too many
+  (`readOnly`), or leaves it unanswered before the `welcome`, and closes the connection with
+  `behind`. The replica connects again with a new table
 - A writer is its number. A record id of the current form is `[w, n]`: the number of its writer
   and its number. An element id is `[w, b, i]`: the number of its writer, its batch and its index
 - An opaque id, null, and a value that is not an id of its member stay as they are

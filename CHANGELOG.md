@@ -50,6 +50,9 @@ Allowed:
 - A sequencer may answer a batch of a connection that may not write without reading its operations,
   unless the writer belongs to the verified user of the connection. A batch the log holds is then
   `unverifiable`, not `accepted` (sections 11.5 and 11.6)
+- A sequencer may bound the writers a connection that may not write adds to its table. It refuses the
+  batch over the bound with `readOnly` and closes the connection with `behind` (sections 11.4, 11.5
+  and 11.8)
 
 Asked of an implementation:
 
