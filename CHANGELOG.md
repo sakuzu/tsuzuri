@@ -45,9 +45,17 @@ Allowed:
 - The `drags` need not go to a replica whose `hello` does not name `presence` (section 16)
 - The check of the small records may pass and doubt a batch that takes an id its writer may have
   used before (section 19.1)
+- A sequencer may close a connection whose `hello` is of more than 16 KiB with `invalid` (section
+  11.2)
+- A sequencer may answer a batch of a connection that may not write without reading its operations,
+  unless the writer belongs to the verified user of the connection. A batch the log holds is then
+  `unverifiable`, not `accepted` (sections 11.5 and 11.6)
 
 Asked of an implementation:
 
+- A sequencer that keeps the batches it refused for good keeps their head, who sent them, the reason,
+  the number of their bytes and their digest, and not their operations. It need not keep those of a
+  connection that may not write (section 15)
 - A sequencer that tells its replicas of a maintenance tells it also to those it welcomes meanwhile,
   and tells its end to every connection it told (section 11.4)
 - A replica should send nothing but its `hello` before `welcome`. A sequencer that receives a batch

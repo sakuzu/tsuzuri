@@ -1209,6 +1209,10 @@ The credential is taken again before every connection; it may be short-lived. A 
 cannot add headers to its WebSocket may put the credential in the subprotocol; the operator of
 the sequencer decides. The protocol never reads it.
 
+Anyone may send a `hello`, before the sequencer knows who it is. So the sequencer may close the
+connection with `invalid` for a `hello` of more than 16 KiB, without reading the rest of it. About
+1,000 writer ids fit in `adopt` within that size.
+
 ### 11.3 Welcome
 
 | Member | Value |
@@ -1306,12 +1310,13 @@ The sequencer, for each batch, takes these steps, and the first that answers the
 Step 1 comes before step 2, and step 2 before steps 3 and 4; the checks of steps 3 and 4 come in any
 order, since what a batch holds against some limits is known only once it is applied. In step 1
 `outOfOrder` comes before the comparison with the log. So a batch the log holds, sent again with the
-same digest, is answered `accepted` even when its connection may no longer write or another
-connection holds its writer: where this document says that the batches of a connection or of a writer
-are refused, it speaks of those step 1 does not answer. Two answers may come at any step: a refusal
-not for good because the sequencer cannot take the batch now (`busy`, `maintenance`), and `invalid`
-for a batch that breaks its form ([section 6.1](#61-a-batch-as-its-writer-sends-it)) or has no
-readable form ([section 11.8](#118-the-compact-form)).
+same digest, is answered `accepted` even when its connection may no longer write (step 1 says of
+which writers) or another connection holds its writer: where this document says that the batches of
+a connection or of a writer are refused, it speaks of those step 1 does not answer. Two answers may
+come at any step: a refusal not for good because the sequencer cannot take the batch now (`busy`,
+`maintenance`), and `invalid` for a batch that breaks its form ([section
+6.1](#61-a-batch-as-its-writer-sends-it)) or has no readable form ([section
+11.8](#118-the-compact-form)).
 
 1. Takes the batches of each writer only in the order of their numbers, growing; a number the
    writer left unused ([section 3.4](#34-batch-numbers-and-document-ids)) is no gap. It keeps the
@@ -1323,13 +1328,18 @@ readable form ([section 11.8](#118-the-compact-form)).
    their digests. With the same digest it answers the `accepted` it had. When the log no longer holds
    that number, it cannot tell, and refuses the batch for good (`unverifiable`): its replica keeps
    it for its writer ([section 17](#17-offline)), never applied twice and never dropped
-   unknown. One with another digest is refused for good as `collision` (two
-   instances that share a writer id, which the check of a copied instance,
-   [section 3.1](#31-writer-ids), leaves to a fault): the replica makes a new writer id and sends
-   its waiting batches again under it, with new record ids for what they make, with no previous
-   writers and an empty history. The writer id before is also the writer of the other instance, so
-   the ids and names the batches made again take are never those the other instance made under
-   it; a record or an attach of the other instance that the instance saw and named stays named
+   unknown. The digest of a batch is known only once its operations are read, which takes many
+   times the memory of their bytes. So the sequencer may answer a batch of a connection that may
+   not write without reading them, unless the writer belongs to the verified user of the
+   connection (step 2): it then refuses for good a batch whose number is not above the highest
+   (`unverifiable`), though the log holds it, and any other (`readOnly`). One with another
+   digest is refused for good as `collision` (two instances that share a writer id, which the
+   check of a copied instance, [section 3.1](#31-writer-ids), leaves to a fault): the replica
+   makes a new writer id and sends its waiting batches again under it, with new record ids for
+   what they make, with no previous writers and an empty history. The writer id before is also
+   the writer of the other instance, so the ids and names the batches made again take are never
+   those the other instance made under it; a record or an attach of the other instance that the
+   instance saw and named stays named
 2. Refuses a batch of a read-only connection, of a writer of a server sent by a client, or of a
    writer the connection did not name or adopt. Refuses a batch of a writer the connection named
    while another connection held it (`writerInUse`): the connection may show presence as that
@@ -1458,7 +1468,7 @@ the batch again: a refusal that is not retryable is for good.
 | --- | --- | --- |
 | `readOnly` | no | the connection may not write |
 | `collision` | no | the writer and number came with another digest |
-| `unverifiable` | no | the number is not above the highest of the writer, and the log no longer holds the batch of that number to compare |
+| `unverifiable` | no | the number is not above the highest of the writer, and the log no longer holds the batch of that number to compare, or the connection may not write and the writer is not of its verified user |
 | `writerInUse` | no | another connection holds the writer, the connection named it while another connection held it, or the connection adopted it and it belongs to another user ([section 11.5](#115-taking-a-batch)) |
 | `invalid` | no | the batch cannot be decoded, cannot be written again in the compact form for the other replicas, or breaks [section 6.1](#61-a-batch-as-its-writer-sends-it); it names a previous writer of another user, or attaches a block that is not of an import, holds fewer rows than the `row + count` of the attach, or holds a column its kind does not have ([section 11.5](#115-taking-a-batch)) |
 | `rules` | no | the sequencer checks the small records and the batch would be skipped whole for certain |
@@ -1897,8 +1907,13 @@ or an earlier snapshot and the batches up to it.
 A sequencer keeps every batch it took with what it added. It may keep them in segments of many
 batches compressed together; what a replica sees does not change: the batches after a serial,
 each with its serial and what the sequencer added. The log is also the audit trail of a
-document: who wrote what, when, by which route and with which permission. A sequencer should
-also keep the batches it refused, with the reason. It keeps, with the table of the writers of a
+document: who wrote what, when, by which route and with which permission. Of each batch it refused
+for good, a sequencer should also keep the head (the writer and the number, the seen serial, the
+purpose and the time), who sent it, the reason, the number of the bytes of its message, and its
+digest when it read the operations. It should not keep the operations: the replica keeps the batch
+for its writer ([section 17](#17-offline)), and what is refused may be of any size and come any
+number of times. It need not keep anything of a batch of a connection that may not write, since
+anyone may send those to a document that is public. It keeps, with the table of the writers of a
 document, the highest batch number it took of each writer, for as long as the document exists,
 so that it tells a batch it took even when its log no longer holds it
 ([section 11.5](#115-taking-a-batch)).
