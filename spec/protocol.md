@@ -1333,15 +1333,15 @@ come at any step: a refusal not for good because the sequencer cannot take the b
    not write without reading them, unless the writer belongs to the verified user of the
    connection (step 2): it then refuses for good a batch whose number is not above the highest
    (`unverifiable`), though the log holds it, and any other (`readOnly`). A batch of such a
-   connection that names more writers than the sequencer keeps
-   ([section 11.8](#118-the-compact-form)) is `readOnly` before any of this. A batch the log
-   holds with another digest is refused for good as `collision` (two instances that share a writer id, which the
-   check of a copied instance, [section 3.1](#31-writer-ids), leaves to a fault): the replica
-   makes a new writer id and sends its waiting batches again under it, with new record ids for
-   what they make, with no previous writers and an empty history. The writer id before is also
-   the writer of the other instance, so the ids and names the batches made again take are never
-   those the other instance made under it; a record or an attach of the other instance that the
-   instance saw and named stays named
+   connection that names more writers than the sequencer keeps ([section
+   11.8](#118-the-compact-form)) is `readOnly` before any of this. A batch the log holds with
+   another digest is refused for good as `collision` (two instances that share a writer id,
+   which the check of a copied instance, [section 3.1](#31-writer-ids), leaves to a fault): the
+   replica makes a new writer id and sends its waiting batches again under it, with new record
+   ids for what they make, with no previous writers and an empty history. The writer id before
+   is also the writer of the other instance, so the ids and names the batches made again take
+   are never those the other instance made under it; a record or an attach of the other
+   instance that the instance saw and named stays named
 2. Refuses a batch of a read-only connection, of a writer of a server sent by a client, or of a
    writer the connection did not name or adopt. Refuses a batch of a writer the connection named
    while another connection held it (`writerInUse`): the connection may show presence as that
