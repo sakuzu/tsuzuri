@@ -5,10 +5,20 @@ file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The versi
 protocol ([section 20](spec/protocol.md#20-versions-of-the-protocol)), apart from the versions of
 its implementations, and each version published is tagged `vX.Y.Z`.
 
-## [Unreleased]
+## [1.1.0] - Unreleased
+
+A minor version: what an extension may add grew. Nothing changes for a document whose schema names
+no extension, and nothing changes on a connection, where the protocol is still named `tsuzuri/1.0`
+(section 20).
+
+- An extension may give up the values of the records that are not live, and the state of the attaches
+  no row of which is live, and say how what names them is answered (section 22). A row whose id the
+  extension keeps counts as there when a replica checks the rows of an attach (section 13.1)
 
 ### Changed
 
+- When a sequencer may give up the oldest batches of its log is said (section 15). What it answers
+  then was in sections 11.5 and 12 already
 - A replica whose batch is refused with `writerInUse` may connect again once under the same writer
   id before it makes a new one (sections 11.5 and 11.6). The batch may then come again as it is, and
   the presences of the later connection that wait for it are passed on (section 16). What a sequencer

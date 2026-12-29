@@ -1,4 +1,4 @@
-# Tsuzuri protocol 1.0.0
+# Tsuzuri protocol 1.1.0
 
 The version in the title of this document is the version of the protocol, of its [schema](schema.md)
 and of its vectors, and none of them holds one of its own ([section
@@ -1809,12 +1809,14 @@ the other or a later one, and two of the same serial are the same revision. A ro
 by one batch has a `deleted` that is the same as `created`.
 
 Once it has put in all the rows, a replica checks each attach `sharedRows` names: every row the
-attach counts must be there once, as a shared row, a row of a block of the snapshot, or a record of
-`inlineRecords` or `inlineBulkRecords`. It checks the number of each row, not how many there are,
-since a row that is missing and one that is there twice would make up for each other. When one is
-missing or there twice, it refuses the snapshot, before it gives up the state it showed: a document
-with rows missing is never opened as if it were whole. When the block of a shared row cannot be
-fetched, it does as when a block of the snapshot cannot: it never takes the row as one that holds
+attach counts must be there once, as a shared row, a row of a block of the snapshot, a record of
+`inlineRecords` or `inlineBulkRecords`, or among the ids an extension keeps of the records whose
+values it gave up ([section 22](#22-extensions)). It checks the number of each row, not how many
+there are, since a row that is missing and one that is there twice would make up for each other.
+When one is missing or there twice, it refuses the snapshot, before it gives up the state it showed:
+a document with rows missing is never opened as if it were whole. When the block of a shared row
+cannot be fetched, it does as when a block of the snapshot cannot: it never takes the row as one
+that holds
 no field. The vectors of `vectors/shared-rows.json` give snapshots with shared rows, the states
 they are, and snapshots a replica refuses.
 
@@ -1909,9 +1911,14 @@ or an earlier snapshot and the batches up to it.
 
 ## 15. The log
 
-A sequencer keeps every batch it took with what it added. It may keep them in segments of many
+A sequencer keeps the batches it took with what it added. It may keep them in segments of many
 batches compressed together; what a replica sees does not change: the batches after a serial,
-each with its serial and what the sequencer added. The log is also the audit trail of a
+each with its serial and what the sequencer added. It may give up the batches up to a serial once
+it keeps a snapshot at that serial or at a later one, from which the document opens without them. It
+then answers `reset` to a replica that needs one of them ([section 12](#12-catching-up)), and
+refuses for good a batch it can no longer compare (`unverifiable`, [section
+11.5](#115-taking-a-batch)). It gives up the oldest first, so those it keeps have serials that
+follow each other, up to the serial of the document. The log is also the audit trail of a
 document: who wrote what, when, by which route and with which permission. Of each batch it refused
 for good, a sequencer should also keep the head (the writer and the number, the seen serial, the
 purpose and the time), who sent it, the reason, the number of the bytes of its message, and its
@@ -1942,7 +1949,8 @@ the canonical bytes of the object of:
 | the members of an extension | the members the sequencer adds to a batch for an extension, which the document of the extension names, as the sequencer added them, when the batch has them ([section 22](#22-extensions)) |
 
 The chain can be computed again from the batches, so a log keeps its value at the end of each
-segment only. An operator signs it from time to time to tell later that nothing before changed.
+segment only. A log that gave up its first batches also keeps the value after the last of those. An
+operator signs it from time to time to tell later that nothing before changed.
 
 ## 16. Presence
 
@@ -2176,7 +2184,8 @@ The version of the protocol is `MAJOR.MINOR.PATCH`, and it is in one place: the 
 document. Its [schema](schema.md), its README and its vectors hold no version of their own and are
 of the version of this document. A version published is tagged `vX.Y.Z` in the repository. An
 implementation follows a tag, and passes every vector of it ([section 21](#21-conformance)). On a
-connection the protocol is named `tsuzuri/MAJOR.MINOR` ([section 11.2](#112-hello)). The member
+connection the protocol is named `tsuzuri/MAJOR.MINOR` ([section 11.2](#112-hello)), of the latest
+minor version that added a capability: `tsuzuri/1.0` for the versions 1.0 and 1.1. The member
 `protocol` of a file of vectors names the form of the file, `tsuzuri/1.0` in every file of the
 versions `1.x`: it does not follow the minor version.
 
@@ -2188,7 +2197,9 @@ versions `1.x`: it does not follow the minor version.
   versions, even behind a capability
 - A minor version only adds what needs the other side to take part: a new capability
   ([section 19](#19-requirements-and-capabilities)), whose behavior applies only to a peer that
-  named it in `hello`. A sequencer keeps taking the minor versions before its own
+  named it in `hello`, or more of what an extension may add ([section 22](#22-extensions)), which
+  applies only to a document whose schema names the extension. A sequencer keeps taking the minor
+  versions before its own
 - A patch only changes text that is not normative, and changes no answer of the vectors
 
 A new major version comes with the period during which the one before it is still accepted, and
@@ -2232,6 +2243,13 @@ An extension may add:
   of a snapshot ([section 13.1](#131-snapshots)), under names this protocol does not use
 - Cells of a row of a snapshot ([schema.md, section 1.5](schema.md#rows-of-a-snapshot)), under names
   of `$` this protocol does not use
+- An operation that gives up the values of records that are not live, and the state of an attach no
+  row of which is live. The document of the extension then says in which of its members of the
+  summary of a state and of the `extra` of a snapshot the ids of those records are kept, and until
+  when; how an operation of this document that names one of them, or such an attach, is answered, in
+  the statuses and reasons of [section 8.5](#85-checks) and [section 8.10](#810-results); and how a
+  replace brings one back ([section 8.9](#89-replace)). A row whose id is kept so counts as a row
+  the snapshot holds ([section 13.1](#shared-rows))
 - A capability that names it ([section 19](#19-requirements-and-capabilities))
 
 An extension has versions as [section 20](#20-versions-of-the-protocol) says, in the title of its
