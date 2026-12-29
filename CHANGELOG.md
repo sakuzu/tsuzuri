@@ -13,7 +13,11 @@ no extension, and nothing changes on a connection, where the protocol is still n
 
 - An extension may give up the values of the records that are not live, and the state of the attaches
   no row of which is live, and say how what names them is answered (section 22). A row whose id the
-  extension keeps counts as there when a replica checks the rows of an attach (section 13.1)
+  extension keeps counts as there when a replica checks the rows of an attach, and when a snapshot
+  shares the others (section 13.1)
+- An extension may skip whole a batch written over a state older than what it keeps, add reasons for
+  which a batch is kept for its writer (section 17), and start a document from a snapshot at a serial
+  (section 22)
 
 ### Changed
 

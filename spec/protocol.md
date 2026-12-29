@@ -84,8 +84,8 @@ use these words, each for one thing, and no abbreviation of them.
   ([section 7.6](#76-many-records)): runs of the rows of attaches, and the ids of other records
 - Condition: what a restore requires of its target: that the delete it takes back is still the
   revision of the tombstone
-- Serial: the number a sequencer gives a batch: 1 for the first batch of a document, then one
-  more for each batch
+- Serial: the number a sequencer gives a batch: 1 for the first batch of a document, but for one an
+  extension starts later ([section 22](#22-extensions)), then one more for each batch
 - Seen serial: the last serial the writer had applied when it made the batch. It does not decide
   which of two writes of one target stays
 - Sequencer: what gives the serials, keeps the batches and hands them out
@@ -126,7 +126,8 @@ use these words, each for one thing, and no abbreviation of them.
   ([section 8.11](#811-the-summary-of-a-state)) are those of their canonical bytes. The summary
   digests of a block and of a snapshot ([section 13.1](#131-snapshots)) are those of the summaries
   of their records: they compare states and never name a block
-- Log: every batch a sequencer took, with its serial and what it added
+- Log: the batches a sequencer took and still keeps ([section 15](#15-the-log)), each with its
+  serial and what it added
 - Message: one unit sent on a connection, named by its type
 - Member: a named value of a message, of a batch, of an operation or of a condition
 - Readable form: members named by their names and ids as text: the form of the API, the tools
@@ -1792,8 +1793,9 @@ block, with no revision of its own ([section 8.9](#89-replace)). And only when:
 - the schema the snapshot is written with marks the kind `bulk`, with `columns`. The records of the
   other kinds are in `inlineRecords`, where a sequencer reads them without a block
   ([section 19.1](#191-the-check-of-the-small-records)), or in `inlineBulkRecords`
-- every row its attach counts is a record of the state. A `migrate` may have taken some away
-  ([section 7.4](#74-the-document))
+- every row its attach counts is a record of the state, or its id is among those an extension keeps
+  of the records whose values it gave up ([section 22](#22-extensions)). A `migrate` may have taken
+  some away ([section 7.4](#74-the-document))
 
 Which of these rows it shares is the choice of what makes the snapshot: a replica gets the same
 state from any. A snapshot made from the one before may keep a row shared without reading it, when
@@ -1912,23 +1914,23 @@ or an earlier snapshot and the batches up to it.
 ## 15. The log
 
 A sequencer keeps the batches it took with what it added. It may keep them in segments of many
-batches compressed together; what a replica sees does not change: the batches after a serial,
-each with its serial and what the sequencer added. It may give up the batches up to a serial once
-it keeps a snapshot at that serial or at a later one, from which the document opens without them. It
-then answers `reset` to a replica that needs one of them ([section 12](#12-catching-up)), and
-refuses for good a batch it can no longer compare (`unverifiable`, [section
-11.5](#115-taking-a-batch)). It gives up the oldest first, so those it keeps have serials that
-follow each other, up to the serial of the document. The log is also the audit trail of a
-document: who wrote what, when, by which route and with which permission. Of each batch it refused
-for good, a sequencer should also keep the head (the writer and the number, the seen serial, the
-purpose and the time), who sent it, the reason, the number of the bytes of its message, and its
-digest when it read the operations. It should not keep the operations: the replica keeps the batch
-for its writer ([section 17](#17-offline)), and what is refused may be of any size and come any
-number of times. It need not keep anything of a batch of a connection that may not write, since
-anyone may send those to a document that is public. It keeps, with the table of the writers of a
-document, the highest batch number it took of each writer, for as long as the document exists,
-so that it tells a batch it took even when its log no longer holds it
-([section 11.5](#115-taking-a-batch)).
+batches compressed together; what a replica sees does not change: the batches after a serial, each
+with its serial and what the sequencer added. It may give up the batches up to a serial once it
+keeps a snapshot at that serial or at a later one, from which the document opens without them, and
+once no version needs them ([section 14](#14-versions)). It then answers `reset` to a replica that
+needs one of them ([section 12](#12-catching-up)), and refuses for good a batch it can no longer
+compare (`unverifiable`, [section 11.5](#115-taking-a-batch)). It gives up the oldest first, so
+those it keeps have serials that follow each other, up to the serial of the document. The log is
+also the audit trail of a document: who wrote what, when, by which route and with which permission.
+Of each batch it refused for good, a sequencer should also keep the head (the writer and the number,
+the seen serial, the purpose and the time), who sent it, the reason, the number of the bytes of its
+message, and its digest when it read the operations. It should not keep the operations: the replica
+keeps the batch for its writer ([section 17](#17-offline)), and what is refused may be of any size
+and come any number of times. It need not keep anything of a batch of a connection that may not
+write, since anyone may send those to a document that is public. It keeps, with the table of the
+writers of a document, the highest batch number it took of each writer, for as long as the document
+exists, so that it tells a batch it took even when its log no longer holds it ([section
+11.5](#115-taking-a-batch)).
 
 The log should write the operations in the compact form ([section 11.8](#118-the-compact-form))
 over one table of the writers of the document, kept with it.
@@ -2059,11 +2061,11 @@ The rules read no clock, so a writer whose clock is wrong changes nothing.
   under another one) or export it. So is
   a batch refused for good, and the batches left when the permission was lost or the document
   deleted
-- A batch kept for its writer says why, by one of these reasons and no other: a reason that
-  skips a batch whole ([section 8.5](#85-checks)), a reason of a refusal for good
-  ([section 11.6](#116-refusals)), or `schema` (a batch waiting when its replica was closed with
-  `schema`, written for a major version of the schema the document is not of:
-  [section 7.4](#74-the-document))
+- A batch kept for its writer says why, by one of these reasons and no other: a reason that skips a
+  batch whole ([section 8.5](#85-checks)), a reason of a refusal for good ([section
+  11.6](#116-refusals)), `schema` (a batch waiting when its replica was closed with `schema`,
+  written for a major version of the schema the document is not of: [section
+  7.4](#74-the-document)), or a reason an extension adds ([section 22](#22-extensions))
 - A batch written before a `replace` is not set aside: it is sent as it is and applied over the
   restored document as any other ([section 8.9](#89-replace))
 - The credential is taken again on every connection. What a writer did offline is checked
@@ -2249,7 +2251,12 @@ An extension may add:
   when; how an operation of this document that names one of them, or such an attach, is answered, in
   the statuses and reasons of [section 8.5](#85-checks) and [section 8.10](#810-results); and how a
   replace brings one back ([section 8.9](#89-replace)). A row whose id is kept so counts as a row
-  the snapshot holds ([section 13.1](#shared-rows))
+  the snapshot holds ([section 13.1](#shared-rows)). It may skip whole a batch whose seen serial is
+  before what it still keeps, with a reason of its own and the index -1
+- Reasons for which a replica keeps a batch, or operations of one, for its writer ([section
+  17](#17-offline))
+- A document that starts from a snapshot at a serial S, in place of the empty document: its first
+  batch has the serial S + 1
 - A capability that names it ([section 19](#19-requirements-and-capabilities))
 
 An extension has versions as [section 20](#20-versions-of-the-protocol) says, in the title of its
