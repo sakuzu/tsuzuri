@@ -7,9 +7,10 @@ its implementations, and each version published is tagged `vX.Y.Z`.
 
 ## [1.1.0] - Unreleased
 
-A minor version: what an extension may add grew. Nothing changes for a document whose schema names
-no extension, and nothing changes on a connection, where the protocol is still named `tsuzuri/1.0`
-(section 20).
+A minor version: what an extension may add grew, and places of the specification were made clear. The
+rules give the same results as in 1.0.0. The messages are the same too, and on a connection the
+protocol is still named `tsuzuri/1.0` (section 20). An author of a sequencer reads what is asked,
+allowed and made clear below.
 
 - An extension may give up the values of the records that are not live, and the state of the attaches
   no row of which is live, and say how what names them is answered (section 22). A row whose id the
@@ -21,6 +22,9 @@ no extension, and nothing changes on a connection, where the protocol is still n
 
 ### Changed
 
+- A minor version may change normative text, as this one does, as long as the results of the rules
+  and the answers of the vectors stay the same (section 20). Before, no number was said for such a
+  change
 - When a sequencer may give up the oldest batches of its log is said (section 15). What it answers
   then was in sections 11.5 and 12 already
 - A replica whose batch is refused with `writerInUse` may connect again once under the same writer

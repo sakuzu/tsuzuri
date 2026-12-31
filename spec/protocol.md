@@ -2197,11 +2197,14 @@ versions `1.x`: it does not follow the minor version.
   operation, of the kinds of values or of the numbers of the compact form
   ([section 11.8](#118-the-compact-form)), and a new name of a word of the schema, are major
   versions, even behind a capability
-- A minor version only adds what needs the other side to take part: a new capability
+- A minor version may add what needs the other side to take part: a new capability
   ([section 19](#19-requirements-and-capabilities)), whose behavior applies only to a peer that
   named it in `hello`, or more of what an extension may add ([section 22](#22-extensions)), which
-  applies only to a document whose schema names the extension. A sequencer keeps taking the minor
-  versions before its own
+  applies only to a document whose schema names the extension. It may also change normative text: to
+  settle what could be read in two ways or was not said, to allow more, or to ask more of a replica
+  or of a sequencer. It may add vectors. The results of the rules and the answers of the vectors
+  there were stay the same, and a replica and a sequencer of the two versions still work together. A
+  sequencer keeps taking the minor versions before its own
 - A patch only changes text that is not normative, and changes no answer of the vectors
 
 A new major version comes with the period during which the one before it is still accepted, and
