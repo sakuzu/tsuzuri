@@ -5,7 +5,7 @@ file follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). The versi
 protocol ([section 20](spec/protocol.md#20-versions-of-the-protocol)), apart from the versions of
 its implementations, and each version published is tagged `vX.Y.Z`.
 
-## [1.1.0] - Unreleased
+## [1.1.0] - 2026-12-31
 
 A minor version: what an extension may add grew, and places of the specification were made clear. The
 rules give the same results as in 1.0.0. The messages are the same too, and on a connection the

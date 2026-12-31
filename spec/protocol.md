@@ -1237,10 +1237,10 @@ every batch the same way, and a replica keeps and passes on the kinds and fields
 A replica should send nothing but its `hello` before it receives `welcome`: it knows neither the
 limits nor the capabilities yet. A sequencer that receives a batch before refuses it not for good
 (`busy`, and `outOfOrder` for the later ones of its writer) or keeps it until after `welcome`, and
-may drop any other message. A batch of a connection that may not write and that names more writers
-than the sequencer keeps, it may leave unanswered and close the connection ([section
-11.8](#118-the-compact-form)). Before `welcome` a sequencer sends only `closing` and the refusals of
-such batches.
+may drop any other message. Before `welcome` a sequencer sends only `closing` and the refusals of
+such batches. There is one exception: a batch of a connection that may not write and that names more
+writers than the sequencer keeps, it may leave unanswered and close the connection ([section
+11.8](#118-the-compact-form)).
 
 When `durable` is false, a product must not show its writer that a batch was saved, only that it
 was sent.
