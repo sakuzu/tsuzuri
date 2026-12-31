@@ -31,7 +31,9 @@ allowed and made clear below.
   id before it makes a new one (sections 11.5 and 11.6). The batch may then come again as it is, and
   the presences of the later connection that wait for it are passed on (section 16). What a sequencer
   answers, and the messages, are as before. A sequencer that remembers the batches it refused, to
-  drop the presences that follow them, forgets them with the connection they came on
+  drop the presences that follow them, forgets them with the connection they came on. One that does
+  not drops a presence that follows a batch taken after such a refusal: the others see it with the
+  next presence of that writer
 - A replica that sees, among the batches it is sent, one another instance wrote under its writer id
   may make a new writer id at once, as after `collision`, without sending a batch first (section
   11.5)
@@ -52,6 +54,13 @@ Made clear:
   of every other member before (section 8.2 and Appendix B)
 - The number of a member has 9 digits at most (section 11.8)
 - A text frame holds no message (section 11.1)
+- The step that answers a batch out of its order (`outOfOrder`) comes before the comparison with the
+  log, and `busy`, `maintenance` and `invalid` may come at any step (section 11.5)
+- A replica takes a new connection to be out of maintenance until it is told, a sequencer may refuse
+  a batch with `maintenance` without the message, and it still takes the batches of the job the
+  maintenance is for (section 11.4)
+- A sequencer that checks the small records and does not keep the numbers each writer used may refuse
+  a batch the rules apply, after a faulty writer used a number twice (section 19.1)
 
 Added:
 
@@ -63,8 +72,10 @@ Allowed:
 - The `drags` need not go to a replica whose `hello` does not name `presence` (section 16)
 - The check of the small records may pass and doubt a batch that takes an id its writer may have
   used before (section 19.1)
-- A sequencer may close a connection whose `hello` is of more than 16 KiB with `invalid` (section
-  11.2)
+- A sequencer may close a connection whose `hello` is of more than 16 KiB with `invalid`, which is
+  not retryable. 1.0.0 had no such bound: a replica of any version whose credential is long, or that
+  adopts about 1,000 writers or more, may be closed so. A replica should keep its `hello` within it
+  (section 11.2)
 - A sequencer may answer a batch of a connection that may not write without reading its operations,
   unless the writer belongs to the verified user of the connection. A batch the log holds is then
   `unverifiable`, not `accepted` (sections 11.5 and 11.6)
@@ -74,6 +85,8 @@ Allowed:
 
 Asked of an implementation:
 
+- A log that gave up its first batches keeps the value of the chain of digests after the last of
+  those (section 15)
 - A sequencer that keeps the batches it refused for good keeps their head, who sent them, the reason,
   the number of their bytes and their digest, and not their operations. It need not keep those of a
   connection that may not write (section 15)

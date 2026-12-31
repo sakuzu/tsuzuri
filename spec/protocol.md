@@ -1211,8 +1211,9 @@ cannot add headers to its WebSocket may put the credential in the subprotocol; t
 the sequencer decides. The protocol never reads it.
 
 Anyone may send a `hello`, before the sequencer knows who it is. So the sequencer may close the
-connection with `invalid` for a `hello` of more than 16 KiB, without reading the rest of it. About
-1,000 writer ids fit in `adopt` within that size.
+connection with `invalid` for a `hello` of more than 16 KiB, without reading the rest of it. A
+replica should keep its `hello` within that size: its credential leaves room, and it names in `adopt`
+the writers that fit, about 1,000 of them, and the others on a later connection.
 
 ### 11.3 Welcome
 
@@ -1236,7 +1237,9 @@ every batch the same way, and a replica keeps and passes on the kinds and fields
 A replica should send nothing but its `hello` before it receives `welcome`: it knows neither the
 limits nor the capabilities yet. A sequencer that receives a batch before refuses it not for good
 (`busy`, and `outOfOrder` for the later ones of its writer) or keeps it until after `welcome`, and
-may drop any other message. Before `welcome` a sequencer sends only `closing` and the refusals of
+may drop any other message. A batch of a connection that may not write and that names more writers
+than the sequencer keeps, it may leave unanswered and close the connection ([section
+11.8](#118-the-compact-form)). Before `welcome` a sequencer sends only `closing` and the refusals of
 such batches.
 
 When `durable` is false, a product must not show its writer that a batch was saved, only that it
@@ -2203,8 +2206,8 @@ versions `1.x`: it does not follow the minor version.
   applies only to a document whose schema names the extension. It may also change normative text: to
   settle what could be read in two ways or was not said, to allow more, or to ask more of a replica
   or of a sequencer. It may add vectors. The results of the rules and the answers of the vectors
-  there were stay the same, and a replica and a sequencer of the two versions still work together. A
-  sequencer keeps taking the minor versions before its own
+  there were stay the same, and a replica and a sequencer of the two versions still work together,
+  within the limits the sequencer has. A sequencer keeps taking the minor versions before its own
 - A patch only changes text that is not normative, and changes no answer of the vectors
 
 A new major version comes with the period during which the one before it is still accepted, and
